@@ -1,16 +1,16 @@
 /* 퐁이 오피스 서비스 워커 — 온라인이면 항상 최신, 오프라인이면 마지막 화면 */
-const CACHE = 'pong-office-v12';
+const CACHE = 'pong-office-v13';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
-  './assets/office-bg.jpg?v=12',
-  './assets/icon-192.png?v=12',
-  './assets/icon-512.png?v=12',
-  './assets/icon-maskable-512.png?v=12',
-  './assets/apple-touch-icon.png?v=12',
+  './assets/office-bg.jpg?v=13',
+  './assets/icon-192.png?v=13',
+  './assets/icon-512.png?v=13',
+  './assets/icon-maskable-512.png?v=13',
+  './assets/apple-touch-icon.png?v=13',
 ];
 
 self.addEventListener('install', (event) => {
