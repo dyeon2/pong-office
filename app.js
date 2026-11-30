@@ -14,16 +14,21 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 /* ---------------- 캐릭터 그림 ---------------- */
 const ART = {
   pong: `<svg viewBox="0 0 44 44" aria-hidden="true">
-    <path d="M22 6c8.6 0 14.5 7 14.5 17.2C36.5 35 30.6 42 22 42S7.5 35 7.5 23.2C7.5 13 13.4 6 22 6z" fill="#A8D95C" stroke="#7FB53F" stroke-width="1.6"/>
-    <path d="M22 6c-5.4 0-9.9 2.8-12.3 7.4 3.6-2.6 7.8-3.9 12.3-3.9 4.6 0 8.7 1.3 12.3 3.9C31.9 8.8 27.4 6 22 6z" fill="#C9EDA0" opacity=".85"/>
-    <ellipse cx="16.6" cy="23.6" rx="2.3" ry="2.9" fill="#3B3A33"/>
-    <ellipse cx="27.4" cy="23.6" rx="2.3" ry="2.9" fill="#3B3A33"/>
-    <circle cx="17.4" cy="22.6" r=".85" fill="#fff"/><circle cx="28.2" cy="22.6" r=".85" fill="#fff"/>
-    <path d="M19.6 28.2c1 1.5 3.8 1.5 4.8 0" stroke="#3B3A33" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <ellipse cx="12.6" cy="27.6" rx="2.1" ry="1.4" fill="#F6A9A0" opacity=".7"/>
-    <ellipse cx="31.4" cy="27.6" rx="2.1" ry="1.4" fill="#F6A9A0" opacity=".7"/>
-    <path d="M23 7.2c1.2-4.4 5.2-6.2 8-4.6-.9 3.9-4.6 5.9-8 4.6z" fill="#8FC43A"/>
-    <path d="M23 7.6c-1-2.6.2-4.8 2-5.4" stroke="#7FB53F" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="18.6" cy="7.1" rx="3.2" ry="1.75" fill="#A9CB60" transform="rotate(-34 18.6 7.1)"/>
+    <ellipse cx="25.4" cy="6.8" rx="3.2" ry="1.75" fill="#97BD4D" transform="rotate(30 25.4 6.8)"/>
+    <path d="M22 9.6V7.4" stroke="#7FA83A" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M22 9.2c8.7 0 14.4 7.1 14.4 17.2C36.4 35.8 30.3 42 22 42S7.6 35.8 7.6 26.4C7.6 16.3 13.3 9.2 22 9.2z" fill="#AADDEA" stroke="#83C8D9" stroke-width="1.3"/>
+    <path d="M22 9.2c-5.5 0-9.9 3.1-12.1 8 3.4-2.5 7.3-3.8 12.1-3.8 4.6 0 8.6 1.3 12 3.8-2.2-4.9-6.5-8-12-8z" fill="#CDF0F7" opacity=".9"/>
+    <ellipse cx="22" cy="30.2" rx="6.9" ry="5.2" fill="#FEFCF7"/>
+    <ellipse cx="16.3" cy="23.2" rx="2.45" ry="2.85" fill="#2E2C28"/>
+    <ellipse cx="27.7" cy="23.2" rx="2.45" ry="2.85" fill="#2E2C28"/>
+    <circle cx="17.2" cy="22.1" r=".95" fill="#fff"/>
+    <circle cx="28.6" cy="22.1" r=".95" fill="#fff"/>
+    <circle cx="15.6" cy="24.5" r=".5" fill="#fff" opacity=".75"/>
+    <circle cx="27" cy="24.5" r=".5" fill="#fff" opacity=".75"/>
+    <path d="M20.4 29.2c.55 1.05 1.15 1.5 1.6 1.5s1.05-.45 1.6-1.5" stroke="#4B4640" stroke-width="1.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="12.1" cy="28.6" rx="2.3" ry="1.55" fill="#F5A49B" opacity=".8"/>
+    <ellipse cx="31.9" cy="28.6" rx="2.3" ry="1.55" fill="#F5A49B" opacity=".8"/>
   </svg>`,
   bear: `<svg viewBox="0 0 44 44" aria-hidden="true">
     <circle cx="12" cy="14" r="5.4" fill="#C98E5E" stroke="#A9713F" stroke-width="1.3"/>

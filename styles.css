@@ -44,9 +44,9 @@ h1,h2,h3,p{margin:0}
 .topbar{display:flex;align-items:center;gap:10px;padding:4px 2px 12px}
 .ava{
   width:46px;height:46px;flex:none;border-radius:16px;
-  background:linear-gradient(160deg,#FFFFFF,#F1F8DF);
-  border:1px solid #E6EFCE;display:grid;place-items:center;
-  box-shadow:0 4px 12px rgba(120,110,60,.12);overflow:hidden;
+  background:linear-gradient(160deg,#FFFFFF,#E8F8FB);
+  border:1px solid #D8F0F6;display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(60,120,140,.12);overflow:hidden;
 }
 .ava svg{width:34px;height:34px;display:block}
 .me-txt{min-width:0;flex:1}
