@@ -89,17 +89,17 @@ const CHAR_AT = { bear: [37, 40], rabbit: [64, 41], pong: [26, 58], sheep: [68, 
 
 /* ---------------- 움직이는 미니 캐릭터 ---------------- */
 const ZONES = {
-  left:  [[15, 64], [19, 71], [23, 78], [27, 85], [32, 90], [37, 93]],
-  mid:   [[41, 93], [48, 95], [55, 93], [61, 88], [66, 82]],
-  right: [[71, 84], [76, 78], [81, 72], [86, 66], [84, 80], [78, 88]],
+  left:  [[9, 84], [14, 89], [20, 93], [26, 90], [30, 86]],
+  right: [[70, 86], [74, 90], [80, 93], [86, 89], [88, 84]],
+  mid:   [[38, 96], [46, 97], [54, 97], [62, 96], [33, 93], [67, 93]],
 };
-const HUB = [50, 92];
+const HUB = [50, 95];
 
 const WALKERS = [
-  { id: 'pong',   part: 'office',   zone: 'mid',   spot: [48, 95] },
-  { id: 'bear',   part: 'review',   zone: 'left',  spot: [23, 78] },
-  { id: 'rabbit', part: 'gift',     zone: 'right', spot: [74, 82] },
-  { id: 'sheep',  part: 'survey',   zone: 'right', spot: [85, 68] },
+  { id: 'pong',   part: 'office',   zone: 'right', spot: [74, 90] },
+  { id: 'bear',   part: 'review',   zone: 'left',  spot: [14, 89] },
+  { id: 'rabbit', part: 'gift',     zone: 'right', spot: [86, 89] },
+  { id: 'sheep',  part: 'survey',   zone: 'left',  spot: [26, 90] },
 ];
 
 /* ---------------- 현황 데이터 ---------------- */
@@ -372,7 +372,7 @@ setInterval(() => {
   const idle = CH.filter((c) => !c.busy);
   if (!idle.length) return;
   const c = pick(idle);
-  if (Math.random() < 0.34) { say(c, pick(PARTS[c.part].lines)); return; }
+  if (Math.random() < 0.24) { say(c, pick(PARTS[c.part].lines)); return; }
   walkTo(c, c.zone, freeSpot(c.zone, [c.x, c.y]));
 }, 2700);
 
@@ -382,14 +382,14 @@ setInterval(() => {
   const idle = CH.filter((c) => !c.busy);
   if (!idle.length) return;
   const c = pick(idle);
-  const zones = Object.keys(ZONES).filter((z) => z !== c.zone);
-  const zone = Math.random() < 0.5 ? 'mid' : pick(zones);
+  const zones = Object.keys(ZONES).filter((z) => z !== c.zone && z !== 'mid');
+  const zone = Math.random() < 0.5 ? (c.zone === 'left' ? 'right' : 'left') : pick(zones);
   say(c, pick(['저기 갔다 올게!', '잠깐 다녀올게', '따라와~']));
   walkTo(c, zone, freeSpot(zone));
 }, 11000);
 
 /* 회의 소집 */
-const MEET_SPOTS = [[38, 88], [46, 92], [54, 92], [62, 86], [50, 82], [42, 80]];
+const MEET_SPOTS = [[38, 96], [46, 97], [54, 97], [62, 96], [33, 93], [67, 93]];
 function gather() {
   gathering = true;
   const map = $('#map');
