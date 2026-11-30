@@ -1,7 +1,7 @@
 # 🏢 퐁이 오피스 · 이도연 비서실
 
 도연 님의 하루 현황(리뷰 · 임신축하박스 · 설문 · 앱테크 · 일정)을 한눈에 보는 **모바일 웹앱**이에요.
-아이소메트릭 오피스 지도 위에서 퐁이와 친구들(김설탕 · 멍멍이 · 토끼 · 병아리 · 햄스터)이
+아이소메트릭 오피스 지도 위에서 **퐁이(총괄 대장) · 곰돌이(리뷰팀) · 토끼(축하박스팀) · 양(설문·앱테크팀)**이
 회의실 · 작업실 · 휴게실 · 수면실을 오가며 움직여요.
 
 ## 파일 구성
@@ -13,7 +13,7 @@
 | `app.js` | 현황 데이터 + 캐릭터 이동/말풍선 + 필터 · 메모 · 요약 |
 | `manifest.json` | PWA 매니페스트 (홈 화면 추가용) |
 | `sw.js` | 서비스 워커 (오프라인에서도 마지막 화면 유지) |
-| `assets/office-bg.png` | 아이소메트릭 오피스 지도 (회의실이 가운데) |
+| `assets/office-bg.png` | 아이소메트릭 오피스 지도 (가운데 큰 회의실 테이블) |
 | `assets/icon-192.png` `assets/icon-512.png` `assets/icon-maskable-512.png` `assets/apple-touch-icon.png` | 앱 아이콘 |
 
 ## 쓰는 법
@@ -43,4 +43,4 @@
 
 - `team`: `review` · `gift` · `survey` · `office` · `nap`
 - `cat`: `review` · `gift` · `survey` · `apptech` · `schedule`
-- `status`: `doing`(진행중) · `wait`(예약대기) · `done`(완료)
+- `status`: `doing`(진행중) · `wait`(예약대기) · `plan`(일정) · `done`(완료)
