@@ -12,9 +12,9 @@
 <meta name="apple-mobile-web-app-title" content="퐁이 오피스">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=7">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=7">
-<link rel="stylesheet" href="./styles.css?v=7">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=8">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=8">
+<link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
 <div class="app">
@@ -44,6 +44,34 @@
   </nav>
 
   <main>
+    <section class="card wx" id="wx" aria-label="관음동 날씨와 미세먼지">
+      <div class="wx-top">
+        <span class="wx-place">📍 관음동</span>
+        <span class="wx-time" id="wxTime">22:20 기준</span>
+        <button class="wx-refresh" id="wxRefresh" type="button" aria-label="날씨 새로고침">↻</button>
+      </div>
+      <div class="wx-main">
+        <span class="wx-ico" id="wxIcon" aria-hidden="true">☀️</span>
+        <b class="wx-temp" id="wxTemp">12°</b>
+        <span class="wx-cond" id="wxCond">맑음</span>
+        <span class="wx-hl">
+          <span>최저 <b id="wxLow">-1°</b></span>
+          <i class="wx-dot" aria-hidden="true"></i>
+          <span>최고 <b id="wxHigh">15°</b></span>
+        </span>
+      </div>
+      <div class="wx-air">
+        <span class="wx-chip" id="wxPm10" data-grade="2">
+          <em aria-hidden="true"></em><i class="wx-lb">미세먼지</i><b>37</b><span>보통</span>
+        </span>
+        <span class="wx-chip" id="wxPm25" data-grade="2">
+          <em aria-hidden="true"></em><i class="wx-lb">초미세먼지</i><b>18</b><span>보통</span>
+        </span>
+      </div>
+      <p class="wx-tip" id="wxTip">🌿 산책하기 좋은 날씨예요 · 내일 🌤️ 4°~15°</p>
+      <p class="wx-src" id="wxSrc">기본값 · 자료 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a></p>
+    </section>
+
     <section class="card office" id="office" aria-label="퐁이 오피스">
       <div class="map-head">
         <span class="map-title"><i class="dash" aria-hidden="true"></i>OFFICE MAP · 5 ROOMS</span>
@@ -52,7 +80,7 @@
 
       <div class="map-wrap" id="mapWrap">
         <div class="map" id="map">
-          <img class="map-img" src="./assets/office-bg.jpg" alt="퐁이와 친구들이 노트북으로 일하는 하늘색 3D 클레이 오피스">
+          <img class="map-img" src="./assets/office-bg.jpg?v=8" alt="퐁이와 친구들이 노트북으로 일하는 하늘색 3D 클레이 오피스">
           <div class="spots" id="spots" aria-hidden="true"></div>
           <div class="meet-glow" aria-hidden="true"></div>
           <div class="chars" id="chars" aria-hidden="true"></div>
@@ -104,6 +132,6 @@
   <div class="sheet-card" id="sheetCard"></div>
 </div>
 
-<script src="./app.js?v=7"></script>
+<script src="./app.js?v=8"></script>
 </body>
 </html>

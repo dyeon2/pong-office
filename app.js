@@ -580,6 +580,161 @@ function renderAll() {
   renderHeader(); renderOfficeCounts(); renderStatus(); renderFilters(); renderFeed(); updatePins();
 }
 
+/* ---------------- 날씨 · 미세먼지 (대구 북구 관음동) ---------------- */
+const WX_LAT = 35.948;
+const WX_LON = 128.544;
+const WX_CACHE_KEY = 'pongOffice.wx.v1';
+const WX_MARK = {
+  0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
+  45: ['🌫️', '안개'], 48: ['🌫️', '안개'],
+  51: ['🌦️', '이슬비'], 53: ['🌦️', '이슬비'], 55: ['🌦️', '이슬비'],
+  56: ['🌧️', '어는 비'], 57: ['🌧️', '어는 비'],
+  61: ['🌧️', '비'], 63: ['🌧️', '비'], 65: ['🌧️', '비'],
+  66: ['🌧️', '어는 비'], 67: ['🌧️', '어는 비'],
+  71: ['🌨️', '눈'], 73: ['🌨️', '눈'], 75: ['❄️', '눈'], 77: ['🌨️', '싸락눈'],
+  80: ['🌦️', '소나기'], 81: ['🌦️', '소나기'], 82: ['⛈️', '강한 소나기'],
+  85: ['🌨️', '눈 소나기'], 86: ['🌨️', '눈 소나기'],
+  95: ['⛈️', '천둥번개'], 96: ['⛈️', '천둥번개'], 99: ['⛈️', '천둥번개'],
+};
+/* API가 안 열릴 때 보여 줄 기본값 (2026-11-30 22:20 · 태전동 관측/예보) */
+const WX_FALLBACK = {
+  at: '22:20', temp: 12, code: 0, low: -1, high: 15,
+  pm10: 37, pm25: 18, tomorrow: { code: 1, low: 4, high: 15 }, src: 'base',
+};
+const WX_WET = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
+const WX_SNOW = [71, 73, 75, 77, 85, 86];
+
+function wxGrade(v, kind) {
+  const n = Number(v);
+  if (v === null || v === undefined || v === '' || !isFinite(n)) return { lvl: 0, label: '—' };
+  const cut = kind === 'pm10' ? [30, 80, 150] : [15, 35, 75];
+  const names = ['좋음', '보통', '나쁨', '매우나쁨'];
+  const i = n <= cut[0] ? 0 : n <= cut[1] ? 1 : n <= cut[2] ? 2 : 3;
+  return { lvl: i + 1, label: names[i] };
+}
+
+function wxChip(sel, v, g) {
+  const el = $(sel);
+  if (!el) return;
+  const n = Number(v);
+  const ok = v !== null && v !== undefined && v !== '' && isFinite(n);
+  el.dataset.grade = ok ? String(g.lvl) : '0';
+  el.querySelector('b').textContent = ok ? String(Math.round(n)) : '–';
+  el.querySelector('span').textContent = g.label;
+  el.title = ok ? `${Math.round(n)} µg/m³ · ${g.label}` : '측정값 없음';
+}
+
+function wxTipText(d, g10, g25) {
+  const worst = Math.max(g10.lvl || 0, g25.lvl || 0);
+  const code = Number(d.code);
+  let tip;
+  if (worst >= 4) tip = '😷 공기가 매우 나빠요 · 실내에서 쉬어요';
+  else if (worst === 3) tip = '😷 공기가 나빠요 · 외출은 짧게, 마스크 챙겨요';
+  else if (WX_SNOW.includes(code)) tip = '❄️ 눈이 와요 · 미끄러운 길 조심해요';
+  else if (WX_WET.includes(code)) tip = '☔ 비 와요 · 우산 챙겨요';
+  else if (d.temp <= 2) tip = '🧣 쌀쌀해요 · 따뜻하게 입고 나가요';
+  else if (d.temp >= 28) tip = '🥤 더워요 · 한낮 외출은 피해요';
+  else tip = '🌿 산책하기 좋은 날씨예요';
+  const t = d.tomorrow;
+  if (t && t.code !== null && t.code !== undefined && isFinite(Number(t.low)) && isFinite(Number(t.high))) {
+    tip += ` · 내일 ${(WX_MARK[t.code] || [])[0] || ''} ${Math.round(t.low)}°~${Math.round(t.high)}°`;
+  }
+  return tip;
+}
+
+function wxPaint(d) {
+  const w = $('#wx');
+  if (!w || !d) return;
+  const m = WX_MARK[d.code] || ['🌡️', '—'];
+  $('#wxIcon').textContent = m[0];
+  $('#wxTemp').textContent = isFinite(Number(d.temp)) ? Math.round(d.temp) + '°' : '–';
+  $('#wxCond').textContent = m[1];
+  $('#wxLow').textContent = isFinite(Number(d.low)) ? Math.round(d.low) + '°' : '–';
+  $('#wxHigh').textContent = isFinite(Number(d.high)) ? Math.round(d.high) + '°' : '–';
+  $('#wxTime').textContent = d.at ? `${d.at} 기준` : '방금 기준';
+
+  const g10 = wxGrade(d.pm10, 'pm10');
+  const g25 = wxGrade(d.pm25, 'pm25');
+  wxChip('#wxPm10', d.pm10, g10);
+  wxChip('#wxPm25', d.pm25, g25);
+  $('#wxTip').textContent = wxTipText(d, g10, g25);
+
+  $('#wxSrc').innerHTML = d.src === 'live'
+    ? '실시간 · 자료 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>'
+    : '기본값 · 자료 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a>';
+  w.dataset.src = d.src === 'live' ? 'live' : 'base';
+}
+
+async function wxJson(url) {
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 7000) : null;
+  try {
+    const res = await fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+let wxBusy = false;
+async function loadWeather(quiet) {
+  const w = $('#wx');
+  if (!w || wxBusy) return;
+  wxBusy = true;
+  w.classList.add('is-loading');
+  const fcUrl = `https://api.open-meteo.com/v1/forecast?latitude=${WX_LAT}&longitude=${WX_LON}` +
+    '&current=temperature_2m,apparent_temperature,weather_code' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=2';
+  const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${WX_LAT}&longitude=${WX_LON}` +
+    '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
+  try {
+    const [fcRes, aqRes] = await Promise.all([wxJson(fcUrl), wxJson(aqUrl).catch(() => null)]);
+    const cur = fcRes.current || {};
+    const day = fcRes.daily || {};
+    const lows = day.temperature_2m_min || [];
+    const highs = day.temperature_2m_max || [];
+    const codes = day.weather_code || [];
+    const d = {
+      at: (cur.time || '').slice(11, 16) || nowLabel().split(' ')[1],
+      temp: cur.temperature_2m,
+      code: cur.weather_code,
+      low: lows[0],
+      high: highs[0],
+      pm10: aqRes && aqRes.current ? aqRes.current.pm10 : null,
+      pm25: aqRes && aqRes.current ? aqRes.current.pm2_5 : null,
+      tomorrow: lows.length > 1 ? { code: codes[1], low: lows[1], high: highs[1] } : null,
+      src: 'live',
+    };
+    if (d.code === null || d.code === undefined) d.code = WX_FALLBACK.code;
+    if (!isFinite(Number(d.temp))) d.temp = WX_FALLBACK.temp;
+    wxPaint(d);
+    try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify({ at: Date.now(), d })); } catch (e) {}
+    if (!quiet) toast('관음동 날씨 새로 받았어 ☀️');
+  } catch (e) {
+    if (!quiet) toast('지금은 기본 날씨로 보여 줄게');
+  } finally {
+    wxBusy = false;
+    w.classList.remove('is-loading');
+  }
+}
+
+function wxInit() {
+  if (!$('#wx')) return;
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null'); } catch (e) { cached = null; }
+  if (cached && cached.d && Date.now() - (cached.at || 0) < 6 * 60 * 60 * 1000) wxPaint(cached.d);
+  else wxPaint(WX_FALLBACK);
+  loadWeather(true);
+  setInterval(() => { if (!document.hidden) loadWeather(true); }, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !$('#wx')) return;
+    let at = 0;
+    try { at = (JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null') || {}).at || 0; } catch (e) {}
+    if (Date.now() - at > 10 * 60 * 1000) loadWeather(true);
+  });
+}
+
 /* ---------------- 요약 시트 ---------------- */
 function openSummary() {
   const c = counts();
@@ -680,6 +835,9 @@ function bind() {
     if (e.target.closest('#clearPart')) clearPart();
   });
 
+  const wxBtn = $('#wxRefresh');
+  if (wxBtn) wxBtn.addEventListener('click', (e) => { e.preventDefault(); loadWeather(false); });
+
   $('#btnRefresh').addEventListener('click', refresh);
   document.addEventListener('click', (e) => { if (e.target.closest('#btnRefresh2')) refresh(e); });
 
@@ -742,6 +900,7 @@ function refresh(e) {
   if (e) e.preventDefault();
   DATA.updated = new Date().toISOString();
   renderAll();
+  loadWeather(true);
   const c = counts();
   toast(`최신 현황 · 실행 ${c.doing} · 대기 ${c.wait} · 완료 ${c.done}`);
   say(pick(CH), '새로고침 완료!');
@@ -753,6 +912,7 @@ function init() {
   renderAll();
   buildMap();
   bind();
+  wxInit();
 
   /* PWA: 서비스 워커 */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
