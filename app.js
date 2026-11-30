@@ -227,6 +227,50 @@ function nowLabel() {
   const p = (n) => String(n).padStart(2, '0');
   return `${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
+
+/* ---------------- 연두 임신 주수 · D-day (Asia/Seoul 기준) ---------------- */
+const BABY_DUE = { y: 2027, m: 2, d: 26 }; /* 분만예정일 = 임신 40주 0일 */
+const BABY_TERM_DAYS = 280;                /* 40주 */
+
+function seoulToday(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(date);
+  const pick = (t) => Number((parts.find((p) => p.type === t) || {}).value);
+  return { y: pick('year'), m: pick('month'), d: pick('day') };
+}
+
+function babyProgress(date = new Date()) {
+  const t = seoulToday(date);
+  const today = Date.UTC(t.y, t.m - 1, t.d);
+  const due = Date.UTC(BABY_DUE.y, BABY_DUE.m - 1, BABY_DUE.d);
+  const dday = Math.round((due - today) / 86400000);
+  const passed = BABY_TERM_DAYS - dday; /* 임신 경과일 = 280 - D-day */
+  return { dday, weeks: Math.floor(passed / 7), days: ((passed % 7) + 7) % 7, passed };
+}
+
+function renderBabyBadge() {
+  const badge = $('#pregBadge');
+  if (!badge) return;
+  const b = babyProgress();
+  const label = `연두 ${b.weeks}주 ${b.days}일`;
+  const ddayText = b.dday > 0 ? `D-${b.dday}` : b.dday === 0 ? 'D-DAY' : `D+${-b.dday}`;
+  const week = $('#pregWeek');
+  const dday = $('#pregDday');
+  /* 값이 바뀜 때만 DOM 터치 (30초 주기 갱신이 화면을 흔들지 않게) */
+  if (week && week.textContent !== label) week.textContent = label;
+  if (dday && dday.textContent !== ddayText) dday.textContent = ddayText;
+  badge.title = `분만예정일 2027-02-26 · 임신 ${b.weeks}주 ${b.days}일 (${b.passed}일째) · ${ddayText}`;
+  badge.dataset.dday = String(b.dday);
+}
+
+function startBabyClock() {
+  renderBabyBadge();
+  /* 자정이 지나 날짜가 바뀌면 자동 갱신 (30초마다 재계산 · 가벼운 연산) */
+  setInterval(renderBabyBadge, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderBabyBadge(); });
+  window.addEventListener('focus', renderBabyBadge);
+}
 function counts() {
   const c = { doing: 0, wait: 0, plan: 0, done: 0 };
   DATA.items.forEach((i) => { if (c[i.status] !== undefined) c[i.status] += 1; });
@@ -577,7 +621,7 @@ function renderStatus() {
 }
 
 function renderAll() {
-  renderHeader(); renderOfficeCounts(); renderStatus(); renderFilters(); renderFeed(); updatePins();
+  renderHeader(); renderBabyBadge(); renderOfficeCounts(); renderStatus(); renderFilters(); renderFeed(); updatePins();
 }
 
 /* ---------------- 날씨 · 미세먼지 (대구 북구 관음동) ---------------- */
@@ -917,6 +961,7 @@ function init() {
   buildMap();
   bind();
   wxInit();
+  startBabyClock();
 
   /* PWA: 서비스 워커 */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
