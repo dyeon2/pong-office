@@ -1,6 +1,7 @@
 /* ============================================================
    퐁이 오피스 · app.js
-   도연 님의 리뷰 · 임신축하박스 · 설문 · 앱테크 현황 + 움직이는 캐릭터
+   도연 님의 리뷰 · 임신축하박스 · 설문 · 앱테크 현황
+   3D 클레이 오피스 · 5개 파트 핀 · 미니 캐릭터
    ============================================================ */
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -74,36 +75,45 @@ const ART = {
   </svg>`,
 };
 
-/* ---------------- 팀 · 방 ---------------- */
-const TEAMS = {
-  office: { name: '퐁이',       room: 'meeting', chars: ['pong'],   desc: '회의실 · 총괄' },
-  review: { name: '리뷰팀',     room: 'work',    chars: ['bear'],   desc: '작업실 · 곰돌이' },
-  gift:   { name: '축하박스팀', room: 'work',    chars: ['rabbit'], desc: '작업실 · 토끼' },
-  survey: { name: '설문·앱테크팀', short: '설문팀', room: 'lounge', chars: ['sheep'], desc: '휴게실 · 양' },
+/* ---------------- 5개 파트 (지도 핀) ---------------- */
+const PARTS = {
+  review:   { icon: '📝', label: '리뷰 대행',     sub: '쿠팡 · 다이소 · 올리브영',          cats: ['review'],           char: 'bear',   pin: [17, 27], lines: ['리뷰 쓰는 중!', '쿠팡 잔여 0건!', '다이소도 끝냈어'] },
+  gift:     { icon: '🎁', label: '임신축하박스',  sub: '12/1 페넬로페 · 르소메 등',         cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '12/1 10시!', '박스 왔다!'] },
+  survey:   { icon: '📋', label: '설문·앱테크',   sub: '공공 설문 22건 · 맘큐 · 네이버페이', cats: ['survey', 'apptech'], char: 'sheep',  pin: [16, 70], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
+  schedule: { icon: '📅', label: '12월 일정',     sub: '속눈썹 · 로즈마리 · 베이비페어 · 치과', cats: ['schedule'],        char: 'pong',   pin: [83, 59], lines: ['12/3 속눈썹!', '12/4 로즈마리', '일정 챙길게'] },
+  office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 27주차',            cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '연두야 안녕'] },
 };
+const CHAR_NAME = { pong: '퐁이', bear: '곰돌이', rabbit: '토끼', sheep: '양' };
+/* 배경 그림 속 캐릭터 위치 (스포트라이트) */
+const CHAR_AT = { bear: [37, 40], rabbit: [64, 41], pong: [26, 58], sheep: [68, 60] };
 
-const ROOMS = {
-  meeting: { label: '회의실', icon: '🗣️', pill: [50, 15], spots: [[44, 40], [44, 52], [44, 64], [62, 40], [62, 52], [62, 64], [49, 75], [45, 71], [40, 58]] },
-  work:    { label: '작업실', icon: '💻', pill: [19, 21], spots: [[20, 44], [26, 50], [20, 60], [27, 60]] },
-  lounge:  { label: '휴게실', icon: '☕', pill: [27, 66], spots: [[32, 76], [36, 79], [44, 74], [47, 78]] },
-  sleep:   { label: '수면실', icon: '🛏️', pill: [84, 23], spots: [[83, 62], [88, 60], [85, 47], [90, 52]] },
+/* ---------------- 움직이는 미니 캐릭터 ---------------- */
+const ZONES = {
+  left:  [[10, 62], [14, 70], [19, 77], [24, 84], [30, 90], [36, 93]],
+  mid:   [[40, 93], [48, 95], [56, 93], [62, 88], [66, 81]],
+  right: [[71, 82], [77, 74], [83, 67], [88, 59], [86, 73], [80, 88]],
+  back:  [[7, 52], [93, 40]],
 };
-const ROOM_TEAMS = { meeting: ['office'], work: ['review', 'gift'], lounge: ['survey'], sleep: [] };
+const HUB = [50, 92];
 
-/* ---------------- 캐릭터 ---------------- */
-const CHARS = [
-  { id: 'pong',   name: '퐁이',   team: 'office', home: 'meeting', spot: [49, 75], lines: ['회의 시작할까?', '다들 모여~', '리뷰 잔여 0건!', '연두야 안녕', '오늘도 화이팅!'] },
-  { id: 'bear',   name: '곰돌이', team: 'review', home: 'work',    spot: [20, 44], lines: ['쿠팡 1,728건!', '리뷰 쓰는 중', '잔여 0건이야!', '꿀 한 숟갈~'] },
-  { id: 'rabbit', name: '토끼',   team: 'gift',   home: 'work',    spot: [26, 50], lines: ['무료만 신청!', '12/1 10시!', '깡총깡총', '박스 왔다!'] },
-  { id: 'sheep',  name: '양',     team: 'survey', home: 'lounge',  spot: [36, 79], lines: ['메에~', '출석 완료!', '누적 850원!', '포인트 줍줍'] },
+const WALKERS = [
+  { id: 'pong',   part: 'office',   zone: 'mid',   spot: [48, 95] },
+  { id: 'bear',   part: 'review',   zone: 'left',  spot: [24, 84] },
+  { id: 'rabbit', part: 'gift',     zone: 'right', spot: [77, 74] },
+  { id: 'sheep',  part: 'survey',   zone: 'right', spot: [86, 73] },
 ];
-const HUB = [50, 78];
 
 /* ---------------- 현황 데이터 ---------------- */
 const STATUS_LABEL = { doing: '실행중', wait: '예약대기', plan: '일정', done: '완료', memo: '메모' };
+const TEAM = {
+  office: { name: '퐁이',        char: 'pong' },
+  review: { name: '리뷰팀',      char: 'bear' },
+  gift:   { name: '축하박스팀',  char: 'rabbit' },
+  survey: { name: '설문·앱테크팀', char: 'sheep' },
+};
 
 const DATA = {
-  updated: '2026-11-30 21:20',
+  updated: '2026-11-30 21:55',
   items: [
     { id: 'r1', team: 'review', cat: 'review', status: 'done', date: '2026-11-30', day: '11/30 (월) · 오늘', time: '21:05',
       title: '쿠팡 리뷰 1,728건 · 잔여 0건', body: '마지막 3건까지 등록 끝냈어. 이제 쿠팡은 잔여 0건이야. 별점 5점 · 50자 이상으로 정리했어.',
@@ -191,7 +201,7 @@ const DATES = [
   { k: '2027-01-15', l: '1/15' },
 ];
 
-const state = { cat: 'all', status: 'all', date: 'all', teams: null, hot: null };
+const state = { cat: 'all', status: 'all', date: 'all', part: null, hot: null };
 
 /* ---------------- 메모 ---------------- */
 const MEMO_KEY = 'pongOffice.memos.v1';
@@ -218,7 +228,11 @@ function counts() {
   DATA.items.forEach((i) => { if (c[i.status] !== undefined) c[i.status] += 1; });
   return c;
 }
-const teamItems = (t) => DATA.items.filter((i) => i.team === t);
+function partItems(key) {
+  const p = PARTS[key];
+  if (!p) return [];
+  return p.cats ? DATA.items.filter((i) => p.cats.includes(i.cat)) : DATA.items.slice();
+}
 
 /* ---------------- 헤더 / 요약 ---------------- */
 function renderHeader() {
@@ -227,28 +241,6 @@ function renderHeader() {
   $('#subLine').textContent = `${nowLabel().split(' ')[1]} 기준 · 실행 ${c.doing} · 대기 ${c.wait} · 일정 ${c.plan} · 완료 ${c.done}`;
 }
 
-/* ---------------- 유닛 목록 ---------------- */
-function unitStatus(team) {
-  const it = teamItems(team);
-  const d = it.filter((i) => i.status === 'doing').length;
-  const w = it.filter((i) => i.status === 'wait').length;
-  if (d) return { s: 'doing', text: `실행 ${d}` };
-  if (w) return { s: 'wait', text: `대기 ${w}` };
-  return { s: 'done', text: '완료' };
-}
-function renderUnits() {
-  const keys = ['office', 'review', 'gift', 'survey'];
-  $('#units').innerHTML = keys.map((k) => {
-    const t = TEAMS[k];
-    const st = unitStatus(k);
-    const on = state.teams && state.teams.length === 1 && state.teams[0] === k ? ' is-on' : '';
-    return `<button class="unit${on}" data-team="${k}" role="listitem">
-      <span class="u-top"><span class="dot ${st.s}"></span><span class="u-ava">${ART[t.chars[0]]}</span><b>${t.short || t.name}</b></span>
-      <span class="u-room">${t.desc}</span>
-      <span class="u-stat ${st.s}">${st.text}</span>
-    </button>`;
-  }).join('');
-}
 function renderOfficeCounts() {
   const c = counts();
   $('#officeCounts').innerHTML =
@@ -258,19 +250,61 @@ function renderOfficeCounts() {
     `<span class="c-done">완료 <b>${c.done}</b></span>`;
 }
 
-/* ---------------- 지도 ---------------- */
+/* ---------------- 지도 : 핀 5개 ---------------- */
 let CH = [];
 let gathering = false;
 let gatherT = null;
 
-function buildMap() {
-  $('#rooms').innerHTML = Object.entries(ROOMS).map(([k, r]) =>
-    `<button class="room" data-room="${k}" style="left:${r.pill[0]}%;top:${r.pill[1]}%">${r.icon} ${r.label} <b>0</b></button>`
+function buildPins() {
+  $('#pins').innerHTML = Object.entries(PARTS).map(([k, p]) =>
+    `<button class="pin" data-part="${k}" type="button" style="left:${p.pin[0]}%;top:${p.pin[1]}%"
+       aria-pressed="false" title="${esc(p.label)} · ${esc(p.sub)}">
+       <span class="pin-ico" aria-hidden="true">${p.icon}</span><span class="pin-txt">${esc(p.label)}</span>
+       <i class="pin-dot" aria-hidden="true"></i>
+     </button>`
   ).join('');
+}
+
+function updatePins() {
+  $$('#pins .pin').forEach((btn) => {
+    const k = btn.dataset.part;
+    const on = state.part === k;
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    const hot = partItems(k).some((i) => i.status === 'doing');
+    const dot = btn.querySelector('.pin-dot');
+    dot.classList.toggle('hot', hot);
+    dot.classList.toggle('cool', !hot);
+  });
+}
+
+/* 배경 캐릭터 스포트라이트 */
+function buildSpots() {
+  $('#spots').innerHTML = Object.keys(CHAR_AT).map((k) =>
+    `<i class="spot" data-char="${k}" style="left:${CHAR_AT[k][0]}%;top:${CHAR_AT[k][1]}%"></i>`).join('');
+}
+function spotlight(charId) {
+  $$('#spots .spot').forEach((el) => el.classList.toggle('on', el.dataset.char === charId));
+}
+
+/* 말풍선 */
+function setBubble(main, sub) {
+  $('#tipMain').textContent = main;
+  $('#tipSub').textContent = sub || '';
+  const b = $('#tipBub');
+  b.classList.remove('pop');
+  void b.offsetWidth;
+  b.classList.add('pop');
+}
+
+/* ---------------- 미니 캐릭터 ---------------- */
+function buildMap() {
+  buildPins();
+  buildSpots();
 
   const box = $('#chars');
   box.innerHTML = '';
-  CH = CHARS.map((c, i) => {
+  CH = WALKERS.map((c, i) => {
     const el = document.createElement('div');
     el.className = 'ch';
     el.dataset.id = c.id;
@@ -280,7 +314,7 @@ function buildMap() {
     el.innerHTML = `<div class="bub"></div><div class="body">${ART[c.id]}</div><div class="sh"></div>`;
     box.appendChild(el);
     const o = {
-      ...c, el, room: c.home,
+      ...c, el, zone: c.zone,
       bodyEl: el.querySelector('.body'),
       bubEl: el.querySelector('.bub'),
       busy: false, x: c.spot[0], y: c.spot[1],
@@ -290,15 +324,7 @@ function buildMap() {
     el.addEventListener('click', (ev) => { ev.stopPropagation(); poke(o); });
     return o;
   });
-  updateRoomCounts();
-}
-
-function updateRoomCounts() {
-  $$('.room').forEach((btn) => {
-    const r = btn.dataset.room;
-    const n = CH.filter((c) => c.room === r).length;
-    btn.querySelector('b').textContent = n;
-  });
+  updatePins();
 }
 
 function place(c, x, y, ms) {
@@ -312,21 +338,20 @@ function place(c, x, y, ms) {
   c.wt = setTimeout(() => c.el.classList.remove('walk'), ms);
 }
 
-async function walkTo(c, room, spot) {
+async function walkTo(c, zone, spot) {
   if (c.busy) return;
   c.busy = true;
-  if (c.room !== room) {
-    place(c, HUB[0] + rnd(-3, 3), HUB[1] + rnd(-2, 1), 720);
-    await sleep(740);
+  if (c.zone !== zone) {
+    place(c, HUB[0] + rnd(-4, 4), HUB[1] + rnd(-3, 1), 760);
+    await sleep(780);
     place(c, spot[0], spot[1], 980);
     await sleep(1000);
-    c.room = room;
+    c.zone = zone;
   } else {
     place(c, spot[0], spot[1], 1050);
     await sleep(1080);
   }
   c.busy = false;
-  updateRoomCounts();
 }
 
 function say(c, text, ms = 2200) {
@@ -337,51 +362,52 @@ function say(c, text, ms = 2200) {
   c.bt = setTimeout(() => c.bubEl.classList.remove('show'), ms);
 }
 
-function freeSpot(room, avoid) {
-  const spots = ROOMS[room].spots.filter((s) => !avoid || s[0] !== avoid[0] || s[1] !== avoid[1]);
-  return pick(spots.length ? spots : ROOMS[room].spots);
+function freeSpot(zone, avoid) {
+  const spots = ZONES[zone].filter((s) => !avoid || s[0] !== avoid[0] || s[1] !== avoid[1]);
+  return pick(spots.length ? spots : ZONES[zone]);
 }
 
 /* 산책 · 잡담 루프 */
 setInterval(() => {
-  if (document.hidden || gathering) return;
+  if (document.hidden || gathering || !CH.length) return;
   const idle = CH.filter((c) => !c.busy);
   if (!idle.length) return;
   const c = pick(idle);
-  if (Math.random() < 0.34) { say(c, pick(c.lines)); return; }
-  walkTo(c, c.room, freeSpot(c.room, [c.x, c.y]));
+  if (Math.random() < 0.34) { say(c, pick(PARTS[c.part].lines)); return; }
+  walkTo(c, c.zone, freeSpot(c.zone, [c.x, c.y]));
 }, 2700);
 
-/* 가끔 다른 방으로 이동 */
+/* 가끔 다른 구역으로 이동 */
 setInterval(() => {
-  if (document.hidden || gathering) return;
+  if (document.hidden || gathering || !CH.length) return;
   const idle = CH.filter((c) => !c.busy);
   if (!idle.length) return;
   const c = pick(idle);
-  const others = Object.keys(ROOMS).filter((r) => r !== c.room);
-  const room = Math.random() < 0.45 ? 'meeting' : pick(others);
-  const spot = freeSpot(room);
+  const zones = Object.keys(ZONES).filter((z) => z !== c.zone);
+  const zone = Math.random() < 0.5 ? 'mid' : pick(zones);
   say(c, pick(['저기 갔다 올게!', '잠깐 다녀올게', '따라와~']));
-  walkTo(c, room, spot);
+  walkTo(c, zone, freeSpot(zone));
 }, 11000);
 
 /* 회의 소집 */
+const MEET_SPOTS = [[38, 88], [46, 92], [54, 92], [62, 86], [50, 82], [42, 80]];
 function gather() {
   gathering = true;
-  $('#map').classList.add('gathering');
-  const seats = ROOMS.meeting.spots.slice(0, 6);
+  const map = $('#map');
+  map.classList.add('gathering');
+  const seats = MEET_SPOTS.slice(0, CH.length);
   const order = CH.slice().sort(() => Math.random() - 0.5);
   order.forEach((c, i) => {
     c.busy = false;
-    walkTo(c, 'meeting', seats[i % seats.length]);
-    if (i < 3) setTimeout(() => say(c, pick(['네!', '출석!', '옹?', '왔어요']), 1500), 900 + i * 420);
+    walkTo(c, 'mid', seats[i % seats.length]);
+    if (i < 4) setTimeout(() => say(c, pick(['네!', '출석!', '옹?', '왔어요']), 1500), 900 + i * 420);
   });
-  say(CH[0], '회의 시작!', 2600);
+  setTimeout(() => say(CH[0], '회의 시작!', 2600), 1500);
   toast('회의실로 다 모였어 🗣️');
   clearTimeout(gatherT);
   gatherT = setTimeout(() => {
     gathering = false;
-    $('#map').classList.remove('gathering');
+    map.classList.remove('gathering');
     say(CH[0], '해산~ 수고했어!');
     disperse();
   }, 15000);
@@ -389,64 +415,62 @@ function gather() {
 
 function disperse() {
   CH.forEach((c, i) => {
-    setTimeout(() => { c.busy = false; walkTo(c, c.home, freeSpot(c.home)); }, i * 220);
+    setTimeout(() => { c.busy = false; walkTo(c, c.zone, freeSpot(c.zone)); }, i * 220);
   });
-  $$('.room').forEach((b) => b.classList.remove('is-on'));
 }
 
-/* 방 · 캐릭터 탭 */
-function focusRoom(room) {
-  if (room === 'meeting') {
-    $$('.room').forEach((b) => b.classList.toggle('is-on', b.dataset.room === 'meeting'));
-    setTeams(null);
+/* ---------------- 파트 열기 ---------------- */
+function focusPart(key) {
+  const p = PARTS[key];
+  if (!p) return;
+
+  if (key === 'office') {
     gather();
-    return;
+  } else {
+    gathering = false;
+    clearTimeout(gatherT);
+    $('#map').classList.remove('gathering');
   }
-  gathering = false;
-  clearTimeout(gatherT);
-  $('#map').classList.remove('gathering');
-  $$('.room').forEach((b) => b.classList.toggle('is-on', b.dataset.room === room));
-  const teams = ROOM_TEAMS[room] || [];
-  setTeams(teams);
-  if (!teams.length) {
-    const c = pick(CH);
-    c.busy = false;
-    walkTo(c, room, freeSpot(room));
-    setTimeout(() => say(c, 'Zzz…', 2800), 1000);
-    toast(`${ROOMS[room].label} · 낮잠 타임 💤`);
-    return;
-  }
+
+  state.part = key;
+  state.cat = 'all'; state.status = 'all'; state.date = 'all';
+  const n = partItems(key).length;
+  setBubble(`${p.icon} ${p.label} · ${n}건`, p.sub);
+  spotlight(p.char);
+
+  /* 그 파트 미니 캐릭터가 대답 */
   CH.forEach((c, i) => {
-    if (teams.includes(c.team)) {
-      setTimeout(() => { c.busy = false; walkTo(c, room, freeSpot(room)); }, i * 140);
-      setTimeout(() => say(c, pick(c.lines)), 900 + i * 140);
-    }
+    if (c.part !== key) return;
+    c.busy = false;
+    setTimeout(() => { walkTo(c, c.zone, freeSpot(c.zone)); say(c, pick(p.lines), 2400); }, i * 120);
   });
-  toast(`${ROOMS[room].label} · ${teams.map((t) => TEAMS[t].name).join(', ')}`);
+
+  updatePins();
+  renderFilters();
+  renderFeed();
+  toast(key === 'office' ? '전체 회의 열었어 🏠' : `${p.label} ${n}건 열었어 ${p.icon}`);
+}
+
+function clearPart() {
+  state.part = null;
+  $$('#spots .spot').forEach((el) => el.classList.remove('on'));
+  setBubble('핀 눌러서 파트 열어 봐요 ✨', '');
+  updatePins();
+  renderFilters();
+  renderFeed();
 }
 
 function poke(c) {
-  say(c, pick(c.lines), 2500);
+  const p = PARTS[c.part];
+  say(c, pick(p.lines), 2500);
   try {
     c.bodyEl.animate(
       [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-7px) scale(1.08)' }, { transform: 'translateY(0) scale(1)' }],
       { duration: 430, easing: 'cubic-bezier(.3,1.4,.5,1)' }
     );
   } catch (e) {}
-  setTeams(teamItems(c.team).length ? [c.team] : null);
-  const t = TEAMS[c.team];
-  toast(`${c.name} · ${t.name} · ${t.desc}`);
-  const el = $(`.item[data-team="${c.team}"]`);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-function setTeams(teams) {
-  const filt = (teams || []).filter((t) => t !== 'nap');
-  state.teams = filt.length ? filt : null;
-  if (state.teams) { state.cat = 'all'; state.status = 'all'; state.date = 'all'; }
-  renderUnits();
-  renderFilters();
-  renderFeed();
+  spotlight(p.char);
+  toast(`${CHAR_NAME[c.id]} · ${p.icon} ${p.label}`);
 }
 
 /* ---------------- 필터 ---------------- */
@@ -466,17 +490,20 @@ function renderFilters() {
 
 /* ---------------- 피드 ---------------- */
 function pass(it) {
+  if (state.part) {
+    const p = PARTS[state.part];
+    if (p.cats && !p.cats.includes(it.cat)) return false;
+  }
   if (state.cat !== 'all' && it.cat !== state.cat) return false;
   if (state.status !== 'all' && it.status !== state.status) return false;
   if (state.date !== 'all' && it.date !== state.date) return false;
-  if (state.teams && !state.teams.includes(it.team)) return false;
   return true;
 }
 
 function itemHTML(it) {
-  const t = TEAMS[it.team] || TEAMS.office;
+  const t = TEAM[it.team] || TEAM.office;
   return `<article class="item${state.hot === it.id ? ' is-hot' : ''}" data-team="${it.team}" data-id="${it.id}">
-    <div class="who">${ART[t.chars[0]]}</div>
+    <div class="who">${ART[t.char]}</div>
     <div>
       <div class="item-head"><b>${t.name}</b><span>${it.time}</span><span class="badge ${it.status}">${STATUS_LABEL[it.status]}</span></div>
       <div class="bubble-card">
@@ -504,12 +531,14 @@ function renderFeed() {
   const wrap = $('#feed');
   let html = '';
 
-  if (state.teams) {
-    html += `<div class="filter-note">${state.teams.map((t) => TEAMS[t].name).join(' · ')} 현황만 보고 있어
-      <button class="tagx" id="clearTeams">전체 보기 ✕</button></div>`;
+  if (state.part) {
+    const p = PARTS[state.part];
+    const n = partItems(state.part).filter(pass).length;
+    html += `<div class="filter-note">${p.icon} <b>${p.label}</b> · ${n}건 보고 있어
+      <button class="tagx" id="clearPart">전체 보기 ✕</button></div>`;
   }
 
-  const showMemos = !state.teams && state.cat === 'all' && state.status === 'all' && state.date === 'all' && memos.length;
+  const showMemos = !state.part && state.cat === 'all' && state.status === 'all' && state.date === 'all' && memos.length;
   if (showMemos) {
     html += `<div class="day">지금 · 내 메모</div>`;
     html += memos.map((m, i) => memoHTML(m, i)).join('');
@@ -544,7 +573,7 @@ function renderStatus() {
 }
 
 function renderAll() {
-  renderHeader(); renderOfficeCounts(); renderUnits(); renderStatus(); renderFilters(); renderFeed(); updateRoomCounts();
+  renderHeader(); renderOfficeCounts(); renderStatus(); renderFilters(); renderFeed(); updatePins();
 }
 
 /* ---------------- 요약 시트 ---------------- */
@@ -573,7 +602,7 @@ function openSummary() {
 function buildPrompt() {
   const c = counts();
   const next = DATA.items.filter((i) => i.status === 'wait')[0];
-  const filt = state.teams ? ` (${state.teams.map((t) => TEAMS[t].name).join(', ')}만)` : '';
+  const filt = state.part ? ` (${PARTS[state.part].label}만)` : '';
   return `퐁이, 퐁이 오피스 현황 정리해서 알려줘${filt}. 지금 실행중 ${c.doing}건 · 예약대기 ${c.wait}건 · 12월 일정 ${c.plan}건 · 완료 ${c.done}건이고, 다음은 ${next.day.replace(' · 오늘', '')} ${next.time} ${next.title}이야. 임신은 27주차(예정일 2027-02-26)고, 맘큐는 매일 09:05 출석 중이야.`;
 }
 async function copyText(text) {
@@ -608,33 +637,23 @@ function addMemo() {
 
 /* ---------------- 이벤트 연결 ---------------- */
 function bind() {
-  $('#units').addEventListener('click', (e) => {
-    const btn = e.target.closest('.unit');
+  $('#pins').addEventListener('click', (e) => {
+    const btn = e.target.closest('.pin');
     if (!btn) return;
-    const team = btn.dataset.team;
-    const t = TEAMS[team];
-    setTeams([team]);
-    $$('.room').forEach((b) => b.classList.toggle('is-on', b.dataset.room === t.room));
-    CH.forEach((c, i) => {
-      if (c.team === team) { setTimeout(() => { c.busy = false; walkTo(c, t.room, freeSpot(t.room)); }, i * 120); say(c, pick(c.lines), 2200); }
-    });
-    const el = $(`.item[data-team="${team}"]`);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    focusPart(btn.dataset.part);
   });
 
-  $('#rooms').addEventListener('click', (e) => {
-    const btn = e.target.closest('.room');
-    if (btn) focusRoom(btn.dataset.room);
-  });
-
-  $('#btnCall').addEventListener('click', (e) => { e.stopPropagation(); gather(); });
+  $('#btnCall').addEventListener('click', (e) => { e.stopPropagation(); focusPart('office'); });
 
   $('#filters').addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
     state[chip.dataset.fkey] = chip.dataset.val;
-    state.teams = null;
-    renderUnits(); renderFilters(); renderFeed();
+    state.part = null;
+    $$('#spots .spot').forEach((el) => el.classList.remove('on'));
+    setBubble('핀 눌러서 파트 열어 봐요 ✨', '');
+    updatePins();
+    renderFilters(); renderFeed();
   });
 
   $('#feed').addEventListener('click', async (e) => {
@@ -654,12 +673,7 @@ function bind() {
       renderFeed();
       return;
     }
-    const clr = e.target.closest('#clearTeams');
-    if (clr) { setTeams(null); $$('.room').forEach((b) => b.classList.remove('is-on')); }
-  });
-
-  $('#filters').addEventListener('click', (e) => {
-    if (e.target.closest('#clearTeams')) setTeams(null);
+    if (e.target.closest('#clearPart')) clearPart();
   });
 
   $('#btnRefresh').addEventListener('click', refresh);
@@ -698,15 +712,17 @@ function bind() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       setTab('feed');
-      state.cat = 'gift'; state.teams = null; state.status = 'all'; state.date = 'all';
-      renderFilters(); renderFeed();
+      state.part = null; state.cat = 'gift'; state.status = 'all'; state.date = 'all';
+      $$('#spots .spot').forEach((el) => el.classList.remove('on'));
+      setBubble('핀 눌러서 파트 열어 봐요 ✨', '');
+      updatePins(); renderFilters(); renderFeed();
       $('#feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }));
 
-  /* 캐릭터를 탭하면 한 번 인사 */
+  /* 처음엔 인사만, 회의는 살짝 뒤에 */
   setTimeout(() => say(CH[0], '어서 와!', 2200), 1200);
-  setTimeout(() => { if (!document.hidden && !gathering) gather(); }, 3000);
+  setTimeout(() => { if (!document.hidden && !gathering) gather(); }, 3200);
 }
 
 function setTab(which) {

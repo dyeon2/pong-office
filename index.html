@@ -26,7 +26,7 @@
         <h1>퐁이</h1>
         <span class="role">이도연 비서실</span>
       </div>
-      <p class="sub" id="subLine">11/30 (월) 21:20 기준 · 조용히 일하는 중</p>
+      <p class="sub" id="subLine">11/30 (월) 21:55 기준 · 조용히 일하는 중</p>
     </div>
     <div class="top-btns">
       <button class="ibtn" id="btnSummary" aria-label="오늘 요약 보기">
@@ -45,26 +45,30 @@
 
   <main>
     <section class="card office" id="office" aria-label="퐁이 오피스">
-      <div class="office-top">
-        <div class="office-name">🏢 퐁이 오피스<span class="live-dot" aria-hidden="true"></span></div>
-        <div class="office-counts" id="officeCounts"></div>
-        <button class="mini-btn" id="btnCollapse" aria-expanded="true" aria-controls="officeBody">접기</button>
+      <div class="map-head">
+        <span class="map-title"><i class="dash" aria-hidden="true"></i>OFFICE MAP · 5 ROOMS</span>
+        <span class="map-sub">핀을 눌러 이동</span>
       </div>
 
-      <div class="office-body" id="officeBody">
-        <div class="units" id="units" role="list"></div>
-
-        <div class="mapbox">
-          <div class="map" id="map">
-            <img class="map-img" src="./assets/office-bg.png" alt="회의실·작업실·휴게실·수면실이 있는 퐁이 오피스 아이소메트릭 지도">
-            <div class="table-glow" aria-hidden="true"></div>
-            <div class="rooms" id="rooms"></div>
-            <div class="chars" id="chars" aria-hidden="true"></div>
-            <div class="meet-tag">🗣️ 회의 중</div>
-            <button class="call-btn" id="btnCall">📣 회의 소집</button>
+      <div class="map-wrap" id="mapWrap">
+        <div class="map" id="map">
+          <img class="map-img" src="./assets/office-bg.jpg" alt="퐁이와 친구들이 노트북으로 일하는 하늘색 3D 클레이 오피스">
+          <div class="spots" id="spots" aria-hidden="true"></div>
+          <div class="meet-glow" aria-hidden="true"></div>
+          <div class="chars" id="chars" aria-hidden="true"></div>
+          <div class="pins" id="pins" role="group" aria-label="파트 핀"></div>
+          <div class="tip-bub" id="tipBub" aria-live="polite">
+            <b id="tipMain">핀 눌러서 파트 열어 봐요 ✨</b>
+            <span id="tipSub"></span>
           </div>
-          <p class="map-hint">방을 탭하면 친구들이 그 방으로 모여요</p>
+          <div class="meet-tag">🗣️ 회의 중</div>
+          <button class="call-btn" id="btnCall">📣 회의 소집</button>
         </div>
+      </div>
+
+      <div class="map-foot">
+        <div class="office-counts" id="officeCounts"></div>
+        <button class="mini-btn" id="btnCollapse" aria-expanded="true" aria-controls="mapWrap">접기</button>
       </div>
     </section>
 
