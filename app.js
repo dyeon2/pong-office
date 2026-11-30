@@ -89,18 +89,17 @@ const CHAR_AT = { bear: [37, 40], rabbit: [64, 41], pong: [26, 58], sheep: [68, 
 
 /* ---------------- 움직이는 미니 캐릭터 ---------------- */
 const ZONES = {
-  left:  [[10, 62], [14, 70], [19, 77], [24, 84], [30, 90], [36, 93]],
-  mid:   [[40, 93], [48, 95], [56, 93], [62, 88], [66, 81]],
-  right: [[71, 82], [77, 74], [83, 67], [88, 59], [86, 73], [80, 88]],
-  back:  [[7, 52], [93, 40]],
+  left:  [[15, 64], [19, 71], [23, 78], [27, 85], [32, 90], [37, 93]],
+  mid:   [[41, 93], [48, 95], [55, 93], [61, 88], [66, 82]],
+  right: [[71, 84], [76, 78], [81, 72], [86, 66], [84, 80], [78, 88]],
 };
 const HUB = [50, 92];
 
 const WALKERS = [
   { id: 'pong',   part: 'office',   zone: 'mid',   spot: [48, 95] },
-  { id: 'bear',   part: 'review',   zone: 'left',  spot: [24, 84] },
-  { id: 'rabbit', part: 'gift',     zone: 'right', spot: [77, 74] },
-  { id: 'sheep',  part: 'survey',   zone: 'right', spot: [86, 73] },
+  { id: 'bear',   part: 'review',   zone: 'left',  spot: [23, 78] },
+  { id: 'rabbit', part: 'gift',     zone: 'right', spot: [74, 82] },
+  { id: 'sheep',  part: 'survey',   zone: 'right', spot: [85, 68] },
 ];
 
 /* ---------------- 현황 데이터 ---------------- */
