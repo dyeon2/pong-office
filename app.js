@@ -83,18 +83,18 @@ const TEAMS = {
 };
 
 const ROOMS = {
-  meeting: { label: '회의실', icon: '🗣️', pill: [50, 15], spots: [[43, 40], [43, 52], [43, 64], [63, 40], [63, 52], [63, 64], [49, 80], [54, 82], [46, 76]] },
-  work:    { label: '작업실', icon: '💻', pill: [19, 21], spots: [[16, 42], [24, 48], [18, 57], [24, 58]] },
-  lounge:  { label: '휴게실', icon: '☕', pill: [28, 61], spots: [[32, 76], [36, 79], [44, 74], [47, 78]] },
-  sleep:   { label: '수면실', icon: '🛏️', pill: [84, 23], spots: [[82, 61], [88, 64], [86, 48], [78, 56]] },
+  meeting: { label: '회의실', icon: '🗣️', pill: [50, 15], spots: [[44, 40], [44, 52], [44, 64], [62, 40], [62, 52], [62, 64], [49, 75], [45, 71], [40, 58]] },
+  work:    { label: '작업실', icon: '💻', pill: [19, 21], spots: [[20, 44], [26, 50], [20, 60], [27, 60]] },
+  lounge:  { label: '휴게실', icon: '☕', pill: [27, 66], spots: [[32, 76], [36, 79], [44, 74], [47, 78]] },
+  sleep:   { label: '수면실', icon: '🛏️', pill: [84, 23], spots: [[83, 62], [88, 60], [85, 47], [90, 52]] },
 };
 const ROOM_TEAMS = { meeting: ['office'], work: ['review', 'gift'], lounge: ['survey'], sleep: [] };
 
 /* ---------------- 캐릭터 ---------------- */
 const CHARS = [
-  { id: 'pong',   name: '퐁이',   team: 'office', home: 'meeting', spot: [50, 78], lines: ['회의 시작할까?', '다들 모여~', '리뷰 잔여 0건!', '연두야 안녕', '오늘도 화이팅!'] },
-  { id: 'bear',   name: '곰돌이', team: 'review', home: 'work',    spot: [16, 42], lines: ['쿠팡 1,728건!', '리뷰 쓰는 중', '잔여 0건이야!', '꿀 한 숟갈~'] },
-  { id: 'rabbit', name: '토끼',   team: 'gift',   home: 'work',    spot: [24, 48], lines: ['무료만 신청!', '12/1 10시!', '깡총깡총', '박스 왔다!'] },
+  { id: 'pong',   name: '퐁이',   team: 'office', home: 'meeting', spot: [49, 75], lines: ['회의 시작할까?', '다들 모여~', '리뷰 잔여 0건!', '연두야 안녕', '오늘도 화이팅!'] },
+  { id: 'bear',   name: '곰돌이', team: 'review', home: 'work',    spot: [20, 44], lines: ['쿠팡 1,728건!', '리뷰 쓰는 중', '잔여 0건이야!', '꿀 한 숟갈~'] },
+  { id: 'rabbit', name: '토끼',   team: 'gift',   home: 'work',    spot: [26, 50], lines: ['무료만 신청!', '12/1 10시!', '깡총깡총', '박스 왔다!'] },
   { id: 'sheep',  name: '양',     team: 'survey', home: 'lounge',  spot: [36, 79], lines: ['메에~', '출석 완료!', '누적 850원!', '포인트 줍줍'] },
 ];
 const HUB = [50, 78];
@@ -374,7 +374,7 @@ function gather() {
   order.forEach((c, i) => {
     c.busy = false;
     walkTo(c, 'meeting', seats[i % seats.length]);
-    setTimeout(() => say(c, pick(['네!', '출석!', '옹?', '왔어요', '삐약!'])), 700 + i * 240);
+    if (i < 3) setTimeout(() => say(c, pick(['네!', '출석!', '옹?', '왔어요']), 1500), 900 + i * 420);
   });
   say(CH[0], '회의 시작!', 2600);
   toast('회의실로 다 모였어 🗣️');

@@ -9,11 +9,11 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 화면 구조 (헤더 · 오피스 카드 · 필터 · 현황 피드 · 하단 바) |
-| `styles.css` | 크림/민트/라임 톤 디자인, 모바일 최적화, 캐릭터 애니메이션 |
+| `styles.css` | 하늘색·파랑 톤 디자인, 모바일 최적화, 캐릭터 애니메이션 |
 | `app.js` | 현황 데이터 + 캐릭터 이동/말풍선 + 필터 · 메모 · 요약 |
 | `manifest.json` | PWA 매니페스트 (홈 화면 추가용) |
 | `sw.js` | 서비스 워커 (오프라인에서도 마지막 화면 유지) |
-| `assets/office-bg.png` | 아이소메트릭 오피스 지도 (가운데 큰 회의실 테이블) |
+| `assets/office-bg.png` | 하늘색 아이소메트릭 오피스 지도 (회의실 테이블 + 화분·인형 소품) |
 | `assets/icon-192.png` `assets/icon-512.png` `assets/icon-maskable-512.png` `assets/apple-touch-icon.png` | 앱 아이콘 |
 
 ## 쓰는 법
