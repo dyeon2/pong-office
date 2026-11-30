@@ -1,0 +1,21 @@
+{
+  "name": "퐁이 오피스 · 이도연 비서실",
+  "short_name": "퐁이 오피스",
+  "description": "도연 님의 리뷰·임신축하박스·설문·앱테크 현황을 한눈에 보는 퐁이의 작은 오피스.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#FBF4E6",
+  "theme_color": "#FBF4E6",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

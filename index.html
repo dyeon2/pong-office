@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>퐁이 오피스 · 이도연 비서실</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E6">
+<meta name="description" content="퐁이의 작은 오피스 — 도연 님의 리뷰·임신축하박스·설문·앱테크 현황을 한눈에.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="퐁이 오피스">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="ava" id="ava" aria-hidden="true"></div>
+    <div class="me-txt">
+      <div class="name-row">
+        <h1>퐁이</h1>
+        <span class="role">이도연 비서실</span>
+      </div>
+      <p class="sub" id="subLine">11/30 (월) 21:20 기준 · 조용히 일하는 중</p>
+    </div>
+    <div class="top-btns">
+      <button class="ibtn" id="btnSummary" aria-label="오늘 요약 보기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h13M7 12h13M7 18h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="3.6" cy="6" r="1.5" fill="currentColor"/><circle cx="3.6" cy="12" r="1.5" fill="currentColor"/><circle cx="3.6" cy="18" r="1.5" fill="currentColor"/></svg>
+      </button>
+      <button class="ibtn" id="btnRefresh" aria-label="새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20.5 4v4.6h-4.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="화면 이동">
+    <button class="tab is-on" data-go="office" role="tab" aria-selected="true">🏢 오피스</button>
+    <button class="tab" data-go="feed" role="tab" aria-selected="false">📋 전체 현황</button>
+  </nav>
+
+  <main>
+    <section class="card office" id="office" aria-label="퐁이 오피스">
+      <div class="office-top">
+        <div class="office-name">🏢 퐁이 오피스<span class="live-dot" aria-hidden="true"></span></div>
+        <div class="office-counts" id="officeCounts"></div>
+        <button class="mini-btn" id="btnCollapse" aria-expanded="true" aria-controls="officeBody">접기</button>
+      </div>
+
+      <div class="office-body" id="officeBody">
+        <div class="units" id="units" role="list"></div>
+
+        <div class="mapbox">
+          <div class="map" id="map">
+            <img class="map-img" src="./assets/office-bg.png" alt="회의실·작업실·휴게실·수면실이 있는 퐁이 오피스 아이소메트릭 지도">
+            <div class="table-glow" aria-hidden="true"></div>
+            <div class="rooms" id="rooms"></div>
+            <div class="chars" id="chars" aria-hidden="true"></div>
+            <div class="meet-tag">🗣️ 회의 중</div>
+            <button class="call-btn" id="btnCall">📣 회의 소집</button>
+          </div>
+          <p class="map-hint">방을 탭하면 친구들이 그 방으로 모여요</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="statusline" id="statusline"></div>
+
+    <section class="filters" id="filters" aria-label="필터"></section>
+
+    <section class="feed" id="feed" aria-label="현황 피드"></section>
+
+    <p class="foot-note">
+      아이폰은 <b>공유 → 홈 화면에 추가</b> 하면 앱처럼 열려요.
+    </p>
+  </main>
+</div>
+
+<div class="dock">
+  <div class="dock-inner">
+    <div class="composer">
+      <button class="cbtn" id="btnPrompt">프롬프트</button>
+      <input id="memo" type="text" inputmode="text" autocomplete="off" placeholder="퐁이에게 한마디 남기기" aria-label="메모 입력">
+      <button class="send" id="btnSend" aria-label="메모 남기기">↑</button>
+    </div>
+    <nav class="bottomnav" aria-label="주요 화면">
+      <button class="bnav is-on" data-go="office">🏢 퐁이 오피스</button>
+      <button class="bnav" data-go="gift">🎁 혜택·설문</button>
+    </nav>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="오늘의 요약">
+  <div class="sheet-card" id="sheetCard"></div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
