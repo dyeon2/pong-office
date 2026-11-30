@@ -108,7 +108,7 @@ h1{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
 .spot{
   position:absolute;transform:translate(-50%,-50%) scale(.9);
   width:34%;height:34%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(126,210,255,.52),rgba(126,210,255,.16) 55%,rgba(126,210,255,0) 74%);
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,250,235,.28) 58%,rgba(255,250,235,0) 78%);
   opacity:0;transition:opacity .35s;
 }
 .spot.on{opacity:1;animation:spotPulse 2.4s ease-in-out infinite}
