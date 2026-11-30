@@ -79,8 +79,8 @@ const ART = {
 const PARTS = {
   review:   { icon: '📝', label: '리뷰 대행',     sub: '쿠팡 · 다이소 · 올리브영',          cats: ['review'],           char: 'bear',   pin: [17, 27], lines: ['리뷰 쓰는 중!', '쿠팡 잔여 0건!', '다이소도 끝냈어'] },
   gift:     { icon: '🎁', label: '임신축하박스',  sub: '12/1 페넬로페 · 르소메 등',         cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '12/1 10시!', '박스 왔다!'] },
-  survey:   { icon: '📋', label: '설문·앱테크',   sub: '공공 설문 22건 · 맘큐 · 네이버페이', cats: ['survey', 'apptech'], char: 'sheep',  pin: [16, 70], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
-  schedule: { icon: '📅', label: '12월 일정',     sub: '속눈썹 · 로즈마리 · 베이비페어 · 치과', cats: ['schedule'],        char: 'pong',   pin: [83, 59], lines: ['12/3 속눈썹!', '12/4 로즈마리', '일정 챙길게'] },
+  survey:   { icon: '📋', label: '설문·앱테크',   sub: '공공 설문 22건 · 맘큐 · 네이버페이', cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
+  schedule: { icon: '📅', label: '12월 일정',     sub: '속눈썹 · 로즈마리 · 베이비페어 · 치과', cats: ['schedule'],        char: 'pong',   pin: [82, 68], lines: ['12/3 속눈썹!', '12/4 로즈마리', '일정 챙길게'] },
   office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 27주차',            cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '연두야 안녕'] },
 };
 const CHAR_NAME = { pong: '퐁이', bear: '곰돌이', rabbit: '토끼', sheep: '양' };
