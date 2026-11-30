@@ -14,9 +14,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 /* ---------------- 캐릭터 그림 ---------------- */
 const ART = {
   pong: `<svg viewBox="0 0 44 44" aria-hidden="true">
-    <ellipse cx="18.6" cy="7.1" rx="3.2" ry="1.75" fill="#A9CB60" transform="rotate(-34 18.6 7.1)"/>
-    <ellipse cx="25.4" cy="6.8" rx="3.2" ry="1.75" fill="#97BD4D" transform="rotate(30 25.4 6.8)"/>
-    <path d="M22 9.6V7.4" stroke="#7FA83A" stroke-width="1.2" stroke-linecap="round"/>
+    <ellipse cx="17.9" cy="6.6" rx="3.7" ry="1.95" fill="#A9CB60" transform="rotate(-36 17.9 6.6)"/>
+    <ellipse cx="26.1" cy="6.3" rx="3.7" ry="1.95" fill="#97BD4D" transform="rotate(32 26.1 6.3)"/>
+    <path d="M22 9.6V7.2" stroke="#7FA83A" stroke-width="1.3" stroke-linecap="round"/>
     <path d="M22 9.2c8.7 0 14.4 7.1 14.4 17.2C36.4 35.8 30.3 42 22 42S7.6 35.8 7.6 26.4C7.6 16.3 13.3 9.2 22 9.2z" fill="#AADDEA" stroke="#83C8D9" stroke-width="1.3"/>
     <path d="M22 9.2c-5.5 0-9.9 3.1-12.1 8 3.4-2.5 7.3-3.8 12.1-3.8 4.6 0 8.6 1.3 12 3.8-2.2-4.9-6.5-8-12-8z" fill="#CDF0F7" opacity=".9"/>
     <ellipse cx="22" cy="30.2" rx="6.9" ry="5.2" fill="#FEFCF7"/>
