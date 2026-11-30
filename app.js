@@ -627,6 +627,8 @@ function wxChip(sel, v, g) {
 function wxTipText(d, g10, g25) {
   const worst = Math.max(g10.lvl || 0, g25.lvl || 0);
   const code = Number(d.code);
+  const hour = new Date().getHours();
+  const night = hour >= 21 || hour < 6;
   let tip;
   if (worst >= 4) tip = '😷 공기가 매우 나빠요 · 실내에서 쉬어요';
   else if (worst === 3) tip = '😷 공기가 나빠요 · 외출은 짧게, 마스크 챙겨요';
@@ -634,10 +636,12 @@ function wxTipText(d, g10, g25) {
   else if (WX_WET.includes(code)) tip = '☔ 비 와요 · 우산 챙겨요';
   else if (d.temp <= 2) tip = '🧣 쌀쌀해요 · 따뜻하게 입고 나가요';
   else if (d.temp >= 28) tip = '🥤 더워요 · 한낮 외출은 피해요';
+  else if (night) tip = '🌙 밤이에요 · 푹 쉬어요';
   else tip = '🌿 산책하기 좋은 날씨예요';
   const t = d.tomorrow;
   if (t && t.code !== null && t.code !== undefined && isFinite(Number(t.low)) && isFinite(Number(t.high))) {
-    tip += ` · 내일 ${(WX_MARK[t.code] || [])[0] || ''} ${Math.round(t.low)}°~${Math.round(t.high)}°`;
+    const ti = (WX_MARK[t.code] || [])[0] || '';
+    tip += ` · 내일 ${ti} ${Math.round(t.low)}°~${Math.round(t.high)}°`;
   }
   return tip;
 }
