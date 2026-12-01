@@ -29,7 +29,11 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  // 퐁이 가계부(/pong-office/ledger/)는 자체 서비스 워커가 관리한다 — 오피스 캐시로 덮지 않음
+  if (url.pathname.indexOf('/pong-office/ledger/') === 0) return;
 
   event.respondWith(
     fetch(req)

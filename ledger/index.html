@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>퐁이 가계부</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#E9F4FC">
+<meta name="description" content="도연 님의 살림을 포근하게 기록하는 퐁이 가계부 — 기록은 이 폰에만 저장돼요.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="퐁이 가계부">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <img class="brand-ico" src="./assets/icon-192.png" alt="" width="46" height="46">
+    <div class="brand-txt">
+      <h1>퐁이 가계부</h1>
+      <p id="subline">오늘도 알뜰하게 · 폰에만 저장돼요</p>
+    </div>
+  </header>
+
+  <div class="monthbar" id="monthbar">
+    <button class="mbtn" type="button" data-step="-1" aria-label="이전 달">‹</button>
+    <button class="mlabel" type="button" id="monthLabel" title="이번 달로 돌아가기">2026년 12월</button>
+    <button class="mbtn" type="button" data-step="1" aria-label="다음 달">›</button>
+  </div>
+
+  <main>
+
+    <!-- ================= 홈 · 기록 ================= -->
+    <section class="view is-on" data-view="home">
+
+      <div class="card sumcard">
+        <div class="sum-top">
+          <span class="sum-lb">이번 달 잔액</span>
+          <span class="sum-chip" id="sumChip">12월</span>
+        </div>
+        <div class="sum-balance" id="hBalance">0원</div>
+        <div class="sum-row">
+          <div class="sum-item in">
+            <span class="arw" aria-hidden="true">↓</span>
+            <span class="lb">수입</span>
+            <b id="hIncome">0원</b>
+          </div>
+          <div class="sum-item out">
+            <span class="arw" aria-hidden="true">↑</span>
+            <span class="lb">지출</span>
+            <b id="hExpense">0원</b>
+          </div>
+        </div>
+        <div class="budget" id="hBudget"></div>
+      </div>
+
+      <form class="card quick entry-form" id="quickForm" autocomplete="off">
+        <div class="quick-head">
+          <div class="seg" data-f="type" role="tablist" aria-label="수입·지출 선택">
+            <button type="button" role="tab" data-type="expense" class="is-on" aria-selected="true">지출</button>
+            <button type="button" role="tab" data-type="income" aria-selected="false">수입</button>
+          </div>
+          <span class="form-date-lbl" data-f="dateLbl">오늘</span>
+        </div>
+
+        <div class="amt-row">
+          <input class="amount" data-f="amount" type="text" inputmode="numeric" placeholder="0" aria-label="금액">
+          <span class="amt-won">원</span>
+        </div>
+
+        <div class="chips quick-amt" data-f="quickAmt">
+          <button type="button" data-add="1000">+1천</button>
+          <button type="button" data-add="5000">+5천</button>
+          <button type="button" data-add="10000">+1만</button>
+          <button type="button" data-add="50000">+5만</button>
+          <button type="button" data-add="0" class="reset">초기화</button>
+        </div>
+
+        <div class="cats" data-f="cats"></div>
+        <div class="chips pays" data-f="pays"></div>
+
+        <div class="meta-row">
+          <label class="date-field">
+            <span>날짜</span>
+            <input data-f="date" type="date" aria-label="날짜">
+          </label>
+          <input class="memo-field" data-f="memo" type="text" maxlength="40" placeholder="메모 (선택)" aria-label="메모">
+        </div>
+
+        <button class="primary" type="submit" data-f="submit">기록하기</button>
+      </form>
+
+      <div class="sec-head">
+        <h2>최근 기록</h2>
+        <button class="link" type="button" data-go="calendar">전체 보기 ›</button>
+      </div>
+      <div class="list" id="recentList"></div>
+    </section>
+
+    <!-- ================= 달력 · 내역 ================= -->
+    <section class="view" data-view="calendar">
+      <div class="card calcard">
+        <div class="cal-head" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-foot">
+          <span id="calFoot">이번 달 기록이 없어요</span>
+          <button class="link" type="button" id="btnToday">오늘</button>
+        </div>
+      </div>
+
+      <div class="card filterbar">
+        <input id="searchInput" type="search" placeholder="🔍 메모·카테고리 검색" aria-label="검색">
+        <select id="filterCat" aria-label="카테고리 필터"></select>
+      </div>
+
+      <div class="sec-head">
+        <h2 id="listTitle">이번 달 내역</h2>
+        <button class="link" type="button" id="clearDate" hidden>전체로</button>
+      </div>
+      <div class="list" id="entryList"></div>
+    </section>
+
+    <!-- ================= 통계 ================= -->
+    <section class="view" data-view="stats">
+      <div class="seg statseg" id="statSeg" role="tablist" aria-label="지출·수입 통계">
+        <button type="button" role="tab" data-stype="expense" class="is-on" aria-selected="true">지출</button>
+        <button type="button" role="tab" data-stype="income" aria-selected="false">수입</button>
+      </div>
+
+      <div class="card donutcard">
+        <div class="donut-wrap" id="donutWrap"></div>
+      </div>
+
+      <div class="card rankcard">
+        <div class="sec-head small"><h2 id="rankTitle">카테고리 순위</h2></div>
+        <div class="rank-list" id="rankList"></div>
+      </div>
+
+      <p class="tip-note" id="statNote">이번 달 지출을 카테고리별로 모아 봤어요.</p>
+    </section>
+
+    <!-- ================= 설정 · 백업 ================= -->
+    <section class="view" data-view="settings">
+      <div class="card setcard">
+        <h2>월 예산</h2>
+        <p class="hint" id="budgetHint">2026년 12월 예산</p>
+        <div class="budget-edit">
+          <input id="budgetInput" type="text" inputmode="numeric" placeholder="예: 1,000,000" aria-label="월 예산">
+          <button class="mini-primary" type="button" id="btnBudget">저장</button>
+        </div>
+        <p class="hint thin">예산은 달마다 따로 정할 수 있어요.</p>
+      </div>
+
+      <div class="card setcard">
+        <h2>백업 · 내보내기</h2>
+        <button class="rowbtn" type="button" id="btnCsv">
+          <span class="rb-ico">📄</span>
+          <span class="rb-txt"><b>CSV 내보내기</b><span>엑셀에서 한글 안 깨지게 저장</span></span>
+          <span class="rb-arw">›</span>
+        </button>
+        <button class="rowbtn" type="button" id="btnJson">
+          <span class="rb-ico">💾</span>
+          <span class="rb-txt"><b>JSON 백업 저장</b><span>기록·예산을 한 파일로</span></span>
+          <span class="rb-arw">›</span>
+        </button>
+        <label class="rowbtn" for="jsonFile">
+          <span class="rb-ico">📥</span>
+          <span class="rb-txt"><b>JSON 복원</b><span>백업 파일 불러오기</span></span>
+          <span class="rb-arw">›</span>
+        </label>
+        <input type="file" id="jsonFile" accept="application/json,.json" hidden>
+      </div>
+
+      <div class="card setcard note">
+        <h2>꼭 알아 두세요</h2>
+        <p>기록은 <b>이 폰의 브라우저(localStorage)에만</b> 저장돼요. 서버나 GitHub에는 올라가지 않아요.</p>
+        <p>대신 <b>브라우저 캐시·방문 기록을 지우거나 시크릿 모드로 열면 기록이 사라질 수 있어요.</b> 가끔 JSON 백업을 저장해 두면 안전해요.</p>
+        <p>아이폰은 사파리에서 <b>공유 → 홈 화면에 추가</b> 하면 앱처럼 열려요.</p>
+      </div>
+
+      <div class="card setcard">
+        <button class="rowbtn danger" type="button" id="btnReset">
+          <span class="rb-ico">🗑️</span>
+          <span class="rb-txt"><b>모든 기록 지우기</b><span>되돌릴 수 없어요</span></span>
+          <span class="rb-arw">›</span>
+        </button>
+      </div>
+
+      <p class="ver" id="verLine">퐁이 가계부 v1.0 · 기록 <b>0</b>건</p>
+    </section>
+
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="주요 화면">
+  <div class="tabbar-in">
+    <button class="tb is-on" type="button" data-go="home"><span class="ico" aria-hidden="true">🏠</span>홈·기록</button>
+    <button class="tb" type="button" data-go="calendar"><span class="ico" aria-hidden="true">📅</span>달력·내역</button>
+    <button class="tb" type="button" data-go="stats"><span class="ico" aria-hidden="true">📊</span>통계</button>
+    <button class="tb" type="button" data-go="settings"><span class="ico" aria-hidden="true">⚙️</span>설정·백업</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 내역 수정 시트 -->
+<div class="sheet" id="editSheet" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="내역 수정">
+    <div class="sheet-bar" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">기록 수정</h2>
+      <button class="iconbtn" type="button" data-close="1" aria-label="닫기">✕</button>
+    </div>
+
+    <form class="entry-form" id="sheetForm" autocomplete="off">
+      <div class="quick-head">
+        <div class="seg" data-f="type" role="tablist" aria-label="수입·지출 선택">
+          <button type="button" role="tab" data-type="expense" class="is-on" aria-selected="true">지출</button>
+          <button type="button" role="tab" data-type="income" aria-selected="false">수입</button>
+        </div>
+        <span class="form-date-lbl" data-f="dateLbl">오늘</span>
+      </div>
+
+      <div class="amt-row">
+        <input class="amount" data-f="amount" type="text" inputmode="numeric" placeholder="0" aria-label="금액">
+        <span class="amt-won">원</span>
+      </div>
+
+      <div class="chips quick-amt" data-f="quickAmt">
+        <button type="button" data-add="1000">+1천</button>
+        <button type="button" data-add="5000">+5천</button>
+        <button type="button" data-add="10000">+1만</button>
+        <button type="button" data-add="50000">+5만</button>
+        <button type="button" data-add="0" class="reset">초기화</button>
+      </div>
+
+      <div class="cats" data-f="cats"></div>
+      <div class="chips pays" data-f="pays"></div>
+
+      <div class="meta-row">
+        <label class="date-field">
+          <span>날짜</span>
+          <input data-f="date" type="date" aria-label="날짜">
+        </label>
+        <input class="memo-field" data-f="memo" type="text" maxlength="40" placeholder="메모 (선택)" aria-label="메모">
+      </div>
+
+      <div class="sheet-actions">
+        <button class="danger-ghost" type="button" id="btnDelete">삭제</button>
+        <button class="primary" type="submit">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 확인 창 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-ans="0"></div>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="./app.js?v=1"></script>
+</body>
+</html>

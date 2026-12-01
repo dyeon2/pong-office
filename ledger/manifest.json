@@ -1,0 +1,42 @@
+{
+  "name": "퐁이 가계부",
+  "short_name": "퐁이 가계부",
+  "description": "도연 님의 살림을 포근하게 기록하는 퐁이 가계부 — 기록은 이 폰에만 저장돼요.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "id": "/pong-office/ledger/",
+  "start_url": "/pong-office/ledger/",
+  "scope": "/pong-office/ledger/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#E9F4FC",
+  "theme_color": "#E9F4FC",
+  "categories": ["finance", "lifestyle"],
+  "icons": [
+    {
+      "src": "/pong-office/ledger/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pong-office/ledger/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pong-office/ledger/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/pong-office/ledger/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
