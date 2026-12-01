@@ -887,6 +887,8 @@ function wxPaint(vm) {
   $('#wxCond').textContent = n.cond || mk[1];
   $('#wxLow').textContent = wxNum(n.low, '°');
   $('#wxHigh').textContent = wxNum(n.high, '°');
+  const hl = $('.wx-hl');
+  if (hl) hl.title = `오늘 최저 ${wxNum(n.low, '°')} · 최고 ${wxNum(n.high, '°')}`;
 
   $('#wxFeel').textContent = wxNum(n.feels, '°');
   $('#wxHum').textContent = wxNum(n.humidity, '%');
