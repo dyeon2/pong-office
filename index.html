@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=14">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=14">
-<link rel="stylesheet" href="./styles.css?v=14">
+<link rel="stylesheet" href="./styles.css?v=15">
 </head>
 <body>
 <div class="app">
@@ -38,10 +38,13 @@
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="화면 이동">
-    <button class="tab is-on" data-go="office" role="tab" aria-selected="true">🏢 오피스</button>
-    <button class="tab" data-go="feed" role="tab" aria-selected="false">📋 전체 현황</button>
-  </nav>
+  <div class="tabs-row">
+    <nav class="tabs" role="tablist" aria-label="화면 이동">
+      <button class="tab is-on" data-go="office" role="tab" aria-selected="true">🏢 오피스</button>
+      <button class="tab" data-go="feed" role="tab" aria-selected="false">📋 전체 현황</button>
+    </nav>
+    <a class="tab-ledger" href="./ledger/" aria-label="퐁이 가계부 열기"><span class="tl-ico" aria-hidden="true">📒</span>가계부</a>
+  </div>
 
   <main>
     <section class="card wx" id="wx" aria-label="관음동 날씨와 미세먼지">
@@ -138,6 +141,6 @@
   <div class="sheet-card" id="sheetCard"></div>
 </div>
 
-<script src="./app.js?v=14"></script>
+<script src="./app.js?v=15"></script>
 </body>
 </html>
