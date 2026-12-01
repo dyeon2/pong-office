@@ -89,8 +89,8 @@ h1{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
 
 /* 올 택배 — 건수 배지 */
 .tab-parcel .tb-dot{
-  position:absolute;top:2px;right:3px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;
-  background:var(--mint);color:#fff;font-size:8.5px;font-weight:800;line-height:14px;letter-spacing:0;text-align:center;
+  position:absolute;top:4px;right:5px;min-width:13px;height:13px;padding:0 3px;border-radius:999px;
+  background:var(--mint);color:#fff;font-size:8px;font-weight:800;line-height:13px;letter-spacing:0;text-align:center;
   box-shadow:0 2px 6px rgba(56,169,229,.42);
 }
 .tab-parcel.is-on .tb-dot{background:#FFD86B;color:#23475F;box-shadow:0 2px 6px rgba(233,169,58,.42)}
@@ -602,7 +602,8 @@ h1{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
 body.view-parcel .office,
 body.view-parcel .statusline,
 body.view-parcel .filters,
-body.view-parcel .feed{display:none}
+body.view-parcel .feed,
+body.view-parcel .foot-note{display:none}
 
 .pc-head{position:relative;display:flex;align-items:center;gap:6px;padding:1px 3px 9px}
 .pc-title{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:1.2px;color:#8FA3B4;white-space:nowrap}
@@ -655,7 +656,7 @@ body.view-parcel .feed{display:none}
 /* 정보 줄 */
 .pc-rows{margin:0;display:grid;gap:4px}
 .pc-rows > div{display:flex;align-items:baseline;gap:8px;font-size:10.5px;line-height:1.35}
-.pc-rows dt{flex:none;width:52px;font-size:9.5px;font-weight:800;color:#A3B4C2;letter-spacing:-.2px}
+.pc-rows dt{flex:none;width:52px;font-size:9.5px;font-weight:800;color:#93A9BA;letter-spacing:-.2px}
 .pc-rows dd{margin:0;flex:1;min-width:0;font-weight:700;color:#41637A;letter-spacing:-.2px;word-break:keep-all;font-variant-numeric:tabular-nums}
 
 .pc-go{
