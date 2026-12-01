@@ -86,7 +86,7 @@ const PARTS = {
   gift:     { icon: '🎁', label: '임신축하박스',  sub: '더블하트 재확인 · 킨도 12/2',       cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '킨도 12/2 확인!', '더블하트 기다려!'] },
   survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 +12건 · 맘큐 · 네이버페이', cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
   schedule: { icon: '📅', label: '12월 일정',     sub: '속눈썹 · 입체초음파 · 베이비페어 · 치과', cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/3 속눈썹!', '12/4 입체초음파!', '일정 챙길게'] },
-  office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 27주 4일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '연두야 안녕'] },
+  office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 27주 4일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '택배 2건 왔어!'] },
 };
 const CHAR_NAME = { pong: '퐁이', bear: '곰돌이', rabbit: '토끼', sheep: '양' };
 /* 배경 그림 속 캐릭터 위치 (스포트라이트) */
@@ -117,8 +117,12 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-01 15:55',
+  updated: '2026-12-01 18:42',
   items: [
+    { id: 'd1', team: 'office', cat: 'delivery', status: 'doing', date: '2026-12-01', day: '12/1 (화) · 오늘', time: '18:42',
+      title: '📦 올 택배 2건 · 젤리캣 · 에바비바',
+      body: '🐰 젤리캣 바쉬풀 크림 버니는 CJ대한통운 531147339211로 오늘 17:56에 송장이 등록됐고 아직 기사님 집화 전이야. 수화인 연**, 동화타운 주소로 와 있고 12/3~12/4 도착 예상! 🧴 에바비바 유아립밤 대왕립밤은 주문번호 C261129UCUKM1, 11/29에 결제했고 지금은 발송 준비중이야. 해외 직구라 주말 빼고 3일 안에 발송된대.',
+      tags: ['젤리캣 531147339211', '에바비바 발송준비중', '12/3~12/4 도착 예상'] },
     { id: 'f3', team: 'survey', cat: 'survey', status: 'done', date: '2026-12-01', day: '12/1 (화) · 오늘', time: '15:48',
       title: '대구시 폭염 대응 시민 의견조사 제출', body: '내일 18시 마감인데 오늘 미리 넣었어. 관음동 생활권 무더위쉼터가 부족한 점이랑 그늘 없는 보행로·횡단보도 그늘막을 우선으로 적었어. 커피쿠폰 100명 추첨이야.',
       tags: ['대구시 폭염', '커피쿠폰 100명', '마감 전 제출'] },
@@ -220,7 +224,7 @@ const DATA = {
 const CATS = [
   { k: 'all', l: '전체' }, { k: 'review', l: '리뷰' }, { k: 'gift', l: '임신축하박스' },
   { k: 'survey', l: '설문·퀴즈' }, { k: 'apptech', l: '앱테크' }, { k: 'schedule', l: '일정·임신' },
-  { k: 'tool', l: '비서실 기능' },
+  { k: 'delivery', l: '생활·배송' }, { k: 'tool', l: '비서실 기능' },
 ];
 const STATUSES = [
   { k: 'all', l: '전체' }, { k: 'doing', l: '진행중' }, { k: 'wait', l: '예약대기' },
