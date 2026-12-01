@@ -657,7 +657,7 @@ function renderAll() {
 /* ---------------- 날씨 · 미세먼지 (대구 북구 관음동) ---------------- */
 const WX_LAT = 35.948;
 const WX_LON = 128.544;
-const WX_CACHE_KEY = 'pongOffice.wx.v1';
+
 const WX_MARK = {
   0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
   45: ['🌫️', '안개'], 48: ['🌫️', '안개'],
@@ -670,13 +670,47 @@ const WX_MARK = {
   85: ['🌨️', '눈 소나기'], 86: ['🌨️', '눈 소나기'],
   95: ['⛈️', '천둥번개'], 96: ['⛈️', '천둥번개'], 99: ['⛈️', '천둥번개'],
 };
-/* API가 안 열릴 때 보여 줄 기본값 (2026-11-30 22:20 · 태전동 관측/예보) */
-const WX_FALLBACK = {
-  at: '22:20', temp: 12, code: 0, low: -1, high: 15,
-  pm10: 37, pm25: 18, tomorrow: { code: 1, low: 4, high: 15 }, src: 'base',
-};
 const WX_WET = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
 const WX_SNOW = [71, 73, 75, 77, 85, 86];
+
+/* 기본 화면 값 — 2026-12-01 16:00 KST 실측 스냅샷
+   · weather 'Gwaneum-dong, Buk-gu, Daegu, South Korea' → Apple Weather (현재·체감·습도·바람·일출일몰·시간대별·날짜별)
+   · air_quality → AirKorea 태전동 측정소(2.13km · 12-01 15:00 관측) PM10 47 / PM2.5 22
+   기본값은 하루 3회(06·12·18시) 기준으로 두고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
+   (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
+const WX_BASE = {
+  issuedLabel: '12/1 16:00',
+  now: {
+    time: '16:00', temp: 15, feels: 16, code: 0, cond: '맑음',
+    low: 7, high: 17, humidity: 46, windDir: '북서', windKmh: 7,
+    pop: 0, sunrise: '07:17', sunset: '17:11', uv: 0,
+  },
+  hourly: [
+    { t: '18시', code: 2, temp: 12, pop: 0 },
+    { t: '21시', code: 0, temp: 9, pop: 0 },
+    { t: '00시', code: 0, temp: 7, pop: 0 },
+    { t: '03시', code: 0, temp: 5, pop: 0 },
+    { t: '06시', code: 2, temp: 4, pop: 0 },
+  ],
+  days: [
+    { tag: '내일', md: '12/2', wd: '수', code: 1, low: 4, high: 17, pop: 0 },
+    { tag: '', md: '12/3', wd: '목', code: 51, low: 6, high: 17, pop: 68 },
+    { tag: '', md: '12/4', wd: '금', code: 1, low: 4, high: 14, pop: 0 },
+    { tag: '', md: '12/5', wd: '토', code: 61, low: 7, high: 18, pop: 84, note: '베이비페어' },
+  ],
+  air: {
+    station: '태전동', distance: 2.13, atLabel: '12/1 15:00',
+    pm10: 47, pm25: 22, g10: '보통', g25: '보통', g10_24: '보통', g25_24: '보통',
+  },
+};
+
+const WX_ATTR_W = '<a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a>';
+const WX_ATTR_A = '<a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a>';
+
+function wxNum(v, suffix) {
+  const n = Number(v);
+  return v === null || v === undefined || v === '' || !isFinite(n) ? '–' : String(Math.round(n)) + (suffix || '');
+}
 
 function wxGrade(v, kind) {
   const n = Number(v);
@@ -687,60 +721,136 @@ function wxGrade(v, kind) {
   return { lvl: i + 1, label: names[i] };
 }
 
-function wxChip(sel, v, g) {
+const WX_COMPASS = ['북', '북북동', '북동', '동북동', '동', '동남동', '남동', '남남동',
+  '남', '남남서', '남서', '서남서', '서', '서북서', '북서', '북북서'];
+function wxCompass(deg) {
+  const n = Number(deg);
+  if (!isFinite(n)) return '';
+  return WX_COMPASS[Math.round((((n % 360) + 360) % 360) / 22.5) % 16];
+}
+
+/* 기본 스냅샷 사본 — 화면에 그릴 값 묶음 */
+function wxBaseView() {
+  return {
+    live: false,
+    issuedLabel: WX_BASE.issuedLabel,
+    now: Object.assign({}, WX_BASE.now),
+    hourly: WX_BASE.hourly.map((h) => Object.assign({}, h)),
+    days: WX_BASE.days.map((d) => Object.assign({}, d)),
+    air: Object.assign({}, WX_BASE.air),
+  };
+}
+
+let wxView = wxBaseView();   /* 지금 화면에 그려진 값 */
+let wxLive = null;           /* ↻ 로 받은 Open-Meteo 실시간 값 (있으면 기본값 위에 겹쳐 보여 줌) */
+let wxBusy = false;
+
+function wxHourHTML(h) {
+  const mk = WX_MARK[h.code] || ['🌡️', '—'];
+  const pop = Number(h.pop) >= 20 ? `<u>${Math.round(h.pop)}%</u>` : '';
+  return `<span class="wx-hour" title="${esc(h.t)} ${esc(mk[1])} ${wxNum(h.temp, '°')}${pop ? ` · 강수 ${Math.round(h.pop)}%` : ''}">
+    <i>${esc(h.t)}</i><b aria-hidden="true">${mk[0]}</b><em>${wxNum(h.temp, '°')}</em>${pop}
+  </span>`;
+}
+
+function wxDayHTML(d) {
+  const mk = WX_MARK[d.code] || ['🌡️', '—'];
+  const wet = WX_WET.includes(d.code) || WX_SNOW.includes(d.code);
+  const label = d.tag ? `${d.tag} ${d.md}` : `${d.md}(${d.wd})`;
+  const popN = Number(d.pop) || 0;
+  const pop = `<u${popN < 20 ? ' class="dim"' : ''}>${Math.round(popN)}%</u>`;
+  return `<span class="wx-day${wet ? ' is-wet' : ''}" title="${esc(label)} ${esc(mk[1])} 최저 ${wxNum(d.low, '°')} 최고 ${wxNum(d.high, '°')}${Number(d.pop) ? ` · 강수 ${Math.round(d.pop)}%` : ''}">
+    <i>${esc(label)}</i><b aria-hidden="true">${mk[0]}</b>
+    <em>${wxNum(d.low, '°')}<span>/${wxNum(d.high, '°')}</span></em>${pop}
+  </span>`;
+}
+
+function wxChipPaint(sel, value, grade, title) {
   const el = $(sel);
   if (!el) return;
-  const n = Number(v);
-  const ok = v !== null && v !== undefined && v !== '' && isFinite(n);
-  el.dataset.grade = ok ? String(g.lvl) : '0';
-  el.querySelector('b').textContent = ok ? String(Math.round(n)) : '–';
-  el.querySelector('span').textContent = g.label;
-  el.title = ok ? `${Math.round(n)} µg/m³ · ${g.label}` : '측정값 없음';
+  const ok = value !== null && value !== undefined && value !== '' && isFinite(Number(value));
+  el.dataset.grade = ok ? String(grade.lvl) : '0';
+  el.querySelector('b').textContent = ok ? String(Math.round(Number(value))) : '–';
+  el.querySelector('span').textContent = grade.label;
+  el.title = ok ? `${title} · ${Math.round(Number(value))} ㎍/㎥` : '측정값 없음';
 }
 
-function wxTipText(d, g10, g25) {
-  const worst = Math.max(g10.lvl || 0, g25.lvl || 0);
-  const code = Number(d.code);
-  const hour = new Date().getHours();
-  const night = hour >= 21 || hour < 6;
-  let tip;
-  if (worst >= 4) tip = '😷 공기가 매우 나빠요 · 실내에서 쉬어요';
-  else if (worst === 3) tip = '😷 공기가 나빠요 · 외출은 짧게, 마스크 챙겨요';
-  else if (WX_SNOW.includes(code)) tip = '❄️ 눈이 와요 · 미끄러운 길 조심해요';
-  else if (WX_WET.includes(code)) tip = '☔ 비 와요 · 우산 챙겨요';
-  else if (d.temp <= 2) tip = '🧣 쌀쌀해요 · 따뜻하게 입고 나가요';
-  else if (d.temp >= 28) tip = '🥤 더워요 · 한낮 외출은 피해요';
-  else if (night) tip = '🌙 밤이에요 · 푹 쉬어요';
-  else tip = '🌿 산책하기 좋은 날씨예요';
-  const t = d.tomorrow;
-  if (t && t.code !== null && t.code !== undefined && isFinite(Number(t.low)) && isFinite(Number(t.high))) {
-    const ti = (WX_MARK[t.code] || [])[0] || '';
-    tip += ` · 내일 ${ti} ${Math.round(t.low)}°~${Math.round(t.high)}°`;
+function wxTipText(vm) {
+  const n = vm.now;
+  const worst = Math.max(wxGrade(vm.air.pm10, 'pm10').lvl || 0, wxGrade(vm.air.pm25, 'pm25').lvl || 0);
+  const code = Number(n.code);
+  const bits = [];
+  if (worst >= 4) bits.push('😷 공기가 매우 나빠요 · 실내에서 쉬어요');
+  else if (worst === 3) bits.push('😷 공기가 나빠요 · 마스크 챙기고 짧게 다녀와요');
+
+  if (WX_SNOW.includes(code)) bits.push('❄️ 눈이 와요 · 길 미끄럼 조심');
+  else if (WX_WET.includes(code)) bits.push('☔ 비 와요 · 우산 챙겨요');
+  else if (Number(n.temp) <= 3) bits.push('🧣 쌀쌀해요 · 따뜻하게 입어요');
+  else if (Number(n.temp) >= 28) bits.push('🥤 더워요 · 한낮 외출은 피해요');
+  else bits.push('🌿 산책하기 좋은 날씨예요');
+
+  const t = vm.days[0];
+  if (t) {
+    const ti = (WX_MARK[t.code] || [''])[0];
+    bits.push(`${t.tag || t.md} ${ti} ${wxNum(t.low, '°')}~${wxNum(t.high, '°')}`);
   }
-  return tip;
+  const rain = vm.days.filter((d) => Number(d.pop) >= 60).sort((a, b) => Number(b.pop) - Number(a.pop))[0];
+  if (rain) bits.push(`${rain.md}${rain.note ? ' ' + rain.note : ''} 비 ${Math.round(rain.pop)}% · 우산 챙겨요`);
+  return bits.join(' · ');
 }
 
-function wxPaint(d) {
+function wxPaint(vm) {
   const w = $('#wx');
-  if (!w || !d) return;
-  const m = WX_MARK[d.code] || ['🌡️', '—'];
-  $('#wxIcon').textContent = m[0];
-  $('#wxTemp').textContent = isFinite(Number(d.temp)) ? Math.round(d.temp) + '°' : '–';
-  $('#wxCond').textContent = m[1];
-  $('#wxLow').textContent = isFinite(Number(d.low)) ? Math.round(d.low) + '°' : '–';
-  $('#wxHigh').textContent = isFinite(Number(d.high)) ? Math.round(d.high) + '°' : '–';
-  $('#wxTime').textContent = d.at ? `${d.at} 기준` : '방금 기준';
+  if (!w || !vm) return;
+  wxView = vm;
+  const n = vm.now;
+  const mk = WX_MARK[n.code] || ['🌡️', '—'];
 
-  const g10 = wxGrade(d.pm10, 'pm10');
-  const g25 = wxGrade(d.pm25, 'pm25');
-  wxChip('#wxPm10', d.pm10, g10);
-  wxChip('#wxPm25', d.pm25, g25);
-  $('#wxTip').textContent = wxTipText(d, g10, g25);
+  $('#wxIcon').textContent = mk[0];
+  $('#wxTemp').textContent = wxNum(n.temp, '°');
+  $('#wxCond').textContent = n.cond || mk[1];
+  $('#wxLow').textContent = wxNum(n.low, '°');
+  $('#wxHigh').textContent = wxNum(n.high, '°');
 
-  $('#wxSrc').innerHTML = d.src === 'live'
-    ? '실시간 · 자료 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>'
-    : '기본값 · 자료 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a>';
-  w.dataset.src = d.src === 'live' ? 'live' : 'base';
+  $('#wxFeel').textContent = wxNum(n.feels, '°');
+  $('#wxHum').textContent = wxNum(n.humidity, '%');
+  $('#wxWind').textContent = n.windDir ? `${n.windDir} ${wxNum(n.windKmh, '')}`.trim() : wxNum(n.windKmh, '');
+  $('#wxPop').textContent = wxNum(n.pop, '%');
+  $('#wxSunrise').textContent = n.sunrise || '–';
+  $('#wxSunset').textContent = n.sunset || '–';
+
+  const timeEl = $('#wxTime');
+  timeEl.textContent = vm.live ? `${n.time || ''} 지금`.trim() : `${vm.issuedLabel} 기준`;
+  const badge = $('#wxBadge');
+  if (badge) {
+    badge.textContent = vm.live ? '실시간' : 'Apple · AirKorea';
+    badge.title = vm.live ? 'Open-Meteo 실시간 값 (미세먼지는 AirKorea 태전동)' : 'Apple Weather · AirKorea 기준값';
+  }
+  w.dataset.src = vm.live ? 'live' : 'base';
+
+  $('#wxHours').innerHTML = vm.hourly.map(wxHourHTML).join('');
+  $('#wxDays').innerHTML = vm.days.map(wxDayHTML).join('');
+
+  const g10 = wxGrade(vm.air.pm10, 'pm10');
+  const g25 = wxGrade(vm.air.pm25, 'pm25');
+  wxChipPaint('#wxPm10', vm.air.pm10, g10, `미세먼지 PM10 · 24시간 ${vm.air.g10_24 || '—'}`);
+  wxChipPaint('#wxPm25', vm.air.pm25, g25, `초미세먼지 PM2.5 · 24시간 ${vm.air.g25_24 || '—'}`);
+
+  const st = $('#wxStation');
+  if (st) {
+    st.textContent = `${vm.air.station} 측정소 ${Number(vm.air.distance).toFixed(2)}km · ${vm.air.atLabel} 관측 · 24시간 PM10 ${vm.air.g10_24 || '—'} / PM2.5 ${vm.air.g25_24 || '—'}`;
+  }
+
+  $('#wxTip').textContent = wxTipText(vm);
+
+  const src = $('#wxSrc');
+  if (src) {
+    src.innerHTML = vm.live
+      ? `기온·습도·바람 Open-Meteo 방금 값 · 시간대별 ${WX_ATTR_W} · 미세먼지 ${WX_ATTR_A} 태전동`
+      : `기본값 · 하루 3회(06·12·18시) 갱신 · ${WX_ATTR_W} · ${WX_ATTR_A}`;
+  }
+  const back = $('#wxBack');
+  if (back) back.hidden = !vm.live;
 }
 
 async function wxJson(url) {
@@ -755,61 +865,71 @@ async function wxJson(url) {
   }
 }
 
-let wxBusy = false;
-async function loadWeather(quiet) {
+/* ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 받아 기본값 위에 겹친다.
+   미세먼지·시간대별·날짜별은 기본값(AirKorea·Apple Weather) 그대로 둔다. */
+async function wxLoadLive(interactive) {
   const w = $('#wx');
   if (!w || wxBusy) return;
   wxBusy = true;
   w.classList.add('is-loading');
-  const fcUrl = `https://api.open-meteo.com/v1/forecast?latitude=${WX_LAT}&longitude=${WX_LON}` +
-    '&current=temperature_2m,apparent_temperature,weather_code' +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=2';
-  const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${WX_LAT}&longitude=${WX_LON}` +
-    '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
+  const hour = new Date(Date.now() + 9 * 3600 * 1000).getUTCHours(); /* KST 시각 */
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${WX_LAT}&longitude=${WX_LON}` +
+    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m' +
+    '&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FSeoul';
   try {
-    const [fcRes, aqRes] = await Promise.all([wxJson(fcUrl), wxJson(aqUrl).catch(() => null)]);
-    const cur = fcRes.current || {};
-    const day = fcRes.daily || {};
-    const lows = day.temperature_2m_min || [];
-    const highs = day.temperature_2m_max || [];
-    const codes = day.weather_code || [];
-    const d = {
-      at: (cur.time || '').slice(11, 16) || nowLabel().split(' ')[1],
-      temp: cur.temperature_2m,
-      code: cur.weather_code,
-      low: lows[0],
-      high: highs[0],
-      pm10: aqRes && aqRes.current ? aqRes.current.pm10 : null,
-      pm25: aqRes && aqRes.current ? aqRes.current.pm2_5 : null,
-      tomorrow: lows.length > 1 ? { code: codes[1], low: lows[1], high: highs[1] } : null,
-      src: 'live',
-    };
-    if (d.code === null || d.code === undefined) d.code = WX_FALLBACK.code;
-    if (!isFinite(Number(d.temp))) d.temp = WX_FALLBACK.temp;
-    wxPaint(d);
-    try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify({ at: Date.now(), d })); } catch (e) {}
-    if (!quiet) toast('관음동 날씨 새로 받았어 ☀️');
+    const res = await wxJson(url);
+    const cur = res.current || {};
+    const pops = (res.hourly && res.hourly.precipitation_probability) || [];
+    const pop = pops[hour] !== undefined && pops[hour] !== null ? pops[hour] : wxView.now.pop;
+
+    const vm = wxBaseView();
+    vm.live = true;
+    vm.now = Object.assign({}, vm.now, {
+      time: (cur.time || '').slice(11, 16) || nowLabel().split(' ')[1],
+      temp: cur.temperature_2m !== undefined ? cur.temperature_2m : vm.now.temp,
+      feels: cur.apparent_temperature !== undefined ? cur.apparent_temperature : vm.now.feels,
+      code: cur.weather_code !== undefined ? cur.weather_code : vm.now.code,
+      humidity: cur.relative_humidity_2m !== undefined ? cur.relative_humidity_2m : vm.now.humidity,
+      windDir: wxCompass(cur.wind_direction_10m) || vm.now.windDir,
+      windKmh: cur.wind_speed_10m !== undefined ? cur.wind_speed_10m : vm.now.windKmh,
+      pop: pop,
+    });
+    vm.now.cond = (WX_MARK[vm.now.code] || ['', vm.now.cond])[1];
+    wxLive = vm;
+    wxPaint(vm);
+    if (interactive) toast('Open-Meteo 지금 값으로 보여 줄게 ↻');
   } catch (e) {
-    if (!quiet) toast('지금은 기본 날씨로 보여 줄게');
+    if (interactive) toast('실시간 값을 못 받았어 · 기본값 그대로 둘게');
   } finally {
     wxBusy = false;
     w.classList.remove('is-loading');
   }
 }
 
+function wxRevertBase() {
+  wxLive = null;
+  wxPaint(wxBaseView());
+}
+
+/* 06·12·18시 슬롯이 바뀌면 실시간 값을 기본값으로 되돌린다 (기본값 하루 3회 기준) */
+function wxSlotKey(d = new Date()) {
+  const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', hour: '2-digit', hour12: false }).format(d));
+  return `${seoulToday(d).y}-${seoulToday(d).m}-${seoulToday(d).d}-${h >= 18 ? 18 : h >= 12 ? 12 : h >= 6 ? 6 : 0}`;
+}
+
 function wxInit() {
   if (!$('#wx')) return;
-  let cached = null;
-  try { cached = JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null'); } catch (e) { cached = null; }
-  if (cached && cached.d && Date.now() - (cached.at || 0) < 6 * 60 * 60 * 1000) wxPaint(cached.d);
-  else wxPaint(WX_FALLBACK);
-  loadWeather(true);
-  setInterval(() => { if (!document.hidden) loadWeather(true); }, 10 * 60 * 1000);
+  wxPaint(wxBaseView());
+  let slot = wxSlotKey();
+  setInterval(() => {
+    if (document.hidden) return;
+    const s = wxSlotKey();
+    if (s !== slot) { slot = s; if (wxLive) wxRevertBase(); }
+  }, 60000);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !$('#wx')) return;
-    let at = 0;
-    try { at = (JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null') || {}).at || 0; } catch (e) {}
-    if (Date.now() - at > 10 * 60 * 1000) loadWeather(true);
+    slot = wxSlotKey();
+    wxPaint(wxLive || wxBaseView());
   });
 }
 
@@ -914,7 +1034,9 @@ function bind() {
   });
 
   const wxBtn = $('#wxRefresh');
-  if (wxBtn) wxBtn.addEventListener('click', (e) => { e.preventDefault(); loadWeather(false); });
+  if (wxBtn) wxBtn.addEventListener('click', (e) => { e.preventDefault(); wxLoadLive(true); });
+  const wxBack = $('#wxBack');
+  if (wxBack) wxBack.addEventListener('click', (e) => { e.preventDefault(); wxRevertBase(); toast('Apple Weather · AirKorea 기준으로 돌아왔어'); });
 
   $('#btnRefresh').addEventListener('click', refresh);
   document.addEventListener('click', (e) => { if (e.target.closest('#btnRefresh2')) refresh(e); });
@@ -978,7 +1100,7 @@ function refresh(e) {
   if (e) e.preventDefault();
   DATA.updated = new Date().toISOString();
   renderAll();
-  loadWeather(true);
+  wxPaint(wxLive || wxBaseView());
   const c = counts();
   toast(`최신 현황 · 실행 ${c.doing} · 대기 ${c.wait} · 완료 ${c.done}`);
   say(pick(CH), '새로고침 완료!');
