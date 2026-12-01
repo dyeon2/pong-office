@@ -501,7 +501,7 @@
 
   (function fillGroupSelect() {
     $('addGroup').innerHTML = GROUPS.map(function (g) {
-      return '<option value="' + g.id + '">' + g.label + '</option>';
+      return '<option value="' + g.id + '"' + (g.id === 'now' ? ' selected' : '') + '>' + g.label + '</option>';
     }).join('');
   })();
 
@@ -512,7 +512,10 @@
     b.hidden = on;
     if (on) {
       var inp = which === 'stock' ? $('addName') : $('addBName');
-      setTimeout(function () { inp.focus(); }, 60);
+      setTimeout(function () {
+        f.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        inp.focus({ preventScroll: true });
+      }, 80);
     }
   }
 
