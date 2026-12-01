@@ -1320,7 +1320,7 @@
         state.selDate = null;
         state.filterCat = '';
         state.keyword = '';
-        state.assetOpen = false;
+        state.assetOpen = true;
         $('#searchInput').value = '';
         $('#filterCat').value = '';
         quickForm.clear();
