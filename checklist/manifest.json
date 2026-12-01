@@ -1,0 +1,21 @@
+{
+  "name": "퐁이 출산 준비 노트 · 연두",
+  "short_name": "연두 준비",
+  "description": "연두 출산 준비물과 대구 북구 임산부·출산 지원금 체크리스트. 체크·메모는 이 폰에만 저장돼요.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#E9F4FC",
+  "theme_color": "#E9F4FC",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "./assets/icon-192.png?v=1", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-maskable-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./assets/apple-touch-icon.png?v=1", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

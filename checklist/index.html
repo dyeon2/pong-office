@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>퐁이 출산 준비 노트 · 연두</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9F4FC">
+<meta name="description" content="연두 출산 준비물과 대구 북구 임산부·출산 지원금 체크리스트 — 체크와 메모는 이 폰에만 저장돼요.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="연두 준비 노트">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=1">
+<link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <a class="back" href="../" aria-label="퐁이 오피스로 돌아가기">‹</a>
+    <div class="brand-txt">
+      <h1>연두 준비 노트</h1>
+      <p class="sub" id="subLine">대구 북구 기준 · 예정일 2027-02-26</p>
+    </div>
+    <button class="ibtn" id="btnReset" type="button" aria-label="체크·메모 처음으로 되돌리기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M3.5 4v4.6h4.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="체크리스트 종류">
+    <button class="tab is-on" type="button" data-tab="stock" role="tab" aria-selected="true">👶 출산 준비물</button>
+    <button class="tab" type="button" data-tab="benefit" role="tab" aria-selected="false">🎁 대구 지원금</button>
+  </nav>
+
+  <main>
+
+    <!-- ================= 탭 1 · 출산 준비물 ================= -->
+    <section class="view is-on" id="view-stock" aria-label="연두 출산 준비물 체크리스트">
+
+      <div class="card prog" id="stockProg">
+        <div class="prog-top">
+          <span class="prog-lb">연두 준비율</span>
+          <span class="prog-pct" id="stockPct">0%</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stockBar"><i id="stockBarFill"></i></div>
+        <div class="prog-nums">
+          <div class="pnum"><b id="stockDoneNum">0</b><span>준비 완료</span></div>
+          <div class="pnum"><b id="stockLeftNum">0</b><span>남은 품목</span></div>
+          <div class="pnum cost"><b id="stockCost">0원</b><span>앞으로 예상 지출</span></div>
+        </div>
+        <p class="prog-note" id="stockNote">가격 미정 항목은 합계에서 빠져요</p>
+      </div>
+
+      <div class="chips" id="stockChips" role="group" aria-label="시기별 필터"></div>
+
+      <div class="list" id="stockList"></div>
+
+      <div class="addwrap">
+        <button class="addbtn" type="button" id="btnAddStock">＋ 품목 추가</button>
+        <form class="card addform" id="stockForm" hidden>
+          <label class="fld">
+            <span>품목 이름</span>
+            <input type="text" id="addName" maxlength="40" placeholder="예) 아기 체육관" autocomplete="off">
+          </label>
+          <label class="fld">
+            <span>시기</span>
+            <select id="addGroup"></select>
+          </label>
+          <label class="fld">
+            <span>참고 가격 (선택)</span>
+            <input type="text" id="addPrice" inputmode="numeric" placeholder="예) 30000" autocomplete="off">
+          </label>
+          <div class="addrow">
+            <button class="btn ghost" type="button" id="btnAddCancel">취소</button>
+            <button class="btn" type="submit">추가하기</button>
+          </div>
+        </form>
+      </div>
+
+      <p class="tipbox">💡 12/5 베이비페어에서는 <b>큰 용품 4종</b>(아기침대·카시트·유모차·소독기)을
+        여기 적힌 기준가와 비교해 보세요. 축하박스 발표 전이라 <b>젖병·수유용품</b>은 12월 중순으로 미뤄 뒀어요.</p>
+    </section>
+
+    <!-- ================= 탭 2 · 대구 지원금 ================= -->
+    <section class="view" id="view-benefit" aria-label="대구 임산부·출산 지원금 체크리스트" hidden>
+
+      <div class="card prog prize" id="benefitProg">
+        <div class="prog-top">
+          <span class="prog-lb">챙긴 혜택</span>
+          <span class="prog-pct" id="benefitPct">0%</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="benefitBar"><i id="benefitBarFill"></i></div>
+        <div class="prog-nums">
+          <div class="pnum"><b id="benefitDoneNum">0</b><span>신청·수령 완료</span></div>
+          <div class="pnum"><b id="benefitLeftNum">0</b><span>아직 남음</span></div>
+          <div class="pnum cost"><b id="benefitLeft">-</b><span>다음에 챙길 것</span></div>
+        </div>
+        <p class="prog-note">임신 중 5개 · 출산 후 5개 · 대구 북구 기준</p>
+      </div>
+
+      <div class="chips" id="benefitChips" role="group" aria-label="단계 필터"></div>
+
+      <div class="list" id="benefitList"></div>
+
+      <div class="addwrap">
+        <button class="addbtn" type="button" id="btnAddBenefit">＋ 혜택 추가</button>
+        <form class="card addform" id="benefitForm" hidden>
+          <label class="fld">
+            <span>혜택 이름</span>
+            <input type="text" id="addBName" maxlength="40" placeholder="예) 다자녀 전기요금 할인" autocomplete="off">
+          </label>
+          <label class="fld">
+            <span>단계</span>
+            <select id="addBStage">
+              <option value="pregnant">임신 중 챙길 것</option>
+              <option value="after">출산 후 챙길 것</option>
+            </select>
+          </label>
+          <label class="fld">
+            <span>금액·내용 (선택)</span>
+            <input type="text" id="addBAmount" maxlength="50" placeholder="예) 월 1만 원" autocomplete="off">
+          </label>
+          <div class="addrow">
+            <button class="btn ghost" type="button" id="btnAddBCancel">취소</button>
+            <button class="btn" type="submit">추가하기</button>
+          </div>
+        </form>
+      </div>
+
+      <p class="tipbox">💡 금액·기준은 <b>2026년 12월 안내 기준</b>이에요. 신청 전에 북구청·보건소에 한 번 더 확인하면
+        안전해요. 산후도우미는 <b>예정일 40일 전(1월 중순)</b>부터 신청할 수 있어요.</p>
+    </section>
+
+  </main>
+
+  <p class="foot">체크·메모·가격은 <b>이 폰(브라우저)에만</b> 저장돼요 · <a href="../">퐁이 오피스로</a></p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js?v=1"></script>
+</body>
+</html>

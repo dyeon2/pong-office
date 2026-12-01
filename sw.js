@@ -1,5 +1,5 @@
 /* 퐁이 오피스 서비스 워커 — 온라인이면 항상 최신, 오프라인이면 마지막 화면 */
-const CACHE = 'pong-office-v17';
+const CACHE = 'pong-office-v18';
 const SHELL = [
   './',
   './index.html',
@@ -34,6 +34,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== location.origin) return;
   // 퐁이 가계부(/pong-office/ledger/)는 자체 서비스 워커가 관리한다 — 오피스 캐시로 덮지 않음
   if (url.pathname.indexOf('/pong-office/ledger/') === 0) return;
+  // 출산·혜택 체크리스트(/pong-office/checklist/)도 자체 서비스 워커가 관리한다
+  if (url.pathname.indexOf('/pong-office/checklist/') === 0) return;
 
   event.respondWith(
     fetch(req)
