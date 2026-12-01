@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=1">
+<link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
 <div class="app">
@@ -116,7 +116,7 @@
       </div>
 
       <div class="card filterbar">
-        <input id="searchInput" type="search" placeholder="🔍 메모·카테고리 검색" aria-label="검색">
+        <input id="searchInput" type="search" enterkeyhint="search" placeholder="🔍 메모·카테고리 검색" aria-label="검색">
         <select id="filterCat" aria-label="카테고리 필터"></select>
       </div>
 
@@ -170,11 +170,11 @@
           <span class="rb-txt"><b>JSON 백업 저장</b><span>기록·예산을 한 파일로</span></span>
           <span class="rb-arw">›</span>
         </button>
-        <label class="rowbtn" for="jsonFile">
+        <button class="rowbtn" type="button" id="btnJsonRestore">
           <span class="rb-ico">📥</span>
           <span class="rb-txt"><b>JSON 복원</b><span>백업 파일 불러오기</span></span>
           <span class="rb-arw">›</span>
-        </label>
+        </button>
         <input type="file" id="jsonFile" accept="application/json,.json" hidden>
       </div>
 
@@ -267,6 +267,6 @@
   <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
 </div>
 
-<script src="./app.js?v=1"></script>
+<script src="./app.js?v=2"></script>
 </body>
 </html>

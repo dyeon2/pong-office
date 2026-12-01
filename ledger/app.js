@@ -336,6 +336,7 @@
 
     var m = v.date.slice(0, 7);
     if (m !== state.ym) { state.ym = m; state.selDate = null; }
+    else if (state.selDate && state.selDate !== v.date) state.selDate = null;
 
     quickForm.resetSoft();
     renderAll();
@@ -377,6 +378,7 @@
     saveData();
     var m = v.date.slice(0, 7);
     if (m !== state.ym) { state.ym = m; state.selDate = null; }
+    else if (state.selDate && state.selDate !== v.date) state.selDate = null;
     closeSheet();
     renderAll();
     toast('수정했어요');
@@ -892,6 +894,8 @@
     ev.target.value = '';
     if (f) importJsonFile(f);
   });
+
+  $('#btnJsonRestore').addEventListener('click', function () { $('#jsonFile').click(); });
 
   $('#btnReset').addEventListener('click', function () {
     ask('모든 기록을 지울까요?', '기록 <b>' + state.data.entries.length + '건</b>과 예산이 모두 사라져요.<br>되돌릴 수 없으니 먼저 JSON 백업을 받아 두세요.', '모두 지우기', true)

@@ -1,5 +1,5 @@
 /* 퐁이 가계부 서비스 워커 — /pong-office/ledger/ 안에서만 동작 (오피스 캐시와 분리) */
-const CACHE = 'pong-ledger-v1';
+const CACHE = 'pong-ledger-v2';
 const SCOPE = '/pong-office/ledger/';
 const SHELL = [
   './',
