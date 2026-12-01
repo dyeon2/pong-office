@@ -305,10 +305,9 @@ function renderParcels() {
   const cnt = $('#pcCount');
   if (cnt) cnt.textContent = `${PARCELS.length}건 · 자동 추적 중`;
   const dot = $('#tabParcelDot');
-  if (dot) {
-    dot.textContent = String(PARCELS.length);
-    dot.setAttribute('aria-label', `올 택배 ${PARCELS.length}건`);
-  }
+  if (dot) dot.textContent = String(PARCELS.length);
+  const tab = $('.tab-parcel');
+  if (tab) tab.setAttribute('aria-label', `올 택배 ${PARCELS.length}건`);
 }
 
 /* ---------------- 메모 ---------------- */
@@ -1240,6 +1239,7 @@ function init() {
   bind();
   wxInit();
   startBabyClock();
+  if (location.hash === '#parcel') openView('parcel');
 
   /* PWA: 서비스 워커 */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
