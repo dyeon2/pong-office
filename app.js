@@ -676,7 +676,7 @@ const WX_SNOW = [71, 73, 75, 77, 85, 86];
 /* 기본 화면 값 — 2026-12-01 16:00 KST 실측 스냅샷
    · weather 'Gwaneum-dong, Buk-gu, Daegu, South Korea' → Apple Weather (현재·체감·습도·바람·일출일몰·시간대별·날짜별)
    · air_quality → AirKorea 태전동 측정소(2.13km · 12-01 15:00 관측) PM10 47 / PM2.5 22
-   기본값은 하루 3회(06·12·18시) 기준으로 두고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
+   기본값은 예약 갱신(매일 09:15·14:30·22:00)으로 최신화하고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
    (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
 const WX_BASE = {
   issuedLabel: '12/1 16:00',
@@ -847,7 +847,7 @@ function wxPaint(vm) {
   if (src) {
     src.innerHTML = vm.live
       ? `기온·습도·바람 Open-Meteo 방금 값 · 시간대별 ${WX_ATTR_W} · 미세먼지 ${WX_ATTR_A} 태전동`
-      : `기본값 · 하루 3회(06·12·18시) 갱신 · ${WX_ATTR_W} · ${WX_ATTR_A}`;
+      : `기본값 · 하루 3회 자동 갱신 · ${WX_ATTR_W} · ${WX_ATTR_A}`;
   }
   const back = $('#wxBack');
   if (back) back.hidden = !vm.live;
@@ -911,10 +911,10 @@ function wxRevertBase() {
   wxPaint(wxBaseView());
 }
 
-/* 06·12·18시 슬롯이 바뀌면 실시간 값을 기본값으로 되돌린다 (기본값 하루 3회 기준) */
+/* 예약 갱신(09:15·14:30·22:00) 슬롯이 바뀌면 실시간 값을 기본값으로 되돌린다 */
 function wxSlotKey(d = new Date()) {
   const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', hour: '2-digit', hour12: false }).format(d));
-  return `${seoulToday(d).y}-${seoulToday(d).m}-${seoulToday(d).d}-${h >= 18 ? 18 : h >= 12 ? 12 : h >= 6 ? 6 : 0}`;
+  return `${seoulToday(d).y}-${seoulToday(d).m}-${seoulToday(d).d}-${h >= 22 ? 22 : h >= 14 ? 14 : h >= 9 ? 9 : 0}`;
 }
 
 function wxInit() {
