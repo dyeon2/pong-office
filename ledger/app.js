@@ -31,6 +31,13 @@
     { id: 'point', name: '포인트' }
   ];
 
+  var ASSET_TYPES = [
+    { id: 'checking', name: '입출금', emoji: '🏦', color: '#5FB3E8' },
+    { id: 'saving',   name: '예적금', emoji: '🏛️', color: '#38A9E5' },
+    { id: 'invest',   name: '투자',   emoji: '📈', color: '#7BC96F' },
+    { id: 'etc',      name: '기타',   emoji: '💼', color: '#B7C7D3' }
+  ];
+
   /* ---------- 작은 도구들 ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -78,19 +85,66 @@
     return '카드';
   }
 
+  /* 자산 분류 — 이름(한글)과 id 둘 다 받아 준다 */
+  function assetTypeOf(v) {
+    var s = String(v == null ? '' : v).trim();
+    for (var i = 0; i < ASSET_TYPES.length; i++) {
+      if (ASSET_TYPES[i].id === s || ASSET_TYPES[i].name === s) return ASSET_TYPES[i];
+    }
+    if (/예금|적금|저축|saving|deposit/i.test(s)) return ASSET_TYPES[1];
+    if (/투자|주식|펀드|코인|invest|stock/i.test(s)) return ASSET_TYPES[2];
+    if (/입출금|보통예금|checking|bank|계좌|통장/i.test(s)) return ASSET_TYPES[0];
+    return ASSET_TYPES[3];
+  }
+
+  /* "11,033원" 같은 문자열도 숫자로 */
+  function numOf(v) {
+    if (typeof v === 'number') return isFinite(v) ? Math.round(v) : NaN;
+    var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, '');
+    if (!s || s === '-' || s === '.' || s === '-.') return NaN;
+    var n = Number(s);
+    return isFinite(n) ? Math.round(n) : NaN;
+  }
+
+  function newId(prefix) {
+    return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function normalizeAssets(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function (a) {
+      if (!a || typeof a !== 'object') return;
+      var name = String(a.name != null ? a.name : (a.title != null ? a.title : a.label) || '').trim().slice(0, 24);
+      if (!name) return;
+      var amount = numOf(a.amount != null ? a.amount : a.balance);
+      if (!isFinite(amount)) amount = 0;
+      out.push({
+        id: a.id ? String(a.id) : newId('a'),
+        name: name,
+        type: assetTypeOf(a.type != null ? a.type : a.kind).id,
+        amount: amount,
+        memo: String(a.memo == null ? '' : a.memo).slice(0, 40),
+        createdAt: Number(a.createdAt) || Date.now()
+      });
+    });
+    return out;
+  }
+
   /* ---------- 저장소 ---------- */
   function loadData() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return { v: 1, entries: [], budgets: {} };
+      if (!raw) return { v: 2, entries: [], budgets: {}, assets: [] };
       var d = JSON.parse(raw);
       return {
-        v: 1,
+        v: 2,
         entries: Array.isArray(d && d.entries) ? d.entries : [],
-        budgets: d && d.budgets && typeof d.budgets === 'object' ? d.budgets : {}
+        budgets: d && d.budgets && typeof d.budgets === 'object' ? d.budgets : {},
+        assets: normalizeAssets(d && d.assets)
       };
     } catch (e) {
-      return { v: 1, entries: [], budgets: {} };
+      return { v: 2, entries: [], budgets: {}, assets: [] };
     }
   }
 
@@ -102,7 +156,10 @@
     keyword: '',
     filterCat: '',
     statType: 'expense',
-    editId: null
+    editId: null,
+    assetOpen: false,
+    assetId: null,
+    assetType: 'checking'
   };
 
   function saveData() {
@@ -141,7 +198,7 @@
   /* ---------- 모달 ---------- */
   var modalResolve = null;
   function syncLock() {
-    var locked = !$('#editSheet').hidden || !$('#modal').hidden;
+    var locked = !$('#editSheet').hidden || !$('#assetSheet').hidden || !$('#modal').hidden;
     document.body.classList.toggle('lock', locked);
   }
   function openModal(html) {
@@ -391,19 +448,21 @@
   }
 
   /* ---------- 시트 ---------- */
-  function openSheet() {
-    var s = $('#editSheet');
+  function openSheetEl(sel) {
+    var s = $(sel);
     s.hidden = false;
     requestAnimationFrame(function () { s.classList.add('on'); });
     syncLock();
   }
-  function closeSheet() {
-    var s = $('#editSheet');
+  function closeSheetEl(sel) {
+    var s = $(sel);
     s.classList.remove('on');
     setTimeout(function () {
       if (!s.classList.contains('on')) { s.hidden = true; syncLock(); }
     }, 260);
   }
+  function openSheet() { openSheetEl('#editSheet'); }
+  function closeSheet() { closeSheetEl('#editSheet'); }
 
   /* ---------- 화면 이동 ---------- */
   function go(view) {
@@ -454,6 +513,128 @@
           (left >= 0 ? '남은 예산 <b>' + won(left) + '</b>' : '예산 초과 <b>' + won(-left) + '</b>') +
         '</div>';
     }
+  }
+
+  /* ---------- 내 자산 ---------- */
+  function assetTotal() {
+    return state.data.assets.reduce(function (s, a) { return s + (Number(a.amount) || 0); }, 0);
+  }
+
+  function findAsset(id) {
+    for (var i = 0; i < state.data.assets.length; i++) {
+      if (state.data.assets[i].id === id) return state.data.assets[i];
+    }
+    return null;
+  }
+
+  function paintAssetOpen() {
+    var open = !!state.assetOpen;
+    $('#assetCard').classList.toggle('open', open);
+    $('#assetBody').hidden = !open;
+    $('#assetToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function renderAssets() {
+    var order = ASSET_TYPES.map(function (t) { return t.id; });
+    var list = state.data.assets.slice().sort(function (a, b) {
+      return order.indexOf(a.type) - order.indexOf(b.type);
+    });
+    var total = assetTotal();
+    var totalEl = $('#assetTotal');
+    totalEl.textContent = won(total);
+    totalEl.classList.toggle('neg', total < 0);
+
+    var sub = $('#assetSub');
+    if (!list.length) {
+      sub.textContent = '계좌를 추가하면 총 자산이 보여요';
+    } else {
+      var by = {};
+      list.forEach(function (a) { by[a.type] = (by[a.type] || 0) + (Number(a.amount) || 0); });
+      var parts = ASSET_TYPES.filter(function (t) { return by[t.id] != null; }).map(function (t) {
+        return t.name + ' ' + won(by[t.id]);
+      });
+      sub.textContent = list.length + '개 · ' + parts.join(' · ');
+    }
+
+    $('#assetList').innerHTML = list.length
+      ? list.map(function (a) {
+          var t = assetTypeOf(a.type);
+          return '<button class="arow" type="button" data-asset="' + esc(a.id) + '">' +
+            '<span class="aemo" aria-hidden="true">' + t.emoji + '</span>' +
+            '<span class="amid">' +
+              '<span class="anm">' + esc(a.name) + '</span>' +
+              '<span class="asub">' + esc(t.name + (a.memo ? ' · ' + a.memo : '')) + '</span>' +
+            '</span>' +
+            '<span class="aamt' + (Number(a.amount) < 0 ? ' neg' : '') + '">' + won(a.amount) + '</span>' +
+          '</button>';
+        }).join('')
+      : '<div class="aempty">아직 등록한 계좌가 없어요</div>';
+
+    paintAssetOpen();
+  }
+
+  /* ---------- 자산 추가·수정 시트 ---------- */
+  function paintAssetType() {
+    $$('#assetTypeSeg button[data-atype]').forEach(function (b) {
+      var on = b.dataset.atype === state.assetType;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function openAssetSheet(id) {
+    var a = id ? findAsset(id) : null;
+    state.assetId = a ? a.id : null;
+    state.assetType = a ? a.type : 'checking';
+    $('#assetSheetTitle').textContent = a ? '자산 수정' : '자산 추가';
+    $('#aName').value = a ? a.name : '';
+    $('#aAmount').value = a ? Number(a.amount || 0).toLocaleString('ko-KR') : '';
+    $('#aMemo').value = a ? (a.memo || '') : '';
+    $('#btnAssetDelete').hidden = !a;
+    paintAssetType();
+    openSheetEl('#assetSheet');
+  }
+
+  function closeAssetSheet() { closeSheetEl('#assetSheet'); }
+
+  function saveAsset() {
+    var name = $('#aName').value.trim().slice(0, 24);
+    var amount = numOf($('#aAmount').value);
+    var memo = $('#aMemo').value.trim().slice(0, 40);
+    if (!name) { toast('자산 이름을 적어 주세요'); $('#aName').focus(); return; }
+    if (!isFinite(amount)) { toast('금액을 적어 주세요'); $('#aAmount').focus(); return; }
+
+    if (state.assetId) {
+      var hit = false;
+      state.data.assets = state.data.assets.map(function (a) {
+        if (a.id !== state.assetId) return a;
+        hit = true;
+        return { id: a.id, name: name, type: state.assetType, amount: amount, memo: memo, createdAt: a.createdAt };
+      });
+      if (!hit) return;
+    } else {
+      state.data.assets.push({
+        id: newId('a'),
+        name: name,
+        type: state.assetType,
+        amount: amount,
+        memo: memo,
+        createdAt: Date.now()
+      });
+    }
+    saveData();
+    state.assetOpen = true;
+    closeAssetSheet();
+    renderAssets();
+    renderSettings();
+    toast(state.assetId ? '자산을 수정했어요' : '자산을 추가했어요 💼');
+  }
+
+  function removeAsset(id) {
+    state.data.assets = state.data.assets.filter(function (a) { return a.id !== id; });
+    saveData();
+    renderAssets();
+    renderSettings();
   }
 
   function rowHtml(e) {
@@ -630,7 +811,8 @@
     var b = Number(state.data.budgets[state.ym] || 0);
     $('#budgetInput').value = b ? b.toLocaleString('ko-KR') : '';
     $('#budgetHint').textContent = monthLabel(state.ym) + ' 예산';
-    $('#verLine').innerHTML = '퐁이 가계부 v1.0 · 기록 <b>' + state.data.entries.length + '</b>건';
+    $('#verLine').innerHTML = '퐁이 가계부 v1.1 · 기록 <b>' + state.data.entries.length + '</b>건 · 자산 <b>' +
+      state.data.assets.length + '</b>개';
   }
 
   /* ---------- 내보내기 ---------- */
@@ -663,12 +845,13 @@
   }
 
   function exportJson() {
-    if (!state.data.entries.length) { toast('백업할 기록이 아직 없어요'); return; }
+    if (!state.data.entries.length && !state.data.assets.length) { toast('백업할 기록이 아직 없어요'); return; }
     var payload = {
       app: 'pong-ledger',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       budgets: state.data.budgets,
+      assets: state.data.assets,
       entries: state.data.entries
     };
     download(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'pong-ledger-backup-' + todayStr() + '.json');
@@ -696,7 +879,8 @@
         pay: pay,
         date: date,
         memo: String(e.memo || '').slice(0, 60),
-        createdAt: Number(e.createdAt) || Date.now()
+        createdAt: Number(e.createdAt) || Date.now(),
+        srcKey: e.srcKey ? String(e.srcKey) : undefined
       });
     });
     return ok;
@@ -708,13 +892,15 @@
       var parsed = null;
       try { parsed = JSON.parse(String(reader.result)); } catch (e) { parsed = null; }
       var entries = parsed ? normalizeEntries(parsed.entries || (parsed.data && parsed.data.entries)) : [];
-      if (!parsed || !entries.length) { toast('백업 파일에서 기록을 찾지 못했어요'); return; }
+      var assets = parsed ? normalizeAssets(parsed.assets || (parsed.data && parsed.data.assets)) : [];
+      if (!parsed || (!entries.length && !assets.length)) { toast('백업 파일에서 기록을 찾지 못했어요'); return; }
       var budgets = (parsed.budgets && typeof parsed.budgets === 'object') ? parsed.budgets
         : (parsed.data && parsed.data.budgets && typeof parsed.data.budgets === 'object' ? parsed.data.budgets : {});
 
       chooseModal(
         '<h3>백업 파일을 찾았어요</h3>' +
-        '<p class="modal-msg">기록 <b>' + entries.length + '건</b> · 예산 ' + Object.keys(budgets).length + '개월<br>어떻게 할까요?</p>' +
+        '<p class="modal-msg">기록 <b>' + entries.length + '건</b> · 자산 <b>' + assets.length + '개</b> · 예산 ' +
+          Object.keys(budgets).length + '개월<br>어떻게 할까요?</p>' +
         '<div class="modal-btns col">' +
           '<button class="primary" type="button" data-ans="merge">지금 기록에 더하기</button>' +
           '<button class="ghost" type="button" data-ans="replace">백업으로 바꾸기</button>' +
@@ -734,15 +920,18 @@
           Object.keys(budgets).forEach(function (k) {
             if (!state.data.budgets[k]) state.data.budgets[k] = Number(budgets[k]) || 0;
           });
+          var r = mergeAssets(assets);
           saveData();
           renderAll();
-          toast(added + '건을 더했어요');
+          if (r.added || r.updated) state.assetOpen = true;
+          toast(added + '건을 더했어요' + (r.added || r.updated ? ' · 자산 ' + (r.added + r.updated) + '개 반영' : ''));
         } else {
           state.data.entries = entries;
           state.data.budgets = {};
           Object.keys(budgets).forEach(function (k) {
             state.data.budgets[k] = Number(budgets[k]) || 0;
           });
+          state.data.assets = assets;
           saveData();
           renderAll();
           toast('백업으로 되돌렸어요');
@@ -753,9 +942,182 @@
     reader.readAsText(file);
   }
 
+  /* 같은 이름의 자산은 금액을 새로 맞추고, 없으면 더한다 */
+  function mergeAssets(list) {
+    var res = { added: 0, updated: 0 };
+    list.forEach(function (a) {
+      var hit = null;
+      for (var i = 0; i < state.data.assets.length; i++) {
+        if (state.data.assets[i].name === a.name) { hit = state.data.assets[i]; break; }
+      }
+      if (hit) {
+        hit.amount = a.amount;
+        hit.type = a.type;
+        if (a.memo) hit.memo = a.memo;
+        res.updated++;
+      } else {
+        state.data.assets.push({
+          id: newId('a'), name: a.name, type: a.type, amount: a.amount, memo: a.memo, createdAt: Date.now()
+        });
+        res.added++;
+      }
+    });
+    return res;
+  }
+
+  /* ---------- 링크로 가져오기 (#import=) ---------- */
+  function b64urlToText(str) {
+    var s = String(str || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '');
+    while (s.length % 4) s += '=';
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (window.TextDecoder) return new TextDecoder('utf-8').decode(bytes);
+    var pct = '';
+    for (var j = 0; j < bytes.length; j++) pct += '%' + ('0' + bytes[j].toString(16)).slice(-2);
+    return decodeURIComponent(pct);
+  }
+
+  function catIdFromLabel(type, label) {
+    var list = CATS[type] || CATS.expense;
+    var s = String(label == null ? '' : label).trim();
+    if (!s) return '';
+    var i, k;
+    for (i = 0; i < list.length; i++) if (list[i].id === s || list[i].name === s) return list[i].id;
+    for (i = 0; i < list.length; i++) {
+      var parts = list[i].name.split('·');
+      for (k = 0; k < parts.length; k++) {
+        var p = parts[k].trim();
+        if (p && (s.indexOf(p) >= 0 || p.indexOf(s) >= 0)) return list[i].id;
+      }
+    }
+    return '';
+  }
+
+  function payIdFromLabel(label) {
+    var s = String(label == null ? '' : label).trim();
+    if (!s) return 'card';
+    for (var i = 0; i < PAYS.length; i++) if (PAYS[i].id === s || PAYS[i].name === s) return PAYS[i].id;
+    if (/현금|cash/i.test(s)) return 'cash';
+    if (/이체|계좌|bank|transfer/i.test(s)) return 'bank';
+    if (/포인트|point/i.test(s)) return 'point';
+    return 'card';
+  }
+
+  function entryFromPayload(t) {
+    if (!t || typeof t !== 'object') return null;
+    var kind = String(t.kind != null ? t.kind : t.type).toLowerCase() === 'income' ? 'income' : 'expense';
+    var date = String(t.date == null ? '' : t.date).trim();
+    var dm = date.match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})$/);
+    if (dm) date = dm[1] + '-' + pad2(Number(dm[2])) + '-' + pad2(Number(dm[3]));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    var amount = numOf(t.amount != null ? t.amount : t.price);
+    if (!isFinite(amount) || amount <= 0) return null;
+    var cat = catIdFromLabel(kind, t.category != null ? t.category : t.cat);
+    if (!cat) cat = kind === 'income' ? 'etc_in' : 'etc';
+    var pay = payIdFromLabel(t.method != null ? t.method : t.pay);
+    return {
+      type: kind,
+      amount: amount,
+      cat: cat,
+      pay: pay,
+      date: date,
+      memo: String(t.memo != null ? t.memo : (t.title == null ? '' : t.title)).slice(0, 40),
+      createdAt: Date.now()
+    };
+  }
+
+  function entryKey(e) {
+    return [e.type, e.date, e.amount, e.cat, e.pay, String(e.memo || '').trim()].join('|');
+  }
+
+  /* 카카오톡 같은 앱 안 브라우저는 저장 공간이 따로라서 미리 알려 준다 */
+  function inAppBrowser() {
+    var ua = navigator.userAgent || '';
+    return /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  }
+
+  function clearImportHash() {
+    try { history.replaceState(null, '', location.pathname + location.search); }
+    catch (e) { location.hash = ''; }
+  }
+
+  function handleImportHash() {
+    var h = location.hash || '';
+    if (h.indexOf('#import=') !== 0) return false;
+    var raw = h.slice(8);
+    clearImportHash();
+
+    var payload = null;
+    try { payload = JSON.parse(b64urlToText(decodeURIComponent(raw))); } catch (e) { payload = null; }
+    if (!payload || typeof payload !== 'object') {
+      toast('링크를 읽지 못했어요. 다시 받아 주세요');
+      return true;
+    }
+
+    var newAssets = normalizeAssets(payload.assets);
+    var newEntries = (Array.isArray(payload.transactions) ? payload.transactions : [])
+      .map(entryFromPayload).filter(Boolean);
+
+    if (!newAssets.length && !newEntries.length) {
+      toast('가져올 자산·기록이 없어요');
+      return true;
+    }
+
+    var bits = [];
+    if (newAssets.length) bits.push('자산 <b>' + newAssets.length + '건</b>');
+    if (newEntries.length) bits.push('기록 <b>' + newEntries.length + '건</b>');
+
+    chooseModal(
+      '<h3>가계부로 가져올까요?</h3>' +
+      '<p class="modal-msg">' + bits.join(' · ') + '이 도착했어요.<br>' +
+        '같은 이름의 자산은 금액을 새로 맞추고, 이미 들어 있는 기록은 또 넣지 않아요.' +
+        (inAppBrowser() ? '<br><br><b>카톡 안 브라우저는 저장 공간이 따로예요.</b> 오른쪽 위 ⋯ → <b>Safari로 열기</b>로 열어 주세요.' : '') +
+      '</p>' +
+      '<div class="modal-btns">' +
+        '<button class="ghost" type="button" data-ans="0">취소</button>' +
+        '<button class="primary" type="button" data-ans="1">추가하기</button>' +
+      '</div>'
+    ).then(function (ans) {
+      if (ans !== '1') return;
+
+      var assetRes = mergeAssets(newAssets);
+
+      var pool = {};
+      state.data.entries.forEach(function (e) {
+        if (e.srcKey) pool[e.srcKey] = (pool[e.srcKey] || 0) + 1;
+      });
+      var added = 0, newest = '';
+      newEntries.forEach(function (e) {
+        var k = entryKey(e);
+        if (pool[k] > 0) { pool[k]--; return; }
+        state.data.entries.push({
+          id: uid(), type: e.type, amount: e.amount, cat: e.cat, pay: e.pay,
+          date: e.date, memo: e.memo, createdAt: Date.now(), srcKey: k
+        });
+        added++;
+        if (!newest || e.date > newest) newest = e.date;
+      });
+
+      saveData();
+      if (assetRes.added || assetRes.updated) state.assetOpen = true;
+      if (newest && newest.slice(0, 7) !== state.ym) { state.ym = newest.slice(0, 7); state.selDate = null; }
+
+      renderAll();
+      go('home');
+
+      var msg = [];
+      if (newAssets.length) msg.push('자산 ' + newAssets.length + '건');
+      if (added) msg.push('기록 ' + added + '건');
+      toast(msg.join(' · ') + ' 가져왔어요 🌱');
+    });
+    return true;
+  }
+
   /* ---------- 전체 다시 그리기 ---------- */
   function renderAll() {
     renderSummary();
+    renderAssets();
     renderRecent();
     renderCalendar();
     renderEntryList();
@@ -889,6 +1251,56 @@
   $('#btnCsv').addEventListener('click', exportCsv);
   $('#btnJson').addEventListener('click', exportJson);
 
+  /* ---------- 자산 UI ---------- */
+  $('#assetToggle').addEventListener('click', function () {
+    state.assetOpen = !state.assetOpen;
+    paintAssetOpen();
+  });
+
+  $('#btnAssetAdd').addEventListener('click', function () { openAssetSheet(null); });
+
+  $('#assetList').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-asset]');
+    if (!b) return;
+    openAssetSheet(b.dataset.asset);
+  });
+
+  $('#assetTypeSeg').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-atype]');
+    if (!b) return;
+    state.assetType = b.dataset.atype;
+    paintAssetType();
+  });
+
+  $('#aAmount').addEventListener('input', function (ev) {
+    var digits = ev.target.value.replace(/[^\d\-]/g, '');
+    var neg = digits.charAt(0) === '-';
+    digits = digits.replace(/-/g, '').slice(0, 12);
+    ev.target.value = digits ? (neg ? '-' : '') + Number(digits).toLocaleString('ko-KR') : (neg ? '-' : '');
+  });
+
+  $('#assetForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    saveAsset();
+  });
+
+  $('#assetSheet').addEventListener('click', function (ev) {
+    if (ev.target.closest('[data-close]')) closeAssetSheet();
+  });
+
+  $('#btnAssetDelete').addEventListener('click', function () {
+    var id = state.assetId;
+    if (!id) return;
+    var a = findAsset(id);
+    closeAssetSheet();
+    ask('이 자산을 지울까요?', (a ? '<b>' + esc(a.name) + '</b> · ' + won(a.amount) : '') + '<br>지운 자산은 되돌릴 수 없어요.', '지우기', true)
+      .then(function (ok) {
+        if (!ok) return;
+        removeAsset(id);
+        toast('자산을 지웠어요');
+      });
+  });
+
   $('#jsonFile').addEventListener('change', function (ev) {
     var f = ev.target.files && ev.target.files[0];
     ev.target.value = '';
@@ -898,15 +1310,17 @@
   $('#btnJsonRestore').addEventListener('click', function () { $('#jsonFile').click(); });
 
   $('#btnReset').addEventListener('click', function () {
-    ask('모든 기록을 지울까요?', '기록 <b>' + state.data.entries.length + '건</b>과 예산이 모두 사라져요.<br>되돌릴 수 없으니 먼저 JSON 백업을 받아 두세요.', '모두 지우기', true)
+    ask('모든 기록을 지울까요?', '기록 <b>' + state.data.entries.length + '건</b>, 자산 <b>' + state.data.assets.length +
+      '</b>개, 예산이 모두 사라져요.<br>되돌릴 수 없으니 먼저 JSON 백업을 받아 두세요.', '모두 지우기', true)
       .then(function (ok) {
         if (!ok) return;
-        state.data = { v: 1, entries: [], budgets: {} };
+        state.data = { v: 2, entries: [], budgets: {}, assets: [] };
         saveData();
         state.ym = todayStr().slice(0, 7);
         state.selDate = null;
         state.filterCat = '';
         state.keyword = '';
+        state.assetOpen = false;
         $('#searchInput').value = '';
         $('#filterCat').value = '';
         quickForm.clear();
@@ -918,13 +1332,17 @@
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') return;
     if (!$('#modal').hidden) finishModal('0');
+    else if (!$('#assetSheet').hidden) closeAssetSheet();
     else if (!$('#editSheet').hidden) closeSheet();
   });
 
   /* ---------- 시작 ---------- */
+  state.assetOpen = !state.data.assets.length;
   renderFilterOptions();
   renderAll();
   go('home');
+  handleImportHash();
+  window.addEventListener('hashchange', handleImportHash);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=2">
+<link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
 <div class="app">
@@ -57,6 +57,19 @@
           </div>
         </div>
         <div class="budget" id="hBudget"></div>
+      </div>
+
+      <div class="card assetcard" id="assetCard">
+        <button class="asset-head" type="button" id="assetToggle" aria-expanded="false" aria-controls="assetBody">
+          <span class="asset-lb"><span aria-hidden="true">💼</span> 내 자산</span>
+          <b class="asset-total" id="assetTotal">0원</b>
+          <span class="asset-arw" aria-hidden="true">⌄</span>
+        </button>
+        <p class="asset-sub" id="assetSub">계좌를 추가하면 총 자산이 보여요</p>
+        <div class="asset-body" id="assetBody" hidden>
+          <div class="asset-list" id="assetList"></div>
+          <button class="asset-add" type="button" id="btnAssetAdd">＋ 자산 추가</button>
+        </div>
       </div>
 
       <form class="card quick entry-form" id="quickForm" autocomplete="off">
@@ -167,7 +180,7 @@
         </button>
         <button class="rowbtn" type="button" id="btnJson">
           <span class="rb-ico">💾</span>
-          <span class="rb-txt"><b>JSON 백업 저장</b><span>기록·예산을 한 파일로</span></span>
+          <span class="rb-txt"><b>JSON 백업 저장</b><span>기록·예산·자산을 한 파일로</span></span>
           <span class="rb-arw">›</span>
         </button>
         <button class="rowbtn" type="button" id="btnJsonRestore">
@@ -183,6 +196,7 @@
         <p>기록은 <b>이 폰의 브라우저(localStorage)에만</b> 저장돼요. 서버나 GitHub에는 올라가지 않아요.</p>
         <p>대신 <b>브라우저 캐시·방문 기록을 지우거나 시크릿 모드로 열면 기록이 사라질 수 있어요.</b> 가끔 JSON 백업을 저장해 두면 안전해요.</p>
         <p>아이폰은 사파리에서 <b>공유 → 홈 화면에 추가</b> 하면 앱처럼 열려요.</p>
+        <p>퐁이가 톡으로 보내준 <b>가져오기 링크</b>도 이 폰 브라우저 안에서만 풀려요. 링크 주소의 <b># 뒤쪽은 서버로 전송되지 않아요.</b></p>
       </div>
 
       <div class="card setcard">
@@ -261,12 +275,59 @@
   </div>
 </div>
 
+<!-- 자산 추가·수정 시트 -->
+<div class="sheet" id="assetSheet" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="자산">
+    <div class="sheet-bar" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="assetSheetTitle">자산 추가</h2>
+      <button class="iconbtn" type="button" data-close="1" aria-label="닫기">✕</button>
+    </div>
+
+    <form class="asset-form" id="assetForm" autocomplete="off">
+      <div class="afield">
+        <span>이름</span>
+        <input id="aName" type="text" maxlength="24" placeholder="예: 입출금 (주계좌)" aria-label="자산 이름">
+      </div>
+
+      <div class="afield col">
+        <span>분류</span>
+        <div class="seg atype-seg" id="assetTypeSeg" role="tablist" aria-label="자산 분류">
+          <button type="button" role="tab" data-atype="checking" class="is-on" aria-selected="true">입출금</button>
+          <button type="button" role="tab" data-atype="saving" aria-selected="false">예적금</button>
+          <button type="button" role="tab" data-atype="invest" aria-selected="false">투자</button>
+          <button type="button" role="tab" data-atype="etc" aria-selected="false">기타</button>
+        </div>
+      </div>
+
+      <div class="afield col">
+        <span>금액</span>
+        <div class="amt-row">
+          <input class="amount" id="aAmount" type="text" inputmode="numeric" placeholder="0" aria-label="자산 금액">
+          <span class="amt-won">원</span>
+        </div>
+      </div>
+
+      <div class="afield">
+        <span>메모</span>
+        <input id="aMemo" type="text" maxlength="40" placeholder="선택" aria-label="자산 메모">
+      </div>
+
+      <div class="sheet-actions">
+        <button class="danger-ghost" type="button" id="btnAssetDelete" hidden>삭제</button>
+        <button class="primary" type="submit">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- 확인 창 -->
 <div class="modal" id="modal" hidden>
   <div class="modal-bg" data-ans="0"></div>
   <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
 </div>
 
-<script src="./app.js?v=2"></script>
+<script src="./app.js?v=3"></script>
 </body>
 </html>
