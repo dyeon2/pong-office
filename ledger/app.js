@@ -9,7 +9,7 @@
       { id: 'food',   emoji: '🍽️', name: '식비·간식',      color: '#EF7A62' },
       { id: 'cafe',   emoji: '☕',  name: '카페·배달',      color: '#E9A93A' },
       { id: 'baby',   emoji: '👶',  name: '연두·출산준비',  color: '#6FC3D8' },
-      { id: 'pet',    emoji: '🐾',  name: '김설탕·댕냥이',  color: '#9B8BE0' },
+      { id: 'pet',    emoji: '🐾',  name: '소금·후추·설탕', color: '#9B8BE0' },
       { id: 'shop',   emoji: '🛒',  name: '생필품·쇼핑',    color: '#5FB3E8' },
       { id: 'trans',  emoji: '🚗',  name: '교통·주유',      color: '#7BC96F' },
       { id: 'beauty', emoji: '💄',  name: '뷰티·미용',      color: '#F08FB8' },
@@ -22,6 +22,10 @@
       { id: 'apptech', emoji: '🎁', name: '앱테크·포인트',  color: '#7BD3C0' },
       { id: 'etc_in', emoji: '📦',  name: '기타 수입',     color: '#B7C7D3' }
     ]
+  };
+
+  var CAT_ALIASES = {
+    pet: ['김설탕', '댕냥이']   // 이름을 바꾸기 전에 내보내 둔 기록·링크도 같은 분류로 받아들인다
   };
 
   var PAYS = [
@@ -986,6 +990,8 @@
     for (i = 0; i < list.length; i++) if (list[i].id === s || list[i].name === s) return list[i].id;
     for (i = 0; i < list.length; i++) {
       var parts = list[i].name.split('·');
+      var alias = CAT_ALIASES[list[i].id] || [];
+      for (k = 0; k < alias.length; k++) parts.push(alias[k]);
       for (k = 0; k < parts.length; k++) {
         var p = parts[k].trim();
         if (p && (s.indexOf(p) >= 0 || p.indexOf(s) >= 0)) return list[i].id;
