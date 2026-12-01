@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=16">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=16">
-<link rel="stylesheet" href="./styles.css?v=18">
+<link rel="stylesheet" href="./styles.css?v=19">
 </head>
 <body>
 <div class="app">
@@ -47,28 +47,39 @@
   </div>
 
   <main>
-    <section class="card wx" id="wx" data-src="base" aria-label="관음동 날씨와 미세먼지">
+    <section class="card wx" id="wx" data-src="base" data-open="0" aria-label="관음동 날씨와 미세먼지">
       <div class="wx-top">
         <span class="wx-place">📍 관음동</span>
-        <span class="wx-badge" id="wxBadge">Apple · AirKorea</span>
-        <span class="wx-time" id="wxTime">12/1 16:00 기준</span>
+        <span class="wx-time" id="wxTime">16:00 기준</span>
+        <span class="preg" id="pregBadge">
+          <span class="preg-ico" aria-hidden="true">🌱</span>
+          <span class="preg-week" id="pregWeek">연두 27주 4일</span>
+          <span class="preg-sep" aria-hidden="true">·</span>
+          <span class="preg-dday" id="pregDday">D-87</span>
+        </span>
         <button class="wx-refresh" id="wxRefresh" type="button" aria-label="날씨 새로고침">↻</button>
+        <button class="wx-toggle" id="wxToggle" type="button" aria-expanded="false" aria-controls="wxDetail">자세히<i aria-hidden="true">▾</i></button>
       </div>
-      <div class="preg" id="pregBadge">
-        <span class="preg-ico" aria-hidden="true">🌱</span>
-        <span class="preg-week" id="pregWeek">연두 27주 4일</span>
-        <span class="preg-sep" aria-hidden="true">·</span>
-        <span class="preg-dday" id="pregDday">D-88</span>
-      </div>
-      <div class="wx-main">
+
+      <div class="wx-sum" id="wxSum" role="button" tabindex="0" aria-controls="wxDetail" aria-expanded="false" aria-label="날씨 자세히 펼치기">
         <span class="wx-ico" id="wxIcon" aria-hidden="true">☀️</span>
         <b class="wx-temp" id="wxTemp">15°</b>
         <span class="wx-cond" id="wxCond">맑음</span>
-        <span class="wx-hl">
-          <span>최저 <b id="wxLow">7°</b></span>
-          <i class="wx-dot" aria-hidden="true"></i>
-          <span>최고 <b id="wxHigh">17°</b></span>
+        <span class="wx-hl" title="오늘 최저 7° · 최고 17°"><b id="wxLow">7°</b><i class="wx-sl" aria-hidden="true">/</i><b id="wxHigh">17°</b></span>
+        <span class="wx-air">
+          <span class="wx-chip" id="wxPm10" data-grade="2">
+            <em aria-hidden="true"></em><i class="wx-lb">미세</i><b>47</b><span>보통</span>
+          </span>
+          <span class="wx-chip" id="wxPm25" data-grade="2">
+            <em aria-hidden="true"></em><i class="wx-lb">초미세</i><b>22</b><span>보통</span>
+          </span>
         </span>
+      </div>
+
+      <div class="wx-detail" id="wxDetail" hidden>
+      <div class="wx-din">
+      <div class="wx-meta">
+        <span class="wx-badge" id="wxBadge">Apple · AirKorea</span>
       </div>
 
       <div class="wx-stats">
@@ -80,14 +91,6 @@
         <span class="wx-stat"><u>🌇 일몰</u><b id="wxSunset">17:11</b></span>
       </div>
 
-      <div class="wx-air">
-        <span class="wx-chip" id="wxPm10" data-grade="2">
-          <em aria-hidden="true"></em><i class="wx-lb">미세먼지</i><b>47</b><span>보통</span>
-        </span>
-        <span class="wx-chip" id="wxPm25" data-grade="2">
-          <em aria-hidden="true"></em><i class="wx-lb">초미세먼지</i><b>22</b><span>보통</span>
-        </span>
-      </div>
       <p class="wx-station" id="wxStation">태전동 측정소 2.13km · 12/1 15:00 관측 · 24시간 PM10 보통 / PM2.5 보통</p>
 
       <div class="wx-sec">
@@ -103,6 +106,8 @@
       <p class="wx-tip" id="wxTip">🌿 산책하기 좋은 날씨예요 · 내일 🌤️ 4°~17° · 12/5 베이비페어 비 84% · 우산 챙겨요</p>
       <p class="wx-src" id="wxSrc">기본값 · 하루 3회 자동 갱신 · <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a></p>
       <button class="wx-back" id="wxBack" type="button" hidden>기본값으로</button>
+      </div>
+      </div>
     </section>
 
     <section class="card office" id="office" aria-label="퐁이 오피스">
@@ -165,6 +170,6 @@
   <div class="sheet-card" id="sheetCard"></div>
 </div>
 
-<script src="./app.js?v=19"></script>
+<script src="./app.js?v=20"></script>
 </body>
 </html>

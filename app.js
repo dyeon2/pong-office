@@ -820,7 +820,9 @@ function wxPaint(vm) {
   $('#wxSunset').textContent = n.sunset || '–';
 
   const timeEl = $('#wxTime');
-  timeEl.textContent = vm.live ? `${n.time || ''} 지금`.trim() : `${vm.issuedLabel} 기준`;
+  const tLabel = vm.live ? `${n.time || ''} 지금`.trim() : `${String(vm.issuedLabel || '').slice(-5)} 기준`;
+  timeEl.textContent = tLabel;
+  timeEl.title = vm.live ? 'Open-Meteo 방금 값' : `Apple Weather · AirKorea ${vm.issuedLabel} 기준`;
   const badge = $('#wxBadge');
   if (badge) {
     badge.textContent = vm.live ? '실시간' : 'Apple · AirKorea';
@@ -911,6 +913,32 @@ function wxRevertBase() {
   wxPaint(wxBaseView());
 }
 
+/* 접힘(기본) / 펼침 토글 */
+function wxSetOpen(open) {
+  const w = $('#wx');
+  const detail = $('#wxDetail');
+  const btn = $('#wxToggle');
+  const sum = $('#wxSum');
+  if (!w || !detail) return;
+  const on = !!open;
+  w.dataset.open = on ? '1' : '0';
+  detail.hidden = !on;
+  if (btn) {
+    btn.innerHTML = on ? '접기<i aria-hidden="true">▴</i>' : '자세히<i aria-hidden="true">▾</i>';
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? '날씨 자세히 접기' : '날씨 자세히 펼치기');
+  }
+  if (sum) {
+    sum.setAttribute('aria-expanded', String(on));
+    sum.setAttribute('aria-label', on ? '날씨 자세히 접기' : '날씨 자세히 펼치기');
+  }
+}
+
+function wxIsOpen() {
+  const w = $('#wx');
+  return !!w && w.dataset.open === '1';
+}
+
 /* 예약 갱신(09:15·14:30·22:00) 슬롯이 바뀌면 실시간 값을 기본값으로 되돌린다 */
 function wxSlotKey(d = new Date()) {
   const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', hour: '2-digit', hour12: false }).format(d));
@@ -919,6 +947,7 @@ function wxSlotKey(d = new Date()) {
 
 function wxInit() {
   if (!$('#wx')) return;
+  wxSetOpen(false);
   wxPaint(wxBaseView());
   let slot = wxSlotKey();
   setInterval(() => {
@@ -1034,7 +1063,16 @@ function bind() {
   });
 
   const wxBtn = $('#wxRefresh');
-  if (wxBtn) wxBtn.addEventListener('click', (e) => { e.preventDefault(); wxLoadLive(true); });
+  if (wxBtn) wxBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); wxLoadLive(true); });
+  const wxToggle = $('#wxToggle');
+  if (wxToggle) wxToggle.addEventListener('click', (e) => { e.preventDefault(); wxSetOpen(!wxIsOpen()); });
+  const wxSum = $('#wxSum');
+  if (wxSum) {
+    wxSum.addEventListener('click', () => wxSetOpen(!wxIsOpen()));
+    wxSum.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wxSetOpen(!wxIsOpen()); }
+    });
+  }
   const wxBack = $('#wxBack');
   if (wxBack) wxBack.addEventListener('click', (e) => { e.preventDefault(); wxRevertBase(); toast('Apple Weather · AirKorea 기준으로 돌아왔어'); });
 
