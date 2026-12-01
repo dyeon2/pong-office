@@ -241,6 +241,76 @@ const DATES = [
 
 const state = { cat: 'all', status: 'all', date: 'all', part: null, hot: null };
 
+/* ---------------- 올 택배 (상단 탭 화면) ---------------- */
+const PARCELS = [
+  {
+    id: 'jellycat', tone: 'mint', ico: '🐰',
+    name: '젤리캣 바쉬풀 크림 버니',
+    carrier: 'CJ대한통운', no: '531147339211',
+    state: '집화 대기 중', stateTone: 'wait',
+    track: [
+      { t: '송장 등록', d: '12/1 17:56', on: true, cur: true },
+      { t: '집화', d: '대기 중', on: false },
+      { t: '배송 중', d: '12/3 예상', on: false },
+      { t: '도착', d: '12/3~12/4', on: false },
+    ],
+    rows: [
+      ['도착 예상', '12/3(목) ~ 12/4(금)'],
+      ['받는 사람', '연** · 동화타운 108동 108호'],
+      ['자동 추적', '매일 09:30 · 13:30 · 18:30'],
+    ],
+    link: { href: 'https://trace.cjlogistics.com/next/tracking.html?wblNo=531147339211', label: 'CJ대한통운 배송 조회 바로가기' },
+  },
+  {
+    id: 'evabiba', tone: 'lilac', ico: '🧴',
+    name: '에바비바 유아립밤 대왕립밤 1개',
+    carrier: '주문번호', no: 'C261129UCUKM1',
+    state: '발송 준비중', stateTone: 'ready',
+    track: [
+      { t: '결제 완료', d: '11/29', on: true },
+      { t: '발송 준비', d: '지금', on: true, cur: true },
+      { t: '발송', d: '12/2 예상', on: false },
+      { t: '도착', d: '발송 후 확인', on: false },
+    ],
+    rows: [
+      ['결제', '16,974원 · 11/29 결제'],
+      ['발송 예정', '해외 직구 · 주말 빼고 3일 내'],
+      ['예상 발송', '내일 12/2'] ,
+    ],
+    note: '해외 직구라 주말을 빼고 3일 안에 발송될 예정이야. 내일 12/2에 나가면 바로 알려줄게.',
+  },
+];
+
+function renderParcels() {
+  const box = $('#parcelList');
+  if (!box) return;
+  box.innerHTML = PARCELS.map((p) => {
+    const steps = p.track.map((s) =>
+      `<li class="${s.on ? 'done' : ''}${s.cur ? ' cur' : ''}"><b>${esc(s.t)}</b><span>${esc(s.d)}</span></li>`
+    ).join('');
+    const rows = p.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const go = p.link
+      ? `<a class="pc-go" href="${esc(p.link.href)}" target="_blank" rel="noopener">🔎 ${esc(p.link.label)} ↗</a>`
+      : '';
+    return `<article class="pc-item" data-tone="${esc(p.tone)}">
+      <div class="pc-top">
+        <span class="pc-ico" aria-hidden="true">${p.ico}</span>
+        <div class="pc-name">${esc(p.name)}<small>${esc(p.carrier)} · ${esc(p.no)}</small></div>
+        <span class="pc-state" data-tone="${esc(p.stateTone)}">${esc(p.state)}</span>
+      </div>
+      <ol class="pc-track" aria-label="${esc(p.name)} 배송 단계">${steps}</ol>
+      <dl class="pc-rows">${rows}</dl>${go}
+    </article>`;
+  }).join('');
+  const cnt = $('#pcCount');
+  if (cnt) cnt.textContent = `${PARCELS.length}건 · 자동 추적 중`;
+  const dot = $('#tabParcelDot');
+  if (dot) {
+    dot.textContent = String(PARCELS.length);
+    dot.setAttribute('aria-label', `올 택배 ${PARCELS.length}건`);
+  }
+}
+
 /* ---------------- 메모 ---------------- */
 const MEMO_KEY = 'pongOffice.memos.v1';
 let memos = [];
@@ -655,7 +725,7 @@ function renderStatus() {
 }
 
 function renderAll() {
-  renderHeader(); renderBabyBadge(); renderOfficeCounts(); renderStatus(); renderFilters(); renderFeed(); updatePins();
+  renderHeader(); renderBabyBadge(); renderOfficeCounts(); renderStatus(); renderFilters(); renderFeed(); updatePins(); renderParcels();
 }
 
 /* ---------------- 날씨 · 미세먼지 (대구 북구 관음동) ---------------- */
@@ -1104,24 +1174,17 @@ function bind() {
   $('#btnSend').addEventListener('click', addMemo);
   $('#memo').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addMemo(); } });
 
-  $$('.tab').forEach((tab) => tab.addEventListener('click', () => {
-    setTab(tab.dataset.go);
-    const el = tab.dataset.go === 'office' ? $('#office') : $('#feed');
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
+  $$('.tab[data-go]').forEach((tab) => tab.addEventListener('click', () => openView(tab.dataset.go)));
 
   $$('.bnav').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.go === 'office') {
-      setTab('office');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      setTab('feed');
-      state.part = null; state.cat = 'gift'; state.status = 'all'; state.date = 'all';
-      $$('#spots .spot').forEach((el) => el.classList.remove('on'));
-      setBubble('핀 눌러서 파트 열어 봐요 ✨', '');
-      updatePins(); renderFilters(); renderFeed();
-      $('#feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const go = b.dataset.go;
+    if (go === 'office' || go === 'parcel') { openView(go); return; }
+    openView('feed');
+    state.part = null; state.cat = 'gift'; state.status = 'all'; state.date = 'all';
+    $$('#spots .spot').forEach((el) => el.classList.remove('on'));
+    setBubble('핀 눌러서 파트 열어 봐요 ✨', '');
+    updatePins(); renderFilters(); renderFeed();
+    $('#feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
 
   /* 처음엔 인사만, 회의는 살짝 뒤에 */
@@ -1129,13 +1192,34 @@ function bind() {
   setTimeout(() => { if (!document.hidden && !gathering) gather(); }, 3200);
 }
 
+/* 화면 전환: office(지도) · feed(현황) · parcel(올 택배) */
+function openView(which) {
+  const v = which === 'feed' || which === 'parcel' ? which : 'office';
+  const parcel = $('#parcel');
+  const onParcel = v === 'parcel';
+  document.body.classList.toggle('view-parcel', onParcel);
+  if (parcel) parcel.hidden = !onParcel;
+  setTab(v);
+  if (onParcel) {
+    renderParcels();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    const el = v === 'feed' ? $('#feed') : $('#office');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function setTab(which) {
-  $$('.tab').forEach((t) => {
+  $$('.tab[data-go]').forEach((t) => {
     const on = t.dataset.go === which;
     t.classList.toggle('is-on', on);
     t.setAttribute('aria-selected', String(on));
   });
-  $$('.bnav').forEach((b) => b.classList.toggle('is-on', b.dataset.go === (which === 'feed' ? 'gift' : 'office')));
+  $$('.bnav').forEach((b) => {
+    const go = b.dataset.go;
+    const on = go === which || (which === 'feed' && go === 'gift');
+    b.classList.toggle('is-on', on);
+  });
 }
 
 function refresh(e) {
