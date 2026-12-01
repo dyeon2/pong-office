@@ -1,5 +1,5 @@
 /* 퐁이 가계부 서비스 워커 — /pong-office/ledger/ 안에서만 동작 (오피스 캐시와 분리) */
-const CACHE = 'pong-ledger-v3';
+const CACHE = 'pong-ledger-v4';
 const SCOPE = '/pong-office/ledger/';
 const SHELL = [
   './',
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'reload' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
