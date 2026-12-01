@@ -85,7 +85,7 @@ const PARTS = {
   review:   { icon: '📝', label: '리뷰 대행',     sub: '쿠팡 · 다이소 · 올리브영',          cats: ['review'],           char: 'bear',   pin: [17, 27], lines: ['리뷰 쓰는 중!', '쿠팡 잔여 0건!', '다이소도 끝냈어'] },
   gift:     { icon: '🎁', label: '임신축하박스',  sub: '더블하트 재확인 · 킨도 12/2',       cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '킨도 12/2 확인!', '더블하트 기다려!'] },
   survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 +12건 · 맘큐 · 네이버페이', cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
-  schedule: { icon: '📅', label: '12월 일정',     sub: '속눈썹 · 로즈마리 · 베이비페어 · 치과', cats: ['schedule'],        char: 'pong',   pin: [82, 68], lines: ['12/3 속눈썹!', '12/4 로즈마리', '일정 챙길게'] },
+  schedule: { icon: '📅', label: '12월 일정',     sub: '속눈썹 · 입체초음파 · 베이비페어 · 치과', cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/3 속눈썹!', '12/4 입체초음파!', '일정 챙길게'] },
   office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 27주 4일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '연두야 안녕'] },
 };
 const CHAR_NAME = { pong: '퐁이', bear: '곰돌이', rabbit: '토끼', sheep: '양' };
@@ -188,8 +188,8 @@ const DATA = {
       title: '속눈썹', body: '목요일 11시 속눈썹 일정. 30분 전에 미리 알려줄게.',
       tags: ['속눈썹', '12/3 11:00'] },
     { id: 'p2', team: 'office', cat: 'schedule', status: 'plan', date: '2026-12-04', day: '12/4 (금)', time: '12:30',
-      title: '로즈마리 산부인과 진료', body: '28주 시작일이야. 12:30 로즈마리 진료 — 정기 검진이라 같이 챙길게.',
-      tags: ['로즈마리', '산부인과', '28주 시작'] },
+      title: '🏥 로즈마리병원 · 연두 입체초음파', body: '12:30 입체초음파 보는 날! 연두 얼굴 보러 가는 거야. 28주 시작일이기도 하니까 진료도 같이 챙길게. 하루 전에 알려줄게.',
+      tags: ['로즈마리', '입체초음파', '연두', '28주 시작'] },
     { id: 'p4', team: 'office', cat: 'schedule', status: 'plan', date: '2026-12-05', day: '12/5 (토)', time: '종일',
       title: '베이비페어', body: '베이비페어 가는 날. 필요한 것 리스트 미리 정리해둘게.',
       tags: ['베이비페어', '12/5'] },
