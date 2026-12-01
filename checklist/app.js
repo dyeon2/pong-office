@@ -271,7 +271,7 @@
   function stockRow(it) {
     var open = openRow.stock === it.id;
     var priceLine = it.price ? '내 가격 ' + won(digits(it.price)) : (it.ref || '가격 미정');
-    return '<div class="row' + (it.done ? ' done' : '') + (open ? ' open' : '') + '" data-id="' + it.id + '">'
+    return '<div class="row' + (it.done ? ' done' : '') + (open ? ' open' : '') + '" data-id="' + it.id + '" data-ref="' + esc(it.ref || '가격 미정') + '">'
       + '<div class="row-main">'
       + '<button type="button" class="cbox" data-act="toggle" aria-pressed="' + (it.done ? 'true' : 'false') + '" aria-label="' + esc(it.name) + ' 준비 완료 표시"><span>✓</span></button>'
       + '<button type="button" class="row-txt" data-act="open">'
@@ -452,19 +452,13 @@
       var d = digits(el.value);
       state.s[id].price = d;
       if (d && el.value !== d) el.value = d;
+      var tagEl = row.querySelector('.tag');
+      if (tagEl) tagEl.textContent = d ? '내 가격 ' + won(Number(d)) : (row.getAttribute('data-ref') || '가격 미정');
     } else {
       state.s[id].memo = el.value;
     }
     save();
     renderStockProg();
-  });
-
-  $('stockList').addEventListener('change', function (e) {
-    var el = e.target;
-    if (el.getAttribute('data-act') === 'price') {
-      var row = el.closest('.row');
-      renderStock();
-    }
   });
 
   $('benefitList').addEventListener('click', function (e) {
