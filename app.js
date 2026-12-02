@@ -298,6 +298,7 @@ const PARCELS = [
       ['수령확정', '26.12.16 예정'],
       ['조회 가능', '국내 통관 이후부터'],
     ],
+    link: { href: 'https://trace.cjlogistics.com/next/tracking.html?wblNo=301258543473', label: 'CJ대한통운 배송 조회 바로가기' },
     note: '해외 직구라 아직 한국 입항·통관 전이야. 송장은 등록됐고 국내 배송 이력은 통관이 끝나야 찍혀.',
   },
 ];
