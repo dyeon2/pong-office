@@ -5,7 +5,7 @@
 <title>퐁이 출산 준비 노트 · 연두</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E9F4FC">
-<meta name="description" content="연두 출산 준비물과 대구 북구 임산부·출산 지원금 체크리스트 — 체크와 메모는 이 폰에만 저장돼요.">
+<meta name="description" content="연두 출산 준비물·대구 북구 임산부 지원금 체크리스트와 축하 선물 기록 — 체크와 메모는 이 폰에만 저장돼요.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.json?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=1">
-<link rel="stylesheet" href="./styles.css?v=4">
+<link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
 <div class="app">
@@ -30,15 +30,16 @@
     </button>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="체크리스트 종류">
-    <button class="tab is-on" type="button" data-tab="stock" role="tab" aria-selected="true">👶 출산 준비물</button>
-    <button class="tab" type="button" data-tab="benefit" role="tab" aria-selected="false">🎁 대구 지원금</button>
+  <nav class="tabs tabs-3" role="tablist" aria-label="체크리스트 종류">
+    <button class="tab is-on" type="button" data-tab="stock" role="tab" aria-selected="true" aria-controls="view-stock">👶 출산 준비물</button>
+    <button class="tab" type="button" data-tab="benefit" role="tab" aria-selected="false" aria-controls="view-benefit">🎁 대구 지원금</button>
+    <button class="tab" type="button" data-tab="gift" role="tab" aria-selected="false" aria-controls="view-gift">🎀 축하 선물</button>
   </nav>
 
   <main>
 
     <!-- ================= 탭 1 · 출산 준비물 ================= -->
-    <section class="view is-on" id="view-stock" aria-label="연두 출산 준비물 체크리스트">
+    <section class="view is-on" id="view-stock" aria-label="연두 출산 준비물 체크리스트" role="tabpanel">
 
       <div class="card prog" id="stockProg">
         <div class="prog-top">
@@ -86,7 +87,7 @@
     </section>
 
     <!-- ================= 탭 2 · 대구 지원금 ================= -->
-    <section class="view" id="view-benefit" aria-label="대구 임산부·출산 지원금 체크리스트" hidden>
+    <section class="view" id="view-benefit" aria-label="대구 임산부·출산 지원금 체크리스트" role="tabpanel" hidden>
 
       <div class="card prog prize" id="benefitProg">
         <div class="prog-top">
@@ -135,13 +136,64 @@
         안전해요. 산후도우미는 <b>예정일 40일 전(1월 중순)</b>부터 신청할 수 있어요.</p>
     </section>
 
+    <!-- ================= 탭 3 · 축하 선물 ================= -->
+    <section class="view" id="view-gift" aria-label="연두 축하 선물 기록" role="tabpanel" hidden>
+
+      <div class="card prog gift" id="giftProg">
+        <div class="prog-top">
+          <span class="prog-lb">답례·감사인사</span>
+          <span class="prog-pct" id="giftPct">0%</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="giftBar"><i id="giftBarFill"></i></div>
+        <div class="prog-nums">
+          <div class="pnum"><b id="giftTotal">0건</b><span>받은 선물</span></div>
+          <div class="pnum"><b id="giftDone">0건</b><span>답례 완료</span></div>
+          <div class="pnum cost"><b id="giftLeft">0건</b><span>남은 답례</span></div>
+        </div>
+        <p class="prog-note" id="giftNote">선물을 기록하면 답례 여부를 같이 챙겨요</p>
+      </div>
+
+      <div class="chips" id="giftChips" role="group" aria-label="답례 상태 필터"></div>
+
+      <div class="glist" id="giftList"></div>
+
+      <div class="addwrap">
+        <button class="addbtn" type="button" id="btnAddGift">＋ 선물 추가</button>
+        <form class="card addform" id="giftForm" hidden>
+          <label class="fld">
+            <span>보낸 분</span>
+            <input type="text" id="gFrom" maxlength="20" placeholder="예) 친구 · 언니 · 회사 동료" autocomplete="off">
+          </label>
+          <label class="fld">
+            <span>선물 품목</span>
+            <input type="text" id="gGift" maxlength="40" placeholder="예) 애착인형 · 아기옷" autocomplete="off">
+          </label>
+          <label class="fld">
+            <span>받은 날짜</span>
+            <input type="date" id="gDate">
+          </label>
+          <label class="fld">
+            <span>메모 (선택)</span>
+            <input type="text" id="gMemo" maxlength="80" placeholder="사이즈 · 포장 · 특이사항" autocomplete="off">
+          </label>
+          <div class="addrow">
+            <button class="btn ghost" type="button" id="btnAddGCancel">취소</button>
+            <button class="btn" type="submit">추가하기</button>
+          </div>
+        </form>
+      </div>
+
+      <p class="tipbox">💡 받은 선물과 답례 여부는 <b>이 폰(브라우저)에만</b> 저장돼요. 감사인사나 답례를 보냈으면
+        카드의 <b>💌 답례 완료</b>를 눌러 두세요. 누가 뭘 줬는지 헷갈릴 때 여기만 보면 돼요.</p>
+    </section>
+
   </main>
 
-  <p class="foot">체크·메모·가격은 <b>이 폰(브라우저)에만</b> 저장돼요 · <a href="../">퐁이 오피스로</a></p>
+  <p class="foot">체크·메모·가격·선물 기록은 <b>이 폰(브라우저)에만</b> 저장돼요 · <a href="../">퐁이 오피스로</a></p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=4"></script>
+<script src="./app.js?v=7"></script>
 </body>
 </html>

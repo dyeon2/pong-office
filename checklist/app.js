@@ -3,6 +3,7 @@
   'use strict';
 
   var LS_KEY = 'pong-checklist-v1';
+  var GIFT_KEY = 'pong-gifts-v1'; /* 축하 선물 기록은 이 키에만 (공개 저장소 코드에는 넣지 않음) */
 
   /* ---------------- 기본 데이터 ---------------- */
 
@@ -249,7 +250,7 @@
 
       return {
         v: 2,
-        tab: d.tab === 'benefit' ? 'benefit' : 'stock',
+        tab: d.tab === 'benefit' ? 'benefit' : (d.tab === 'gift' ? 'gift' : 'stock'),
         s: s,
         b: d.b && typeof d.b === 'object' ? d.b : {},
         cS: cS,
@@ -266,6 +267,54 @@
     saveTimer = setTimeout(function () {
       try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
     }, 120);
+  }
+
+  /* ---------------- 축하 선물 기록 (별도 키 · 이 폰에만) ---------------- */
+
+  var gifts = loadGifts();
+
+  function loadGifts() {
+    try {
+      var raw = localStorage.getItem(GIFT_KEY);
+      if (!raw) return [];
+      var d = JSON.parse(raw);
+      var arr = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
+      return arr.filter(function (g) {
+        return g && typeof g === 'object' && g.id;
+      }).map(function (g) {
+        return {
+          id: String(g.id),
+          from: String(g.from == null ? '' : g.from),
+          gift: String(g.gift == null ? '' : g.gift),
+          date: String(g.date == null ? '' : g.date),
+          memo: String(g.memo == null ? '' : g.memo),
+          done: !!g.done,
+          at: Number(g.at) || 0
+        };
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveGifts() {
+    try { localStorage.setItem(GIFT_KEY, JSON.stringify({ v: 1, items: gifts })); } catch (e) {}
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  function fmtDate(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return '날짜 미정';
+    var y = p[0], m = Number(p[1]), d = Number(p[2]);
+    if (!m || !d) return '날짜 미정';
+    if (y === String(new Date().getFullYear())) return m + '월 ' + d + '일';
+    return y + '. ' + m + '. ' + d + '.';
   }
 
   /* ---------------- 유틸 ---------------- */
@@ -321,17 +370,22 @@
   /* ---------------- 탭 ---------------- */
 
   var curTab = state.tab;
-  var filters = { stock: 'all', benefit: 'all' };
+  var filters = { stock: 'all', benefit: 'all', gift: 'all' };
   var openRow = { stock: null, benefit: null };
+  var editingGift = null;
+
+  function isTab(tab) { return tab === 'stock' || tab === 'benefit' || tab === 'gift'; }
 
   function setTab(tab, skipHash) {
+    if (!isTab(tab)) tab = 'stock';
     curTab = tab;
     state.tab = tab; save();
-    var isStock = tab === 'stock';
-    $('view-stock').hidden = !isStock;
-    $('view-benefit').hidden = isStock;
-    $('view-stock').classList.toggle('is-on', isStock);
-    $('view-benefit').classList.toggle('is-on', !isStock);
+    ['stock', 'benefit', 'gift'].forEach(function (t) {
+      var on = t === tab;
+      var v = $('view-' + t);
+      v.hidden = !on;
+      v.classList.toggle('is-on', on);
+    });
     var btns = document.querySelectorAll('.tab');
     for (var i = 0; i < btns.length; i++) {
       var on = btns[i].getAttribute('data-tab') === tab;
@@ -341,6 +395,8 @@
     if (!skipHash) {
       try { history.replaceState(null, '', '#' + tab); } catch (e) {}
     }
+    if (tab === 'gift') renderGifts();
+    updateSub();
     window.scrollTo(0, 0);
   }
 
@@ -517,6 +573,99 @@
     $('benefitBar').setAttribute('aria-valuenow', String(pct));
   }
 
+  /* ---------------- 탭 3 렌더 · 축하 선물 ---------------- */
+
+  function giftsSorted() {
+    return gifts.slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.at || 0) - (a.at || 0);
+    });
+  }
+
+  function giftMatches(g, f) {
+    if (f === 'todo') return !g.done;
+    if (f === 'done') return g.done;
+    return true;
+  }
+
+  function renderGiftChips(all, doneN, left) {
+    var html = chip('all', '전체 ' + all.length, filters.gift === 'all');
+    html += chip('todo', '답례 전 ' + left, filters.gift === 'todo');
+    html += chip('done', '답례 완료 ' + doneN, filters.gift === 'done');
+    $('giftChips').innerHTML = html;
+  }
+
+  function renderGifts() {
+    var all = giftsSorted();
+    var doneN = all.filter(function (g) { return g.done; }).length;
+    var total = all.length;
+    var left = total - doneN;
+    var pct = total ? Math.round(doneN / total * 100) : 0;
+
+    $('giftPct').textContent = pct + '%';
+    $('giftTotal').textContent = total + '건';
+    $('giftDone').textContent = doneN + '건';
+    $('giftLeft').textContent = left + '건';
+    $('giftBarFill').style.width = pct + '%';
+    $('giftBar').setAttribute('aria-valuenow', String(pct));
+    $('giftNote').textContent = !total
+      ? '선물을 기록하면 답례 여부를 같이 챙겨요'
+      : (left ? '답례·감사인사 남은 선물 ' + left + '건' : '받은 선물 모두 답례했어요 🎉');
+
+    renderGiftChips(all, doneN, left);
+
+    var rows = all.filter(function (g) { return giftMatches(g, filters.gift); });
+    var html = '';
+    if (!total) {
+      html = '<div class="gempty"><span class="ge-ico">🎀</span>'
+        + '<b>아직 기록한 선물이 없어요</b>'
+        + '<p>지인들에게 받은 연두 축하 선물을 기록해 보세요 🎀</p></div>';
+    } else if (!rows.length) {
+      html = '<p class="empty">' + (filters.gift === 'todo'
+        ? '답례 전 선물이 없어요 🎉 · 모두 답례했어요'
+        : '아직 답례 완료로 표시한 선물이 없어요') + '</p>';
+    } else {
+      html = rows.map(giftCard).join('');
+    }
+    $('giftList').innerHTML = html;
+    updateSub();
+  }
+
+  function giftCard(g) {
+    if (editingGift === g.id) return giftEditForm(g);
+    return '<div class="gcard' + (g.done ? ' is-done' : '') + '" data-id="' + esc(g.id) + '">'
+      + '<div class="ghead">'
+      + '<span class="gfrom">' + esc(g.from || '보낸 분 미입력') + '</span>'
+      + '<span class="gdate">' + esc(fmtDate(g.date)) + '</span>'
+      + '</div>'
+      + '<div class="ggift">🎁 ' + esc(g.gift || '선물 미입력') + '</div>'
+      + (g.memo ? '<p class="gmemo">' + esc(g.memo) + '</p>' : '')
+      + '<div class="gfoot">'
+      + '<button type="button" class="gtog" data-act="tog" aria-pressed="' + (g.done ? 'true' : 'false') + '"'
+      + ' aria-label="' + esc(g.from) + ' ' + esc(g.gift) + ' 답례 완료 표시">'
+      + (g.done ? '💌 답례 완료 ✓' : '💌 답례 완료') + '</button>'
+      + '<div class="gtools">'
+      + '<button type="button" class="gtool" data-act="edit">수정</button>'
+      + '<button type="button" class="gtool del" data-act="del">삭제</button>'
+      + '</div></div></div>';
+  }
+
+  function giftEditForm(g) {
+    return '<form class="gcard gedit" data-id="' + esc(g.id) + '">'
+      + '<label class="fld"><span>보낸 분</span>'
+      + '<input type="text" name="from" maxlength="20" value="' + esc(g.from) + '" placeholder="예) 친구 · 언니 · 회사 동료" autocomplete="off"></label>'
+      + '<label class="fld"><span>선물 품목</span>'
+      + '<input type="text" name="gift" maxlength="40" value="' + esc(g.gift) + '" placeholder="예) 애착인형 · 아기옷" autocomplete="off"></label>'
+      + '<label class="fld"><span>받은 날짜</span>'
+      + '<input type="date" name="date" value="' + esc(g.date) + '"></label>'
+      + '<label class="fld"><span>메모 (선택)</span>'
+      + '<input type="text" name="memo" maxlength="80" value="' + esc(g.memo) + '" placeholder="사이즈 · 포장 · 감사인사 방식"></label>'
+      + '<div class="addrow">'
+      + '<button type="button" class="btn ghost" data-act="cancel">취소</button>'
+      + '<button type="submit" class="btn">저장</button>'
+      + '</div></form>';
+  }
+
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -626,6 +775,83 @@
     save();
   });
 
+  /* --- 탭 3 · 축하 선물 이벤트 --- */
+
+  $('giftChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    filters.gift = b.getAttribute('data-f');
+    editingGift = null;
+    renderGifts();
+  });
+
+  $('giftList').addEventListener('click', function (e) {
+    var act = e.target.closest('[data-act]');
+    if (!act) return;
+    var a = act.getAttribute('data-act');
+    var card = e.target.closest('[data-id]');
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    var g = gifts.filter(function (x) { return x.id === id; })[0];
+    if (!g) return;
+
+    if (a === 'tog') {
+      g.done = !g.done;
+      saveGifts();
+      renderGifts();
+      toast(g.done ? '답례 완료로 표시했어요 💌' : '답례 전으로 되돌렸어요');
+      return;
+    }
+    if (a === 'edit') {
+      editingGift = id;
+      renderGifts();
+      var form = document.querySelector('#giftList form.gedit');
+      if (form) {
+        setTimeout(function () {
+          form.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          var inp = form.querySelector('input[name="from"]');
+          if (inp) inp.focus({ preventScroll: true });
+        }, 80);
+      }
+      return;
+    }
+    if (a === 'cancel') {
+      editingGift = null;
+      renderGifts();
+      return;
+    }
+    if (a === 'del') {
+      var ok = window.confirm('"' + (g.gift || g.from || '이 선물') + '" 기록을 지울까요?');
+      if (!ok) return;
+      gifts = gifts.filter(function (x) { return x.id !== id; });
+      if (editingGift === id) editingGift = null;
+      saveGifts();
+      renderGifts();
+      toast('선물 기록을 지웠어요');
+    }
+  });
+
+  $('giftList').addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || form.tagName !== 'FORM' || !form.classList.contains('gedit')) return;
+    e.preventDefault();
+    var id = form.getAttribute('data-id');
+    var g = gifts.filter(function (x) { return x.id === id; })[0];
+    if (!g) return;
+    var from = form.querySelector('input[name="from"]').value.trim();
+    var giftName = form.querySelector('input[name="gift"]').value.trim();
+    if (!from) { toast('보낸 분을 적어 주세요'); return; }
+    if (!giftName) { toast('선물 품목을 적어 주세요'); return; }
+    g.from = from;
+    g.gift = giftName;
+    g.date = form.querySelector('input[name="date"]').value || g.date;
+    g.memo = form.querySelector('input[name="memo"]').value.trim();
+    editingGift = null;
+    saveGifts();
+    renderGifts();
+    toast('수정했어요');
+  });
+
   /* --- 품목 · 혜택 추가 --- */
 
   (function fillGroupSelect() {
@@ -635,12 +861,17 @@
   })();
 
   function showForm(which, on) {
-    var f = which === 'stock' ? $('stockForm') : $('benefitForm');
-    var b = which === 'stock' ? $('btnAddStock') : $('btnAddBenefit');
+    var map = {
+      stock: ['stockForm', 'btnAddStock', 'addName'],
+      benefit: ['benefitForm', 'btnAddBenefit', 'addBName'],
+      gift: ['giftForm', 'btnAddGift', 'gFrom']
+    }[which];
+    var f = $(map[0]);
+    var b = $(map[1]);
     f.hidden = !on;
     b.hidden = on;
     if (on) {
-      var inp = which === 'stock' ? $('addName') : $('addBName');
+      var inp = $(map[2]);
       setTimeout(function () {
         f.scrollIntoView({ block: 'center', behavior: 'smooth' });
         inp.focus({ preventScroll: true });
@@ -655,6 +886,15 @@
   $('btnAddBenefit').addEventListener('click', function () { showForm('benefit', true); });
   $('btnAddBCancel').addEventListener('click', function () {
     $('benefitForm').reset(); showForm('benefit', false);
+  });
+  $('btnAddGift').addEventListener('click', function () {
+    $('gDate').value = todayISO();
+    showForm('gift', true);
+  });
+  $('btnAddGCancel').addEventListener('click', function () {
+    $('giftForm').reset();
+    $('gDate').value = todayISO();
+    showForm('gift', false);
   });
 
   $('stockForm').addEventListener('submit', function (e) {
@@ -698,17 +938,43 @@
     toast('"' + name + '" 추가했어요');
   });
 
+  $('giftForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var from = $('gFrom').value.trim();
+    var giftName = $('gGift').value.trim();
+    if (!from) { toast('보낸 분을 적어 주세요'); $('gFrom').focus(); return; }
+    if (!giftName) { toast('선물 품목을 적어 주세요'); $('gGift').focus(); return; }
+    gifts.push({
+      id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      from: from,
+      gift: giftName,
+      date: $('gDate').value || todayISO(),
+      memo: $('gMemo').value.trim(),
+      done: false,
+      at: Date.now()
+    });
+    saveGifts();
+    $('giftForm').reset();
+    $('gDate').value = todayISO();
+    showForm('gift', false);
+    filters.gift = 'all';
+    editingGift = null;
+    renderGifts();
+    toast('"' + giftName + '" 기록했어요 🎀');
+  });
+
   /* --- 초기화 --- */
 
   $('btnReset').addEventListener('click', function () {
-    var ok = window.confirm('체크·메모·가격을 모두 처음 상태로 되돌릴까요?\n(추가한 품목도 지워져요)');
+    var ok = window.confirm('체크·메모·가격을 모두 처음 상태로 되돌릴까요?\n(추가한 품목도 지워져요 · 축하 선물 기록은 그대로 남아요)');
     if (!ok) return;
     var tab = curTab;
     state = JSON.parse(JSON.stringify(blank));
     state.tab = tab;
     save();
-    filters = { stock: 'all', benefit: 'all' };
+    filters = { stock: 'all', benefit: 'all', gift: 'all' };
     openRow = { stock: null, benefit: null };
+    editingGift = null;
     renderStock();
     renderBenefit();
     updateSub();
@@ -718,6 +984,11 @@
   /* ---------------- 부가 ---------------- */
 
   function updateSub() {
+    if (curTab === 'gift') {
+      var doneN = gifts.filter(function (g) { return g.done; }).length;
+      $('subLine').textContent = '받은 선물 ' + gifts.length + '건 · 답례 완료 ' + doneN + '건';
+      return;
+    }
     var items = stockAll();
     var done = items.filter(function (i) { return i.done; }).length;
     $('subLine').textContent = '연두 준비 ' + done + '/' + items.length + ' · 6개 카테고리 · 예정일 2027-02-26';
@@ -727,10 +998,10 @@
 
   renderStock();
   renderBenefit();
-  updateSub();
+  renderGifts();
 
   var hash = (location.hash || '').replace('#', '');
-  setTab(hash === 'benefit' ? 'benefit' : 'stock', true);
+  setTab(isTab(hash) ? hash : 'stock', true);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
