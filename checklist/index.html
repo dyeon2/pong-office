@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.json?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=1">
-<link rel="stylesheet" href="./styles.css?v=3">
+<link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
 <div class="app">
@@ -23,7 +23,7 @@
     <a class="back" href="../" aria-label="퐁이 오피스로 돌아가기">‹</a>
     <div class="brand-txt">
       <h1>연두 준비 노트</h1>
-      <p class="sub" id="subLine">대구 북구 기준 · 예정일 2027-02-26</p>
+      <p class="sub" id="subLine">6개 카테고리 · 예정일 2027-02-26</p>
     </div>
     <button class="ibtn" id="btnReset" type="button" aria-label="체크·메모 처음으로 되돌리기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M3.5 4v4.6h4.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -54,7 +54,7 @@
         <p class="prog-note" id="stockNote">가격 미정 항목은 합계에서 빠져요</p>
       </div>
 
-      <div class="chips" id="stockChips" role="group" aria-label="시기별 필터"></div>
+      <div class="chips" id="stockChips" role="group" aria-label="카테고리 필터"></div>
 
       <div class="list" id="stockList"></div>
 
@@ -80,8 +80,9 @@
         </form>
       </div>
 
-      <p class="tipbox">💡 12/5 베이비페어에서는 <b>큰 용품 4종</b>(아기침대·카시트·유모차·소독기)을
-        여기 적힌 기준가와 비교해 보세요. 축하박스 발표 전이라 <b>젖병·수유용품</b>은 12월 중순으로 미뤄 뒀어요.</p>
+      <p class="tipbox">💡 선배맘 리스트 그대로 <b>6개 카테고리</b>로 정리했어요. 이미 있는 4개(기저귀 갈이대·온습도계·튼살크림·아기 립밤)는 체크해 뒀고,
+        12/5 베이비페어에서는 <b>큰 용품</b>(카시트·유모차·침대·소독기)을 여기 적힌 기준가와 비교해 보세요.
+        <b>선택</b> 표시는 있어도 되고 없어도 되는 고민템이에요.</p>
     </section>
 
     <!-- ================= 탭 2 · 대구 지원금 ================= -->
@@ -141,6 +142,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=3"></script>
+<script src="./app.js?v=4"></script>
 </body>
 </html>

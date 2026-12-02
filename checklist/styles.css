@@ -162,6 +162,9 @@ h1{font-size:19px;font-weight:900;letter-spacing:-.6px;line-height:1.15}
   font-size:10.5px;font-weight:800;letter-spacing:-.2px;font-style:normal;
 }
 .tag.money{background:var(--pink-l);border-color:#F8DCE7;color:#C4557C}
+.tag + .tag{margin-left:4px}
+.tag.own{background:#EAF9EF;border-color:#CFEFDA;color:#3E8A5B}
+.tag.opt{background:#FFF6E8;border-color:#F7E3C4;color:#B07F32}
 .row-tip{
   display:block;margin-top:4px;font-size:10.5px;font-style:normal;font-weight:600;
   color:#93AAB9;line-height:1.42;word-break:keep-all;
@@ -169,6 +172,7 @@ h1{font-size:19px;font-weight:900;letter-spacing:-.6px;line-height:1.15}
 .row.done{background:#FBFDFE}
 .row.done .row-name{color:#8FA9BA;text-decoration:line-through;text-decoration-color:#C6DCEA;text-decoration-thickness:1.5px}
 .row.done .tag{background:#F1F6FA;border-color:#E6EFF6;color:#9CB4C4}
+.row.done .tag.own{background:#EFF9F2;border-color:#D8EFE0;color:#5A9E74}
 .row.done .row-tip{color:#B3C6D3}
 .chev{flex:none;width:22px;text-align:center;font-size:14px;color:#AFc4d1;color:#AFC4D1;font-weight:900;padding-top:2px}
 

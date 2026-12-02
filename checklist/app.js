@@ -7,54 +7,148 @@
   /* ---------------- 기본 데이터 ---------------- */
 
   var GROUPS = [
-    { id: 'own',  label: '보유 완료',        sub: '이미 갖고 있어요',                    chip: '🎀 보유 완료' },
-    { id: 'now',  label: '지금~12월 초',      sub: '큰 용품 · 베이비페어 비교용 기준가',   chip: '🛒 지금~12월초' },
-    { id: 'mid',  label: '12월 중순~출산 전', sub: '축하박스 발표 보고 중복은 빼고',       chip: '📦 12월중순~출산전' },
-    { id: 'late', label: '겨울 끝~1월 중순',  sub: '의류 · 산모 병원 가방',               chip: '🧺 겨울~1월' }
+    { id: 'clothes', label: '아기 옷 · 싸개',        sub: '배냇저고리부터 손수건까지',        chip: '👕 옷·싸개' },
+    { id: 'feed',    label: '수유용품',              sub: '젖병 · 분유 · 소독기',            chip: '🍼 수유용품' },
+    { id: 'bath',    label: '목욕 · 스킨케어',       sub: '욕조 · 바스 · 비판텐',            chip: '🛁 목욕' },
+    { id: 'bed',     label: '침구 · 이동용품',       sub: '침대 · 카시트 · 유모차',          chip: '🛏️ 침구·이동' },
+    { id: 'home',    label: '기타 가구 · 소모품',    sub: '체온계 · 소모품 · 고민템',        chip: '🏠 기타' },
+    { id: 'bag',     label: '출산가방 · 병원/조리원', sub: '병원용 · 조리원용 따로 싸기',     chip: '🎒 출산가방' }
   ];
 
   var STOCK = [
-    /* --- 보유 완료 --- */
-    { id: 'so1', g: 'own', name: '기저귀 갈이대', ref: '보유', est: 0, done: true,
-      tip: '11/28에 "이것만 있다"고 했던 바로 그 품목이에요' },
-    { id: 'so2', g: 'own', name: '온습도계', ref: '보유', est: 0, done: true,
-      tip: '브루마 미니 온습도계' },
-    { id: 'so3', g: 'own', name: '튼살크림', ref: '보유', est: 0, done: true,
-      tip: '프라젠트라 벨리크림 Plus 50g' },
+    /* ===== 👕 아기 옷 · 싸개 ===== */
+    { id: 'cl1', g: 'clothes', name: '배냇저고리 2~3벌', ref: '가격 미정', est: 0,
+      tip: '생각보다 많이 안 입혀요 · 선물로 한두 벌은 꼭 들어오니 최소로' },
+    { id: 'cl2', g: 'clothes', name: '배냇슈트 3~4벌 (70사이즈)', ref: '가격 미정', est: 0,
+      tip: '유니클로 배냇슈트 후기가 좋아요 · 처음엔 70사이즈로 세네 벌, 한두 달 뒤 80 바디슈트로' },
+    { id: 'cl3', g: 'clothes', name: '모자 1 · 손싸개 2 · 양말 2', ref: '가격 미정', est: 0,
+      tip: '모자는 1개면 충분하고 나머지는 2개씩' },
+    { id: 'cl4', g: 'clothes', name: '속싸개 1개', ref: '가격 미정', est: 0,
+      tip: '스와들업 있으면 많이 안 써요 · 천기저귀로 대체 가능, 병원에서 주는지 확인' },
+    { id: 'cl5', g: 'clothes', name: '겉싸개 1개', ref: '가격 미정', est: 0,
+      tip: '생각보다 많이 안 쓰지만 2월 출산이라 두꺼운 겨울용으로 · 병원에서 주는 곳도 있으니 확인' },
+    { id: 'cl6', g: 'clothes', name: '스와들업 2~3개', ref: '가격 미정', est: 0,
+      tip: '모로반사 심한 아기는 스와들업만 잘 해줘도 잘 자요 · 속싸개보다 입히기 편해요' },
+    { id: 'cl7', g: 'clothes', name: '기저귀 (1단계)', ref: '가격 미정', est: 0,
+      tip: '조리원에서 시켜도 상관없어요 · 보통 1단계는 적게 씁니다' },
+    { id: 'cl8', g: 'clothes', name: '손수건 20~30장', ref: '0.7만~1.2만원', est: 6700,
+      tip: '옷 선물에 끼어 있는 것 + 거즈사면 충분 · 아바드 20매 11,800 · 오즈맘 10p 6,700' },
 
-    /* --- 지금~12월 초 --- */
-    { id: 'sn1', g: 'now', name: '아기침대', ref: '9.5만~23.7만원', est: 94900,
-      tip: '매트리스·방수요 2장 포함 / 헬로디노 94,900 · 리안 드림콧 237,150' },
-    { id: 'sn2', g: 'now', name: '신생아 카시트', ref: '27.8만~37.6만원', est: 278100,
-      tip: '퇴원 때부터 필수 / 순성 아크 회전형 278,100 · 폴레드 360 376,200' },
-    { id: 'sn3', g: 'now', name: '절충형 유모차', ref: '36.4만~47.8만원', est: 363800,
-      tip: '리안 네스트 363,800 · 리안 솔로 2025 478,000' },
-    { id: 'sn4', g: 'now', name: '젖병소독기', ref: '14.7만~23.7만원', est: 147000,
-      tip: '해님 미니 UV 147,000 · 해님 4세대 플러스 237,000' },
-    { id: 'sn5', g: 'now', name: '분유포트', ref: '가격 미정', est: 0,
-      tip: '분유 먹일 때 40~70도 바로 — 베이비페어에서 실물 온도 조절 확인' },
-    { id: 'sn6', g: 'now', name: '갈이대 방수패드 · 이동식 트롤리', ref: '가격 미정', est: 0,
-      tip: '갈이대 있는 자리 옆에 두면 기저귀·물티슈가 한 번에 손에 닿아요' },
+    /* ===== 🍼 수유용품 ===== */
+    { id: 'f1', g: 'feed', name: '120 젖병 4개', ref: '가격 미정', est: 0,
+      tip: '국민템은 있지만 아기마다 달라서 일단 4개만 · 완모면 4개 넉넉, 완분이면 나중에 8개' },
+    { id: 'f2', g: 'feed', name: '젖꼭지 (가장 작은 단계~1단계)', ref: '가격 미정', est: 0,
+      tip: '브랜드마다 사이즈가 달라요 · 젖병과 같은 브랜드로 가장 작은 단계부터' },
+    { id: 'f3', g: 'feed', name: '분유', ref: '가격 미정', est: 0,
+      tip: '조리원에서 먹이던 브랜드로 맞추는 게 안전 · 스틱·액상도 있어요' },
+    { id: 'f4', g: 'feed', name: '유산균 & 비타민', ref: '가격 미정', est: 0,
+      tip: '출생 직후 병원에서 안내받은 제품으로 준비' },
+    { id: 'f5', g: 'feed', name: '유축기', ref: '보건소 대여', est: 0,
+      tip: '보통 보건소에서 대여해 줘요 · 조리원 퇴소일(소낭)에 맞춰 대여 신청' },
+    { id: 'f6', g: 'feed', name: '모유저장팩', ref: '가격 미정', est: 0,
+      tip: '모유량 보고 구매해도 안 늦어요 · 나중에 쿠팡으로 사도 됩니다' },
+    { id: 'f7', g: 'feed', name: '수유쿠션 또는 수유시트', ref: '가격 미정', est: 0,
+      tip: '모유수유면 쿠션, 분유면 시트가 편하다는 후기' },
+    { id: 'f8', g: 'feed', name: '역류방지쿠션', ref: '가격 미정', est: 0,
+      tip: '트림 못 할 때 눕혀놓으면 꿀템 · 나중에 이유식 먹일 때도 써요' },
+    { id: 'f9', g: 'feed', name: '분유포트', ref: '가격 미정', est: 0,
+      tip: '완분이면 반드시 필수 · 완모여도 가끔 분유 줄 때·이유식에 사용' },
+    { id: 'f10', g: 'feed', name: '젖병소독기', ref: '14.7만~23.7만원', est: 147000,
+      tip: '해님 미니 UV 147,000 · 4세대 플러스 237,000 · 세척+스팀건조기와 UV 중 선택' },
+    { id: 'f11', g: 'feed', name: '세척솔 · 건조대 · 아기젖병세제', ref: '가격 미정', est: 0,
+      tip: '기본으로 구비 · 축하박스에 유아세제가 들어오면 중복은 빼기' },
 
-    /* --- 12월 중순~출산 전 --- */
-    { id: 'sm1', g: 'mid', name: '젖병 · 젖꼭지 · 쪽쪽이 · 수유패드 · 유아세제', ref: '가격 미정', est: 0,
-      tip: '12월 축하박스 당첨 결과 보고 중복은 빼기! (더블하트 더블박스 구성품과 겹칠 수 있어요)' },
-    { id: 'sm2', g: 'mid', name: '가제손수건 20매', ref: '0.7만~1.1만원', est: 6700,
-      tip: '아바드 20매 11,800 · 오즈맘 10p 6,700' },
-    { id: 'sm3', g: 'mid', name: '신생아 손톱가위', ref: '0.6만~1.3만원', est: 6500,
-      tip: '마더케이 6,500 · 4종 세트 13,050' },
-    { id: 'sm4', g: 'mid', name: '체온계 (브라운)', ref: '7.9만~10.1만원', est: 78900,
-      tip: 'IRT6030 78,900 · IRT6525KO 101,370' },
-    { id: 'sm5', g: 'mid', name: '아기 욕조', ref: '0.8만~1.7만원', est: 7560,
-      tip: '센스2030 7,560 · 리틀클라우드 17,360' },
+    /* ===== 🛁 목욕 · 스킨케어 ===== */
+    { id: 'b1', g: 'bath', name: '아기 욕조', ref: '0.8만~1.7만원', est: 7560,
+      tip: '슈너글+센스2024 조합이 가장 많이 쓰여요 · 말랑하니·소베맘 등받이형도 괜찮음 · 센스2030 7,560 · 리틀클라우드 17,360' },
+    { id: 'b2', g: 'bath', name: '목욕타올', ref: '가격 미정', est: 0,
+      tip: '천기저귀로 대체 가능하지만 타올이 흡수력·보온력 좋아요' },
+    { id: 'b3', g: 'bath', name: '아기전용 바스', ref: '가격 미정', est: 0,
+      tip: '올인원으로 나오는 제품으로' },
+    { id: 'b4', g: 'bath', name: '수딩젤 + 크림', ref: '가격 미정', est: 0,
+      tip: '수딩젤만 바르면 보습이 떨어져서 크림까지 세트로' },
+    { id: 'b5', g: 'bath', name: '비판텐', ref: '가격 미정', est: 0,
+      tip: '태열·발진에 발라줘야 해요 · 엄마도 사용 가능' },
+    { id: 'b6', g: 'bath', name: '아기 비데', ref: '가격 미정', est: 0,
+      tip: '엄마 손목 보호를 위해 구입 추천 · 욕실이 좁으면 수전형, 넓으면 설치형도 함께' },
+    { id: 'b7', g: 'bath', name: '튼살크림', ref: '보유', est: 0, done: true, own: true,
+      tip: '프라젠트라 벨리크림 Plus 50g 이미 있어요' },
+    { id: 'b8', g: 'bath', name: '아기 립밤', ref: '배송중', est: 0, done: true, own: true,
+      tip: '에바비바 립앤칙밤 · CJ대한통운 301258543473 배송 중' },
 
-    /* --- 겨울 끝~1월 중순 --- */
-    { id: 'sl1', g: 'late', name: '배냇저고리 · 내복 · 속싸개 · 겉싸개', ref: '가격 미정', est: 0,
-      tip: '2월 출산이라 겉싸개는 두꺼운 겨울용으로' },
-    { id: 'sl2', g: 'late', name: '산모패드 · 수유브라', ref: '가격 미정', est: 0,
-      tip: '병원 가방 싸기 전에 미리 준비' },
-    { id: 'sl3', g: 'late', name: '산모 병원 가방', ref: '가격 미정', est: 0,
-      tip: '1월 중순쯤 미리 싸 두면 마음이 편해요' }
+    /* ===== 🛏️ 침구 · 이동용품 ===== */
+    { id: 'd1', g: 'bed', name: '아기 침대 (이동식)', ref: '9.5만~23.7만원', est: 94900,
+      tip: '신생아~100일은 이동식 침대, 그 뒤 범퍼나 데이베드로 · 헬로디노 94,900 · 리안 드림콧 237,150' },
+    { id: 'd2', g: 'bed', name: '방수패드 2~4장', ref: '가격 미정', est: 0,
+      tip: '갈이대·침대·수유시트에 다 깔아야 해서 여유 있을수록 좋아요 · 기저귀 뗀 아기라도 계워내거나 이유식 때 유용' },
+    { id: 'd3', g: 'bed', name: '매쉬 침대패드', ref: '가격 미정', est: 0,
+      tip: '얇은 매쉬 소재 추천 · 어차피 위에 방수패드를 깔아야 해요' },
+    { id: 'd4', g: 'bed', name: '아기 이불 / 블랭킷', ref: '가격 미정', est: 0,
+      tip: '얇은 블랭킷이나 요루면처럼 가벼운 제품 추천 · 신생아 때는 이불 사용을 잘 안 해요(위험)' },
+    { id: 'd5', g: 'bed', name: '두상베개', ref: '가격 미정', est: 0, opt: true,
+      tip: '신생아 때는 크게 안 쓰는데 좀 크면 두상베개를 잘 써요 · 옆잠베개는 선택' },
+    { id: 'd6', g: 'bed', name: '카시트', ref: '27.8만~37.6만원', est: 278100,
+      tip: '퇴원 때부터 필수 · 바구니 카시트는 사용기간이 짧아 당근·대여도 · 순성 아크 회전형 278,100 · 폴레드 올에이지 360 376,200' },
+    { id: 'd7', g: 'bed', name: '유모차 (디럭스+휴대용)', ref: '36.4만~47.8만원', est: 363800,
+      tip: '바로 구매할 필요는 없어요 · 보통 디럭스+휴대용 조합 · 리안 네스트 363,800 · 리안 솔로 2025 478,000' },
+    { id: 'd8', g: 'bed', name: '아기띠', ref: '가격 미정', est: 0,
+      tip: '신생아 때부터 쓰려면 슬링이나 베이비뵨 강추 · 크면 힙시트 달린 아기띠로' },
+
+    /* ===== 🏠 기타 가구 · 소모품 ===== */
+    { id: 'h1', g: 'home', name: '체온계', ref: '7.9만~10.1만원', est: 78900,
+      tip: '브라운 IRT6030 78,900 · IRT6525KO 101,370' },
+    { id: 'h2', g: 'home', name: '온습도계', ref: '보유', est: 0, done: true, own: true,
+      tip: '브루마 미니 온습도계 있어요' },
+    { id: 'h3', g: 'home', name: '기저귀 갈이대', ref: '보유', est: 0, done: true, own: true,
+      tip: '이것만 있다고 했던 그 품목 · 뒤집기 시작하면 위험해져 그 전까지 활용' },
+    { id: 'h4', g: 'home', name: '손톱깎이 & 가위 세트', ref: '0.6만~1.3만원', est: 6500,
+      tip: '마더케이 신생아 손톱가위 6,500 · 4종 세트 13,050' },
+    { id: 'h5', g: 'home', name: '아기 면봉', ref: '가격 미정', est: 0,
+      tip: '신생아용 얇은 면봉으로 넉넉하게' },
+    { id: 'h6', g: 'home', name: '아기 물티슈', ref: '가격 미정', est: 0,
+      tip: '손·입 닦는 용도까지 생각하면 넉넉하게' },
+    { id: 'h7', g: 'home', name: '쪽쪽이', ref: '가격 미정', est: 0, opt: true,
+      tip: '보통 30일 이후에 물리는 걸 추천 · 필수는 아니지만 꽤 유용' },
+    { id: 'h8', g: 'home', name: '유아 세제 / 섬유유연제', ref: '가격 미정', est: 0,
+      tip: '유연제는 보통 나중에 쓰는 느낌 · 축하박스 유아세제 1L와 겹칠 수 있어요' },
+    { id: 'h9', g: 'home', name: '지퍼백', ref: '가격 미정', est: 0,
+      tip: '굳이 항균 아니어도 됨 · 미리 세탁한 용품 보관용' },
+    { id: 'h10', g: 'home', name: '천기저귀', ref: '가격 미정', est: 0,
+      tip: '목욕타올이나 속싸개로 사용 가능 · 낱별로는 안 사요' },
+    { id: 'h11', g: 'home', name: '콧물흡입기', ref: '가격 미정', est: 0,
+      tip: '생각보다 많이 안 써요 · 신생아 때는 습도 조절+물+면봉으로 닦는 게 더 편함' },
+    { id: 'h12', g: 'home', name: '모빌 · 초점책 · 딸랑이', ref: '가격 미정', est: 0,
+      tip: '신생아 때는 초점책과 모빌 위주로' },
+    { id: 'h13', g: 'home', name: '브레짜 (고민템)', ref: '가격 미정', est: 0, opt: true,
+      tip: '이모님 최고인데 관리가 귀찮고 배앓이 가능성이 있어요' },
+    { id: 'h14', g: 'home', name: '트립트랩 + 뉴본세트 (고민템)', ref: '가격 미정', est: 0, opt: true,
+      tip: '가격은 사악한데 뉴본세트까지 사면 뽕 뽑는다고 해요 · 이유식 시작하며 의자를 살 거면 트립트랩·부가부·싸이벡스 비교 후 구매' },
+
+    /* ===== 🎒 출산가방 · 병원/조리원 ===== */
+    { id: 'g1', g: 'bag', name: '산모수첩 · 신분증', ref: '가격 미정', est: 0,
+      tip: '입원 수속 때 바로 꺼내게 맨 위에' },
+    { id: 'g2', g: 'bag', name: '휴대폰 · 충전기 · 멀티탭', ref: '가격 미정', est: 0,
+      tip: '멀티탭 필수! 아이패드나 노트북도 챙기면 재밌어요' },
+    { id: 'g3', g: 'bag', name: '영양제', ref: '가격 미정', est: 0,
+      tip: '평소 먹던 철분제·유산균 그대로' },
+    { id: 'g4', g: 'bag', name: '텀블러 · 빨대 · 일회용 수세미', ref: '가격 미정', est: 0,
+      tip: '다이소에서 파는 일회용 수세미를 챙기면 좋아요' },
+    { id: 'g5', g: 'bag', name: '맘스안심팬티 · 오버나이트 · 가위', ref: '가격 미정', est: 0,
+      tip: '입는 오버나이트도 괜찮아요 · 안심팬티는 가위로 찢어야 해서 가위를 같이' },
+    { id: 'g6', g: 'bag', name: '머리끈 · 집게핀', ref: '가격 미정', est: 0,
+      tip: '집게 필수! 화장실 갈 때나 치마 잡을 때 유용' },
+    { id: 'g7', g: 'bag', name: '압박스타킹 · 손목보호대', ref: '가격 미정', est: 0,
+      tip: '출산 후 붓기·손목 부담에 챙겨요' },
+    { id: 'g8', g: 'bag', name: '수유브라 · 수유나시 · 수유패드', ref: '가격 미정', est: 0,
+      tip: '병원·조리원에서 바로 필요해요' },
+    { id: 'g9', g: 'bag', name: '세안 · 샤워 · 기초', ref: '가격 미정', est: 0,
+      tip: '가볍게 · 마스크팩과 립밤은 필수' },
+    { id: 'g10', g: 'bag', name: '양말 · 레깅스 · 가디건 · 실내화', ref: '가격 미정', est: 0,
+      tip: '발 편한 실내화까지 챙기면 좋아요' },
+    { id: 'g11', g: 'bag', name: '마이비데', ref: '가격 미정', est: 0,
+      tip: '생각보다 많이 안 써요' },
+    { id: 'g12', g: 'bag', name: '조리원 · 병원 확인사항 메모', ref: '가격 미정', est: 0,
+      tip: '조리원 입소 기념선물·젖병/세제 지참, 병원 아기용품·디펜스 안심패드, 시카케어밴드·흉터젤 판매 여부를 미리 확인' }
   ];
 
   var BENEFITS = [
@@ -118,7 +212,17 @@
 
   /* ---------------- 상태 ---------------- */
 
-  var blank = { v: 1, tab: 'stock', s: {}, b: {}, cS: [], cB: [] };
+  var blank = { v: 2, tab: 'stock', s: {}, b: {}, cS: [], cB: [] };
+
+  /* 예전 17개 품목(localStorage) → 새 6개 카테고리 품목으로 체크·가격·메모를 옮긴다 */
+  var MIGRATE = {
+    so1: 'h3', so2: 'h2', so3: 'b7',
+    sn1: 'd1', sn2: 'd6', sn3: 'd7', sn4: 'f10', sn5: 'f9', sn6: 'd2',
+    sm1: 'f1', sm2: 'cl8', sm3: 'h4', sm4: 'h1', sm5: 'b1',
+    sl1: 'cl1', sl2: 'g8', sl3: 'g12'
+  };
+  var GMIGRATE = { own: 'home', now: 'bed', mid: 'home', late: 'bag' };
+
   var state = load();
 
   function load() {
@@ -127,12 +231,28 @@
       if (!raw) return JSON.parse(JSON.stringify(blank));
       var d = JSON.parse(raw);
       if (!d || typeof d !== 'object') return JSON.parse(JSON.stringify(blank));
+
+      var src = d.s && typeof d.s === 'object' ? d.s : {};
+      var s = {};
+      Object.keys(src).forEach(function (k) { s[k] = src[k]; });
+      Object.keys(MIGRATE).forEach(function (oldId) {
+        if (!s[oldId]) return;
+        if (!s[MIGRATE[oldId]]) s[MIGRATE[oldId]] = s[oldId];
+        delete s[oldId];
+      });
+
+      var cS = (Array.isArray(d.cS) ? d.cS : []).map(function (c) {
+        var g = GMIGRATE[c.g] || c.g;
+        var ok = GROUPS.some(function (x) { return x.id === g; });
+        return { id: c.id, g: ok ? g : 'home', name: c.name, ref: c.ref, est: c.est, tip: c.tip };
+      });
+
       return {
-        v: 1,
+        v: 2,
         tab: d.tab === 'benefit' ? 'benefit' : 'stock',
-        s: d.s && typeof d.s === 'object' ? d.s : {},
+        s: s,
         b: d.b && typeof d.b === 'object' ? d.b : {},
-        cS: Array.isArray(d.cS) ? d.cS : [],
+        cS: cS,
         cB: Array.isArray(d.cB) ? d.cB : []
       };
     } catch (e) {
@@ -167,6 +287,7 @@
       var o = state.s[it.id] || {};
       return {
         id: it.id, g: it.g, name: it.name, ref: it.ref, est: it.est, tip: it.tip,
+        own: !!it.own, opt: !!it.opt,
         custom: !!it.custom,
         done: typeof o.done === 'boolean' ? o.done : !!it.done,
         price: o.price || '',
@@ -271,12 +392,20 @@
   function stockRow(it) {
     var open = openRow.stock === it.id;
     var priceLine = it.price ? '내 가격 ' + won(digits(it.price)) : (it.ref || '가격 미정');
+    var tags = '';
+    if (it.own) {
+      tags += '<i class="tag own">✅ ' + (it.ref === '배송중' ? '배송중' : '보유중') + '</i>';
+      if (it.price) tags += '<i class="tag" data-role="price">' + esc(priceLine) + '</i>';
+    } else {
+      tags += '<i class="tag" data-role="price">' + esc(priceLine) + '</i>';
+    }
+    if (it.opt) tags += '<i class="tag opt">선택</i>';
     return '<div class="row' + (it.done ? ' done' : '') + (open ? ' open' : '') + '" data-id="' + it.id + '" data-ref="' + esc(it.ref || '가격 미정') + '">'
       + '<div class="row-main">'
       + '<button type="button" class="cbox" data-act="toggle" aria-pressed="' + (it.done ? 'true' : 'false') + '" aria-label="' + esc(it.name) + ' 준비 완료 표시"><span>✓</span></button>'
       + '<button type="button" class="row-txt" data-act="open">'
       + '<span class="row-name">' + esc(it.name) + '</span>'
-      + '<span class="row-meta"><i class="tag">' + esc(priceLine) + '</i>'
+      + '<span class="row-meta">' + tags
       + (it.tip ? '<em class="row-tip">' + esc(it.tip) + '</em>' : '')
       + '</span>'
       + '</button>'
@@ -452,7 +581,7 @@
       var d = digits(el.value);
       state.s[id].price = d;
       if (d && el.value !== d) el.value = d;
-      var tagEl = row.querySelector('.tag');
+      var tagEl = row.querySelector('[data-role="price"]');
       if (tagEl) tagEl.textContent = d ? '내 가격 ' + won(Number(d)) : (row.getAttribute('data-ref') || '가격 미정');
     } else {
       state.s[id].memo = el.value;
@@ -501,7 +630,7 @@
 
   (function fillGroupSelect() {
     $('addGroup').innerHTML = GROUPS.map(function (g) {
-      return '<option value="' + g.id + '"' + (g.id === 'now' ? ' selected' : '') + '>' + g.label + '</option>';
+      return '<option value="' + g.id + '"' + (g.id === 'clothes' ? ' selected' : '') + '>' + g.label + '</option>';
     }).join('');
   })();
 
@@ -591,7 +720,7 @@
   function updateSub() {
     var items = stockAll();
     var done = items.filter(function (i) { return i.done; }).length;
-    $('subLine').textContent = '연두 준비 ' + done + '/' + items.length + ' · 대구 북구 · 예정일 2027-02-26';
+    $('subLine').textContent = '연두 준비 ' + done + '/' + items.length + ' · 6개 카테고리 · 예정일 2027-02-26';
   }
 
   /* ---------------- 시작 ---------------- */
