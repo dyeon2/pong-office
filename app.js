@@ -117,12 +117,12 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-02 15:35',
+  updated: '2026-12-02 18:35',
   items: [
-    { id: 'd4', team: 'office', cat: 'delivery', status: 'doing', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '13:36',
-      title: '📦 젤리캣 배송출발 · 오늘 15~17시 도착 예정',
-      body: '🐰 젤리캣 바쉬풀 크림 버니(531147339211)가 12/2 12:26:53 대구북구태전에서 배송출발했어. 오늘 15~17시에 관음동으로 도착 예정이야. 🧴 에바비바 아기립밤(301258543473)은 아직 해외 통관 전이라 국내 조회가 안 찍혀.',
-      tags: ['젤리캣 배송출발', '오늘 15~17시 도착', '에바비바 통관 대기'] },
+    { id: 'd4', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '18:35',
+      title: '📦 젤리캣 바쉬풀 크림 버니 배송 완료 · 12/2 15:13 문 앞',
+      body: '🐰 젤리캣 바쉬풀 크림 버니(531147339211)가 12/2 12:26:53 대구북구태전에서 배송출발한 뒤 15:13:09에 문 앞 도착으로 배송 완료됐어. 집화 → 청원HUB → 대구북 → 배송출발 → 완료까지 4단계 다 끝났고, 이제 추적은 종료야. 🧴 에바비바 아기립밤(301258543473)은 아직 해외 통관 전이라 국내 조회가 안 찍혀 — 09:30·13:30·18:30 자동 추적으로 계속 볼게.',
+      tags: ['젤리캣 배송 완료', '12/2 15:13 문 앞', '에바비바 통관 대기'] },
     { id: 'h1', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '13:26',
       title: '🔥 도시가스 94,970원 확인 · 보일러는 온돌+예약 4시간으로',
       body: '자가검침 1346과 계량기·누설 점검까지 이상이 없어서 실제 사용량이 맞았어. 대성에너지 기준 1㎥에 약 1,124원이라 이번 달에 약 84㎥를 쓴 셈이고, 난방을 넉넉히 튼 집이면 충분히 나오는 금액이야. 린나이 RBMC-56은 온돌 모드 50~55℃에 예약 4시간으로 맞추면 가스비가 덜 나와 — 실내 모드보다 온돌을 추천했어.',
@@ -281,18 +281,18 @@ const PARCELS = [
     id: 'jellycat', tone: 'mint', ico: '🐰',
     name: '젤리캣 바쉬풀 크림 버니',
     carrier: 'CJ대한통운', no: '531147339211',
-    state: '오늘 15~17시 도착 예정', stateTone: 'ready',
+    state: '배송 완료', stateTone: 'done',
     track: [
       { t: '집화', d: '12/1 09:11', on: true },
       { t: '청원HUB', d: '12/2 04:36', on: true },
-      { t: '배송출발', d: '12/2 12:27', on: true, cur: true },
-      { t: '배송 완료', d: '오늘 15~17시 예정', on: false },
+      { t: '배송출발', d: '12/2 12:27', on: true },
+      { t: '배송 완료', d: '12/2 15:13', on: true },
     ],
     rows: [
-      ['현재', '대구북구태전 배송출발 (오늘 15~17시 예정)'],
-      ['도착 예정', '오늘(12/2) 15~17시'],
+      ['현재', '12/2 15:13 문 앞 배송 완료'],
+      ['완료 시각', '12/2(수) 15:13'],
       ['받는 곳', '대구 북구 관음동'],
-      ['자동 추적', '매일 09:30 · 13:30 · 18:30'],
+      ['자동 추적', '추적 종료 (배송 완료)'],
     ],
     link: { href: 'https://trace.cjlogistics.com/next/tracking.html?wblNo=531147339211', label: 'CJ대한통운 배송 조회 바로가기' },
   },
@@ -340,7 +340,10 @@ function renderParcels() {
     </article>`;
   }).join('');
   const cnt = $('#pcCount');
-  if (cnt) cnt.textContent = `${PARCELS.length}건 · 자동 추적 중`;
+  if (cnt) {
+    const doneN = PARCELS.filter((p) => p.stateTone === 'done').length;
+    cnt.textContent = doneN ? `${PARCELS.length}건 · ${doneN}건 배송 완료` : `${PARCELS.length}건 · 자동 추적 중`;
+  }
   const dot = $('#tabParcelDot');
   if (dot) dot.textContent = String(PARCELS.length);
   const tab = $('.tab-parcel');
