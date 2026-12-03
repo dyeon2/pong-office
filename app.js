@@ -84,7 +84,7 @@ const ART = {
 const PARTS = {
   review:   { icon: '📝', label: '리뷰 대행',     sub: '쿠팡 · 다이소 · 올리브영',          cats: ['review'],           char: 'bear',   pin: [17, 27], lines: ['리뷰 쓰는 중!', '쿠팡 잔여 0건!', '다이소도 끝냈어'] },
   gift:     { icon: '🎁', label: '임신축하박스',  sub: '킨도·더블하트 10:30 확인',           cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '킨도 확인!', '더블하트 기다려!'] },
-  survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 +12건 · 맘큐 750원',      cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
+  survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 +12건 · 맘큐 800원',      cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
   schedule: { icon: '📅', label: '12월 일정',     sub: '속눈썹 · 입체초음파 · 베이비페어 · 치과', cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/3 속눈썹!', '12/4 입체초음파!', '일정 챙길게'] },
   office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 27주 5일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '택배 2건 왔어!'] },
 };
@@ -117,44 +117,66 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-02 22:04',
+  updated: '2026-12-03 09:19',
   items: [
-    { id: 'g7', team: 'gift', cat: 'gift', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '21:57',
+    { id: 'b2', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '06:18',
+      title: '☕ 목요일 아침 브리핑 · 고성동 반려견 동반 카페 아티크',
+      body: '관음동 오늘 6~15°C, 오전 8~10시 이슬비 54%가 살짝 온 뒤 오후부터 맑아져. 미세먼지는 보통이야. 산책 코스는 고성동 아티크(고성북로 43-12)로 잡았어 — 식약처 반려동물 동반출입 음식점으로 등재된 실내 카페, 목요일 10:30~19:00, 1층 이용 권장(입구 낮은 단차만), 디카페인 콜드브루 있어. 집에서 차량 22분.',
+      tags: ['06:18 브리핑', '아티크 · 고성동', '관음동 6~15°'] },
+    { id: 'm3', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '09:10',
+      title: '🎁 맘큐 데일리퍼즐 12월 3일차 +50원 · 총 1,650원',
+      body: '아침 9시 10분에 3일차 출석체크 끝냈어. 기본 50원이 들어와서 12월 누적은 800원, 11월까지 합친 총 누적은 1,650원이야. 포인트 유효기간이 30일이라 11월에 모은 850원은 12월 말 전에 쓰면 돼.',
+      tags: ['맘큐', '+50원', '12월 800원'] },
+    { id: 'a2', team: 'survey', cat: 'apptech', status: 'wait', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '10:00',
+      title: '💚 네이버페이 포인트 줍기 · 매일 10:00',
+      body: '오늘 10시에 자동으로 돌아. 15원씩 6건 적립돼서 잔액은 지금 122원이야. 2단계 인증 창이 뜨면 바로 알려줄게.',
+      tags: ['네이버페이', '오늘 10:00', '잔액 122원'] },
+    { id: 'p1', team: 'office', cat: 'schedule', status: 'plan', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '11:00',
+      title: '속눈썹', body: '목요일 11시 속눈썹 일정. 30분 전에 미리 알려줄게.',
+      tags: ['속눈썹', '12/3 11:00'] },
+    { id: 'q2', team: 'survey', cat: 'survey', status: 'wait', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '14:00',
+      title: '속초시 10대뉴스 당첨 확인', body: '오늘 오후 2시에 속초시 이벤트 당첨자를 확인할게. 결과 나오면 바로 알려줄게.',
+      tags: ['속초시', '당첨 확인', '12/3 14:00'] },
+    { id: 'd5', team: 'office', cat: 'delivery', status: 'wait', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '18:30',
+      title: '🧴 에바비바 아기립밤 배송 추적 · 아직 통관 전',
+      body: 'CJ대한통운 301258543473은 해외 직구라 국내 조회가 아직 안 찍혀. 09:30·13:30·18:30 자동 조회로 통관·국내 배송이 잡히면 바로 알려줄게. 수령확정은 12/16 예정이야.',
+      tags: ['에바비바 301258543473', '통관 대기', '12/16 수령확정'] },
+    { id: 'g7', team: 'gift', cat: 'gift', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '21:57',
       title: '🎁 레드루트 첫 세탁 선물박스 신청 완료 · 100명 추첨',
       body: '오늘 밤 21:57에 레드루트 첫 세탁 선물 박스를 신청했어. 12월 회차는 오늘 23:59까지만 접수라 마감 직전에 넣었어. 구성은 무향 세탁세제 + 무향 젖병세정제이고 100명 추첨이야. 카카오 1초 간편가입으로 계정을 만들고 임신확인서를 첨부해서 접수했어. 당첨자는 12/11(금) 공식몰 공지와 개별 문자로 나오니까 그날 오후에 확인해서 바로 알려줄게.',
       tags: ['레드루트', '21:57 신청 완료', '100명 추첨', '12/11(금) 발표'] },
-    { id: 'd4', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '18:35',
+    { id: 'd4', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '18:35',
       title: '📦 젤리캣 바쉬풀 크림 버니 배송 완료 · 12/2 15:13 문 앞',
       body: '🐰 젤리캣 바쉬풀 크림 버니(531147339211)가 12/2 12:26:53 대구북구태전에서 배송출발한 뒤 15:13:09에 문 앞 도착으로 배송 완료됐어. 집화 → 청원HUB → 대구북 → 배송출발 → 완료까지 4단계 다 끝났고, 이제 추적은 종료야. 🧴 에바비바 아기립밤(301258543473)은 아직 해외 통관 전이라 국내 조회가 안 찍혀 — 09:30·13:30·18:30 자동 추적으로 계속 볼게.',
       tags: ['젤리캣 배송 완료', '12/2 15:13 문 앞', '에바비바 통관 대기'] },
-    { id: 'h1', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '13:26',
+    { id: 'h1', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '13:26',
       title: '🔥 도시가스 94,970원 확인 · 보일러는 온돌+예약 4시간으로',
       body: '자가검침 1346과 계량기·누설 점검까지 이상이 없어서 실제 사용량이 맞았어. 대성에너지 기준 1㎥에 약 1,124원이라 이번 달에 약 84㎥를 쓴 셈이고, 난방을 넉넉히 튼 집이면 충분히 나오는 금액이야. 린나이 RBMC-56은 온돌 모드 50~55℃에 예약 4시간으로 맞추면 가스비가 덜 나와 — 실내 모드보다 온돌을 추천했어.',
       tags: ['도시가스 94,970원', '약 84㎥', '온돌 50~55℃ + 예약 4시간'] },
-    { id: 'h2', team: 'office', cat: 'tool', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '12:12',
+    { id: 'h2', team: 'office', cat: 'tool', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '12:12',
       title: '🎀 출산·혜택에 축하 선물 탭 추가 · 준비물 61개로 정리',
       body: '지인에게 받은 임신 축하 선물을 적어 둘 수 있는 🎀 축하 선물 탭을 넣었어. 출산 준비물도 중복을 빼고 6개 카테고리 61개로 다시 정리하면서 빠져 있던 기저귀갈이대까지 채웠어. 상단 👶 출산·혜택 버튼에서 바로 볼 수 있어.',
       tags: ['🎀 축하 선물 탭', '6개 카테고리 61개', '기저귀갈이대 포함'] },
-    { id: 'd3', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '11:52',
+    { id: 'd3', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '11:52',
       title: '📦 올 택배 2건 최신화 · 젤리캣 대구북 도착 · 에바비바 송장 등록',
       body: '🐰 젤리캣 바쉬풀 크림 버니(531147339211)는 12/1 09:11 집화 → 12/2 04:36 청원HUB → 12/2 08:07 대구북 간선하차야. 오늘 안이나 내일 아침에 배송 출발할 가능성이 커. 🧴 에바비바 아기립밤(주문번호 C261129UCUKM1)은 CJ대한통운 301258543473 송장이 등록됐어. 해외 직구라 아직 통관 전이고, 국내 조회는 통관 이후부터 찍혀. 수령확정은 12/16 예정이야.',
       tags: ['젤리캣 대구북 도착', '에바비바 301258543473', '12/16 수령확정'] },
-    { id: 'g3', team: 'gift', cat: 'gift', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '10:50',
+    { id: 'g3', team: 'gift', cat: 'gift', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '10:50',
       title: '🎁 킨도·위틀스토어 12월 회차 아직 미오픈', body: '킨도 감탄박스는 신청 버튼이 아직 비활성이라 12월 접수 전이고, 위틀집 웰컴박스도 11·12월 공지가 없어. 위틀스토어는 오늘(12/2) 운영종료 공지를 올렸으니 앞으로는 위틀집에서만 확인하면 돼. 12/5 10:30에 다시 확인할게.',
       tags: ['킨도 미오픈', '위틀스토어 운영종료', '12/5 10:30 재확인'] },
-    { id: 'g6', team: 'gift', cat: 'gift', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '10:15',
+    { id: 'g6', team: 'gift', cat: 'gift', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '10:15',
       title: '🗑️ 더블하트몰 회원 탈퇴 신청 완료', body: '적립금·쿠폰·주문이 모두 0건이라 당첨된 건 없었어. 탈퇴 신청을 넣고 로그아웃된 것까지 확인했는데, 사이트가 "관리자 승인 후 탈퇴 처리" 방식이라 최종 삭제는 승인 시점에 돼. 카톡 "더블하트" 채널 차단만 직접 해 주면 돼!',
       tags: ['더블하트 탈퇴', '당첨 0건', '카톡 채널 차단만 남음'] },
-    { id: 'a3', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '10:12',
+    { id: 'a3', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '10:12',
       title: '💚 네이버페이 포인트 줍기 +90원 · 오늘부터 매일 10시', body: '15원씩 6건 적립해서 90원 들어왔어. 잔액은 32원에서 122원이 됐어. 이제 월·수·금이 아니라 매일 오전 10시에 자동으로 돌아가니까 2단계 인증 창이 뜨면 바로 알려줄게.',
       tags: ['네이버페이', '+90원', '매일 10:00 · 잔액 122원'] },
-    { id: 'd2', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '09:38',
+    { id: 'd2', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '09:38',
       title: '젤리캣 송장 09:38 자동 조회 · 대구북 간선하차', body: '아침 9시 38분 자동 조회에서 12/1 09:11 평택 집화 → 12/2 04:36 청원HUB → 12/2 08:07 대구북 간선하차(배송예정)를 확인했어. 바로 알림 보냈고, 에바비바 아기립밤은 그때까지 송장 전이었어.',
       tags: ['젤리캣', '09:38 자동 확인', '대구북 하차'] },
-    { id: 'm2', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '09:10',
+    { id: 'm2', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '09:10',
       title: '맘큐 데일리퍼즐 12월 2일차 +50원 · 총 1,600원', body: '아침 9시 10분에 2일차 출석체크 끝냈어. 기본 50원이 들어와서 12월 누적은 750원, 11월까지 합친 총 누적은 1,600원이야. 포인트 유효기간이 30일이라 12월에 모은 건 연말 전에 쓰면 돼.',
       tags: ['맘큐', '+50원', '12월 750원'] },
-    { id: 'b1', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-02', day: '12/2 (수) · 오늘', time: '06:15',
+    { id: 'b1', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '06:15',
       title: '수요일 아침 브리핑 · 서변동 로에베 플로레스', body: '관음동 오늘 5~17°C로 낮엔 포근해. 산책 코스는 서변동 로에베 플로레스(이곡길 35-10)로 잡았어 — 10:30~20:00 정상영업이야. 다만 강아지랑 실내에 들어가려면 캐리어나 슬링백이 꼭 있어야 해! 비는 12/5(토) 베이비페어 날부터 와.',
       tags: ['06:15 브리핑', '로에베 플로레스', '관음동 5~17°'] },
     { id: 'd1', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-01', day: '12/1 (화)', time: '18:42',
@@ -198,9 +220,9 @@ const DATA = {
     { id: 'r1', team: 'review', cat: 'review', status: 'done', date: '2026-11-30', day: '11/30 (월)', time: '21:05',
       title: '쿠팡 리뷰 1,728건 · 잔여 0건', body: '마지막 3건까지 등록 끝냈어. 이제 쿠팡은 잔여 0건이야. 별점 5점 · 50자 이상으로 정리했어.',
       tags: ['쿠팡', '누적 1,728건', '잔여 0건'] },
-    { id: 's1', team: 'office', cat: 'schedule', status: 'doing', date: '2026-11-30', day: '11/30 (월)', time: '21:00',
-      title: '연두 27주차 · 예정일까지 D-88', body: '오늘로 임신 27주차야. 28주는 12/4에 시작하고 예정일은 2027-02-26. 몸 컨디션은 어때?',
-      tags: ['임신 27주차', 'D-88', '연두'] },
+    { id: 's1', team: 'office', cat: 'schedule', status: 'doing', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '09:19',
+      title: '🌱 연두 27주 6일 · 예정일까지 D-85', body: '오늘로 임신 27주 6일이야. 내일 12/4(금)부터 28주가 시작되고 12:30에 로즈마리병원 입체초음파를 봐. 예정일은 2027-02-26이야.',
+      tags: ['임신 27주 6일', 'D-85', '내일 28주 시작'] },
     { id: 'r2', team: 'review', cat: 'review', status: 'done', date: '2026-11-30', day: '11/30 (월)', time: '19:40',
       title: '다이소몰 오늘 12건 완료', body: '매장 구매분 12건 등록 완료. 다이소몰 누적은 195건이야.',
       tags: ['다이소몰', '오늘 12건', '누적 195건'] },
@@ -213,22 +235,10 @@ const DATA = {
     { id: 's2', team: 'office', cat: 'schedule', status: 'done', date: '2026-11-30', day: '11/30 (월)', time: '11:30',
       title: '이은정 님 치과 스케일링 완료', body: '11/30 스케일링 일정 완료로 정리했어. 다음 약속 생기면 알려줘.',
       tags: ['이은정 님', '치과', '완료'] },
-    { id: 'a2', team: 'survey', cat: 'apptech', status: 'doing', date: '2026-11-30', day: '11/30 (월)', time: '10:00',
-      title: '네이버페이 포인트 줍기', body: '12/2부터 매일 10:00에 돌고 있어. 지금 잔액은 122원.',
-      tags: ['네이버페이', '매일 10:00', '잔액 122원'] },
-    { id: 'a1', team: 'survey', cat: 'apptech', status: 'doing', date: '2026-11-30', day: '11/30 (월)', time: '09:06',
-      title: '맘큐 데일리퍼즐 누적 850원', body: '매일 09:05 출석 중이야. 오늘도 +250원 적립해서 누적 850원! 12월 첫날은 1일차 보너스가 붙어.',
-      tags: ['맘큐', '누적 850원', '매일 09:05'] },
     { id: 's3', team: 'office', cat: 'schedule', status: 'wait', date: '2026-11-30', day: '11/30 (월)', time: '06:12',
       title: '매일 06:12 아침 브리핑', body: '내일도 06:12에 대구 날씨 · 현황 · 산책 코스로 브리핑할게.',
       tags: ['매일 06:12', '아침 브리핑'] },
 
-    { id: 'q2', team: 'survey', cat: 'survey', status: 'wait', date: '2026-12-03', day: '12/3 (목)', time: '14:00',
-      title: '속초시 10대뉴스 당첨 확인', body: '12/3 오후 2시에 속초시 이벤트 당첨자를 확인할게. 결과 나오면 바로 알려줄게.',
-      tags: ['속초시', '당첨 확인', '12/3 14:00'] },
-    { id: 'p1', team: 'office', cat: 'schedule', status: 'plan', date: '2026-12-03', day: '12/3 (목)', time: '11:00',
-      title: '속눈썹', body: '목요일 11시 속눈썹 일정. 30분 전에 미리 알려줄게.',
-      tags: ['속눈썹', '12/3 11:00'] },
     { id: 'p2', team: 'office', cat: 'schedule', status: 'plan', date: '2026-12-04', day: '12/4 (금)', time: '12:30',
       title: '🏥 로즈마리병원 · 연두 입체초음파', body: '12:30 입체초음파 보는 날! 연두 얼굴 보러 가는 거야. 28주 시작일이기도 하니까 진료도 같이 챙길게. 하루 전에 알려줄게.',
       tags: ['로즈마리', '입체초음파', '연두', '28주 시작'] },
@@ -272,8 +282,8 @@ const STATUSES = [
   { k: 'plan', l: '일정' }, { k: 'done', l: '완료' },
 ];
 const DATES = [
-  { k: 'all', l: '전체' }, { k: '2026-12-02', l: '오늘' }, { k: '2026-12-01', l: '12/1' }, { k: '2026-11-30', l: '11/30' },
-  { k: '2026-12-03', l: '12/3' }, { k: '2026-12-04', l: '12/4' },
+  { k: 'all', l: '전체' }, { k: '2026-12-03', l: '오늘' }, { k: '2026-12-02', l: '12/2' }, { k: '2026-12-01', l: '12/1' }, { k: '2026-11-30', l: '11/30' },
+  { k: '2026-12-04', l: '12/4' },
   { k: '2026-12-05', l: '12/5' }, { k: '2026-12-07', l: '12/7' }, { k: '2026-12-08', l: '12/8' },
   { k: '2026-12-11', l: '12/11' },
   { k: '2026-12-13', l: '12/13' }, { k: '2026-12-14', l: '12/14' }, { k: '2026-12-15', l: '12/15' },
@@ -455,9 +465,11 @@ let gathering = false;
 let gatherT = null;
 
 function buildPins() {
+  const b = babyProgress();
+  const subOf = (k, p) => (k === 'office' ? `전체 회의 · 연두 ${b.weeks}주 ${b.days}일` : p.sub);
   $('#pins').innerHTML = Object.entries(PARTS).map(([k, p]) =>
     `<button class="pin" data-part="${k}" type="button" style="left:${p.pin[0]}%;top:${p.pin[1]}%"
-       aria-pressed="false" title="${esc(p.label)} · ${esc(p.sub)}">
+       aria-pressed="false" title="${esc(p.label)} · ${esc(subOf(k, p))}">
        <span class="pin-ico" aria-hidden="true">${p.icon}</span><span class="pin-txt">${esc(p.label)}</span>
        <i class="pin-dot" aria-hidden="true"></i>
      </button>`
@@ -800,28 +812,28 @@ const WX_SNOW = [71, 73, 75, 77, 85, 86];
    기본값은 예약 갱신(매일 09:15·14:30·22:00)으로 최신화하고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
    (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
 const WX_BASE = {
-  issuedLabel: '12/2 22:04',
+  issuedLabel: '12/3 09:19',
   now: {
-    time: '22:04', temp: 11, feels: 11, code: 1, cond: '대체로 맑음',
-    low: 4, high: 17, humidity: 78, windDir: '남동', windKmh: 5,
-    pop: 0, sunrise: '07:18', sunset: '17:11', uv: 0,
+    time: '09:19', temp: 12, feels: 12, code: 3, cond: '흐림',
+    low: 6, high: 15, humidity: 93, windDir: '서', windKmh: 3,
+    pop: 58, sunrise: '07:19', sunset: '17:11', uv: 1,
   },
   hourly: [
-    { t: '01시', code: 3, temp: 11, pop: 0 },
-    { t: '04시', code: 3, temp: 10, pop: 0 },
-    { t: '07시', code: 51, temp: 10, pop: 45 },
-    { t: '10시', code: 3, temp: 13, pop: 28 },
-    { t: '13시', code: 3, temp: 16, pop: 15 },
+    { t: '12시', code: 2, temp: 15, pop: 0 },
+    { t: '15시', code: 1, temp: 15, pop: 0 },
+    { t: '18시', code: 0, temp: 11, pop: 0 },
+    { t: '21시', code: 0, temp: 8, pop: 0 },
+    { t: '00시', code: 2, temp: 6, pop: 0 },
   ],
   days: [
-    { tag: '내일', md: '12/3', wd: '목', code: 51, low: 5, high: 16, pop: 70 },
-    { tag: '', md: '12/4', wd: '금', code: 1, low: 3, high: 14, pop: 0, note: '입체초음파' },
-    { tag: '', md: '12/5', wd: '토', code: 61, low: 3, high: 14, pop: 86, note: '베이비페어' },
-    { tag: '', md: '12/6', wd: '일', code: 61, low: 13, high: 15, pop: 95 },
+    { tag: '내일', md: '12/4', wd: '금', code: 2, low: 5, high: 14, pop: 0, note: '로즈마리병원 입체초음파 12:30' },
+    { tag: '', md: '12/5', wd: '토', code: 63, low: 4, high: 14, pop: 89, note: '베이비&키즈페어 · 비 예보' },
+    { tag: '', md: '12/6', wd: '일', code: 63, low: 12, high: 16, pop: 98 },
+    { tag: '', md: '12/7', wd: '월', code: 63, low: 12, high: 14, pop: 94 },
   ],
   air: {
-    station: '태전동', distance: 2.1, atLabel: '12/2 21:00',
-    pm10: 50, pm25: 31, g10: '보통', g25: '보통', g10_24: '보통', g25_24: '보통',
+    station: '태전동', distance: 2.13, atLabel: '12/3 09:00',
+    pm10: 36, pm25: 30, g10: '보통', g25: '보통', g10_24: '보통', g25_24: '보통',
   },
 };
 
@@ -1085,10 +1097,21 @@ function wxInit() {
   });
 }
 
+/* 다음 예약 — 대기·일정 중 날짜/시간이 가까운 순 */
+function nextUp(n = 5) {
+  const t = seoulToday();
+  const todayKey = `${t.y}-${String(t.m).padStart(2, '0')}-${String(t.d).padStart(2, '0')}`;
+  const tkey = (i) => `${i.date} ${/^\d{1,2}:\d{2}$/.test(i.time) ? i.time.padStart(5, '0') : '99:99'}`;
+  return DATA.items
+    .filter((i) => (i.status === 'wait' || i.status === 'plan') && i.date >= todayKey)
+    .sort((a, b) => tkey(a).localeCompare(tkey(b)))
+    .slice(0, n);
+}
+
 /* ---------------- 요약 시트 ---------------- */
 function openSummary() {
   const c = counts();
-  const next = DATA.items.filter((i) => i.status === 'wait').slice(0, 5);
+  const next = nextUp(5);
   const done = DATA.items.filter((i) => i.status === 'done');
   $('#sheetCard').innerHTML = `
     <div class="sheet-head"><h2>오늘의 요약</h2><button class="sheet-close" id="closeSheet" aria-label="닫기">✕</button></div>
@@ -1110,10 +1133,11 @@ function openSummary() {
 /* ---------------- 프롬프트 복사 ---------------- */
 function buildPrompt() {
   const c = counts();
-  const next = DATA.items.filter((i) => i.status === 'wait')[0];
+  const next = nextUp(1)[0];
   const filt = state.part ? ` (${PARTS[state.part].label}만)` : '';
   const b = babyProgress();
-  return `퐁이, 퐁이 오피스 현황 정리해서 알려줘${filt}. 지금 실행중 ${c.doing}건 · 예약대기 ${c.wait}건 · 12월 일정 ${c.plan}건 · 완료 ${c.done}건이고, 다음은 ${next.day.replace(' · 오늘', '')} ${next.time} ${next.title}이야. 임신은 ${b.weeks}주 ${b.days}일(예정일 2027-02-26, ${b.dday > 0 ? 'D-' + b.dday : 'D-DAY'})이고, 맘큐는 매일 09:05 출석 중이야.`;
+  const nextTxt = next ? `${next.day.replace(' · 오늘', '')} ${next.time} ${next.title}` : '비어 있어';
+  return `퐁이, 퐁이 오피스 현황 정리해서 알려줘${filt}. 지금 실행중 ${c.doing}건 · 예약대기 ${c.wait}건 · 12월 일정 ${c.plan}건 · 완료 ${c.done}건이고, 다음은 ${nextTxt}이야. 임신은 ${b.weeks}주 ${b.days}일(예정일 2027-02-26, ${b.dday > 0 ? 'D-' + b.dday : 'D-DAY'})이고, 맘큐는 매일 09:05 출석 중이야.`;
 }
 async function copyText(text) {
   try {
