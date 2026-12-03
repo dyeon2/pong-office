@@ -1,11 +1,11 @@
 /* 퐁이 가계부 서비스 워커 — /pong-office/ledger/ 안에서만 동작 (오피스 캐시와 분리) */
-const CACHE = 'pong-ledger-v5';
+const CACHE = 'pong-ledger-v6';
 const SCOPE = '/pong-office/ledger/';
 const SHELL = [
   './',
   './index.html',
   './styles.css?v=3',
-  './app.js?v=4',
+  './app.js?v=5',
   './manifest.json?v=5',
   './assets/icon-192.png?v=5',
   './assets/icon-512.png?v=5',

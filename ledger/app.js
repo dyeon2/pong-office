@@ -901,13 +901,20 @@
       var budgets = (parsed.budgets && typeof parsed.budgets === 'object') ? parsed.budgets
         : (parsed.data && parsed.data.budgets && typeof parsed.data.budgets === 'object' ? parsed.data.budgets : {});
 
+      /* 자산만 들어 있는 파일이면 '백업으로 바꾸기'(=지출·예산 삭제)를 내밀지 않는다 */
+      var assetOnly = entries.length === 0 && assets.length > 0;
       chooseModal(
         '<h3>백업 파일을 찾았어요</h3>' +
-        '<p class="modal-msg">기록 <b>' + entries.length + '건</b> · 자산 <b>' + assets.length + '개</b> · 예산 ' +
-          Object.keys(budgets).length + '개월<br>어떻게 할까요?</p>' +
+        (assetOnly
+          ? '<p class="modal-msg">자산 <b>' + assets.length + '개</b>를 찾았어요.<br>' +
+              '기존 지출·예산 기록은 그대로 두고 자산만 맞출까요?</p>'
+          : '<p class="modal-msg">기록 <b>' + entries.length + '건</b> · 자산 <b>' + assets.length + '개</b> · 예산 ' +
+              Object.keys(budgets).length + '개월<br>어떻게 할까요?</p>') +
         '<div class="modal-btns col">' +
-          '<button class="primary" type="button" data-ans="merge">지금 기록에 더하기</button>' +
-          '<button class="ghost" type="button" data-ans="replace">백업으로 바꾸기</button>' +
+          (assetOnly
+            ? '<button class="primary" type="button" data-ans="merge">자산 업데이트하기</button>'
+            : '<button class="primary" type="button" data-ans="merge">지금 기록에 더하기</button>' +
+              '<button class="ghost" type="button" data-ans="replace">백업으로 바꾸기</button>') +
           '<button class="link" type="button" data-ans="0">취소</button>' +
         '</div>'
       ).then(function (ans) {
@@ -928,7 +935,9 @@
           saveData();
           renderAll();
           if (r.added || r.updated) state.assetOpen = true;
-          toast(added + '건을 더했어요' + (r.added || r.updated ? ' · 자산 ' + (r.added + r.updated) + '개 반영' : ''));
+          toast(assetOnly
+            ? ((r.added || r.updated) ? '자산 ' + (r.added + r.updated) + '개를 맞췄어요' : '바뀐 자산이 없어요')
+            : added + '건을 더했어요' + (r.added || r.updated ? ' · 자산 ' + (r.added + r.updated) + '개 반영' : ''));
         } else {
           state.data.entries = entries;
           state.data.budgets = {};
