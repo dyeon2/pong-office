@@ -117,46 +117,50 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-03 22:04',
+  updated: '2026-12-04 08:22',
   items: [
-    { id: 'd5', team: 'office', cat: 'delivery', status: 'doing', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '18:34',
+    { id: 'd6', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-04', day: '12/4 (금) · 오늘', time: '08:22',
+      title: '📦 에바비바 아기립밤 주문 취소 · 환불 안내 (배송사고)',
+      body: '판매자 베스트 셀러가 오늘 새벽 2시 25분 카카오톡으로 "배송 과정에서 발생한 사고로 상품 배송이 정상적으로 진행되지 못해 주문 취소 및 환불 처리한다"고 안내했어. 주문번호 C261129UCUKM1 · CJ대한통운 301258543473 추적은 여기서 끝이야. 결제한 16,974원은 환불 처리되는데 며칠 뒤에 들어오는지는 안내에 없어서, 결제한 수단으로 돌아오는지 확인해서 알려줄게.',
+      tags: ['에바비바 주문 취소', '배송사고 · 환불 안내', '추적 종료'] },
+    { id: 's1', team: 'office', cat: 'schedule', status: 'doing', date: '2026-12-04', day: '12/4 (금) · 오늘', time: '08:22',
+      title: '🌱 연두 28주 0일 · 예정일까지 D-84', body: '오늘부터 임신 28주가 시작됐어. 12:30에 로즈마리병원에서 입체초음파를 봐. 예정일은 2027-02-26이야.',
+      tags: ['임신 28주 0일', 'D-84', '오늘 12:30 입체초음파'] },
+    { id: 'd5', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '18:34',
       title: '🧴 에바비바 아기립밤 배송 추적 · 아직 통관 전',
-      body: 'CJ대한통운 301258543473은 18:34 자동 조회에서도 국내 스캔이 아직 안 찍혔어. 해외 직구라 통관 전이면 국내 조회가 비어 있는 게 정상이야. 내일 09:30에 다시 확인해서 통관·국내 배송이 잡히면 바로 알려줄게. 수령확정은 12/16 예정이야.',
-      tags: ['에바비바 301258543473', '통관 대기', '12/16 수령확정'] },
-    { id: 'q4', team: 'survey', cat: 'survey', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '17:37',
+      body: 'CJ대한통운 301258543473은 18:34 자동 조회에서도 국내 스캔이 아직 안 찍혔어. 해외 직구라 통관 전이면 국내 조회가 비어 있는 게 정상이야. 내일 09:30에 다시 확인해서 통관·국내 배송이 잡히면 바로 알려줄게. 수령확정은 12/16 예정이야. → 12/4 02:25 판매자의 배송사고 주문 취소·환불 안내로 이 추적은 끝났어.',
+      tags: ['에바비바 301258543473', '통관 대기', '→ 12/4 취소·환불로 종료'] },
+    { id: 'q4', team: 'survey', cat: 'survey', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '17:37',
       title: '🎁 공공 이벤트 8건 응모 완료 · 발표 확인 예약 4건',
       body: '보내준 링크와 새로 찾은 것까지 합쳐 8건 접수 끝냈어. 국토부 우수사례 투표 2건(각 1만원 기프티콘 300명·발표 12/11), 국가가뭄정보포털(버즈4 프로·에어팟5·스타벅스 1만원 100명·12/14), 성평등가족부(1만원 300명·12/24), 새만금개발청(1만원 상품권·12월 중 문자), 과천돋보기(기프티콘 60명·12월 중순), 하남시 청정하남 퀴즈(정답 어린이영어), 수원시립미술관 만족도(연락처·경품 칸이 없는 일반 설문)야. 발표일 있는 건은 12/11·12/14·12/15·12/24로 확인 예약 걸어 뒀어. AI 응답 금지나 SNS 인증, 로그인이 필요한 건은 넣지 않았어.',
       tags: ['공공 이벤트 8건', '발표 확인 4건 예약', 'AI 금지·SNS 인증 제외'] },
-    { id: 'h4', team: 'office', cat: 'tool', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '15:21',
+    { id: 'h4', team: 'office', cat: 'tool', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '15:21',
       title: '📒 가계부 자산 최신화 · 케이뱅크 5개 계좌(주계좌 제외)',
       body: '보내준 화면 그대로 주계좌만 빼고 5개 계좌 자산을 가계부 JSON에 넣었어. 이제 지출을 적어도 자산이 같이 보여. 금액은 공개 저장소에 올라가지 않게 이 기기에만 저장했고, 앞으로 매일 저녁에 보내주면 그때그때 맞춰 둘게.',
       tags: ['가계부', '케이뱅크 5계좌', '주계좌 제외'] },
-    { id: 'b2', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '06:18',
+    { id: 'b2', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '06:18',
       title: '☕ 목요일 아침 브리핑 · 고성동 반려견 동반 카페 아티크',
       body: '관음동 오늘 6~15°C, 오전 8~10시 이슬비 54%가 살짝 온 뒤 오후부터 맑아져. 미세먼지는 보통이야. 산책 코스는 고성동 아티크(고성북로 43-12)로 잡았어 — 식약처 반려동물 동반출입 음식점으로 등재된 실내 카페, 목요일 10:30~19:00, 1층 이용 권장(입구 낮은 단차만), 디카페인 콜드브루 있어. 집에서 차량 22분.',
       tags: ['06:18 브리핑', '아티크 · 고성동', '관음동 6~15°'] },
-    { id: 'm3', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '09:10',
+    { id: 'm3', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '09:10',
       title: '🎁 맘큐 데일리퍼즐 12월 3일차 +50원 · 총 1,650원',
       body: '아침 9시 10분에 3일차 출석체크 끝냈어. 기본 50원이 들어와서 12월 누적은 800원, 11월까지 합친 총 누적은 1,650원이야. 포인트 유효기간이 30일이라 11월에 모은 850원은 12월 말 전에 쓰면 돼.',
       tags: ['맘큐', '+50원', '12월 800원'] },
-    { id: 'a2', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '10:10',
+    { id: 'a2', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '10:10',
       title: '💚 네이버페이 포인트 줍기 +3원 · 잔액 125원',
       body: '10시 10분 클릭 미션에서 3원이 들어와서 잔액은 122원에서 125원이 됐어. 15원짜리 클릭 캠페인 6개는 이미 참여한 상태라 오늘은 더 적립되지 않았어 — 새 캠페인이 뜨는지 12/4 10시에 다시 볼게. 2단계 인증은 이번에도 안 떴어.',
       tags: ['네이버페이', '+3원', '잔액 125원'] },
-    { id: 'h3', team: 'office', cat: 'tool', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '10:26',
+    { id: 'h3', team: 'office', cat: 'tool', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '10:26',
       title: '🛡️ 가계부 안전장치 배포 · 자산 파일을 불러와도 지출은 그대로',
       body: '자산만 들어 있는 백업 파일을 불러올 때 "백업으로 바꾸기" 버튼이 뜨지 않게 고쳤어. 이제 "지금 기록에 더하기"만 보여서, 자산을 새로 넣어도 그동안 적어 둔 지출과 예산이 지워지지 않아.',
       tags: ['가계부', '자산 복원 안전장치', '지출 보존'] },
-    { id: 'p1', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '11:00',
+    { id: 'p1', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '11:00',
       title: '속눈썹', body: '오늘 11시 속눈썹 일정은 지난 일정으로 정리했어. 다음 약속 잡으면 알려줘.',
       tags: ['속눈썹', '12/3 11:00', '지난 일정'] },
-    { id: 'q2', team: 'survey', cat: 'survey', status: 'done', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '14:04',
+    { id: 'q2', team: 'survey', cat: 'survey', status: 'done', date: '2026-12-03', day: '12/3 (목)', time: '14:04',
       title: '🎁 속초시 10대뉴스 당첨 확인 · 이번엔 미당첨',
       body: '오후 2시 4분에 속초시 공식 블로그에 올라온 당첨자 100명 명단을 확인했는데 도연 님 이름은 없었어. 응모는 정상 접수됐고, 확인 예약은 정리해 뒀어. 다음 이벤트가 열리면 또 찾아볼게.',
       tags: ['속초시', '미당첨', '100명 명단 확인'] },
-    { id: 's1', team: 'office', cat: 'schedule', status: 'doing', date: '2026-12-03', day: '12/3 (목) · 오늘', time: '09:19',
-      title: '🌱 연두 27주 6일 · 예정일까지 D-85', body: '오늘로 임신 27주 6일이야. 내일 12/4(금)부터 28주가 시작되고 12:30에 로즈마리병원 입체초음파를 봐. 예정일은 2027-02-26이야.',
-      tags: ['임신 27주 6일', 'D-85', '내일 28주 시작'] },
     { id: 'g7', team: 'gift', cat: 'gift', status: 'done', date: '2026-12-02', day: '12/2 (수)', time: '21:57',
       title: '🎁 레드루트 첫 세탁 선물박스 신청 완료 · 100명 추첨',
       body: '오늘 밤 21:57에 레드루트 첫 세탁 선물 박스를 신청했어. 12월 회차는 오늘 23:59까지만 접수라 마감 직전에 넣었어. 구성은 무향 세탁세제 + 무향 젖병세정제이고 100명 추첨이야. 카카오 1초 간편가입으로 계정을 만들고 임신확인서를 첨부해서 접수했어. 당첨자는 12/11(금) 공식몰 공지와 개별 문자로 나오니까 그날 오후에 확인해서 바로 알려줄게.',
@@ -341,27 +345,30 @@ const PARCELS = [
     link: { href: 'https://trace.cjlogistics.com/next/tracking.html?wblNo=531147339211', label: 'CJ대한통운 배송 조회 바로가기' },
   },
   {
-    id: 'evabiba', tone: 'lilac', ico: '🧴',
+    id: 'evabiba', tone: 'rose', ico: '🧴',
     name: '에바비바 립앤칙밤 아기립밤 · 대왕립밤 1개',
     carrier: 'CJ대한통운', no: '301258543473',
-    state: '송장 등록 · 통관 대기', stateTone: 'wait',
+    state: '주문 취소 · 환불', stateTone: 'cancel',
     track: [
       { t: '결제 완료', d: '11/29', on: true },
-      { t: '송장 등록', d: '12/2', on: true, cur: true },
-      { t: '해외 발송·통관', d: '입항 후 스캔', on: false },
-      { t: '수령 확정', d: '12/16 예정', on: false },
+      { t: '송장 등록', d: '12/2', on: true },
+      { t: '배송사고', d: '12/4 02:25 안내', on: true, cur: true },
+      { t: '취소 · 환불', d: '판매자 처리', on: false },
     ],
     rows: [
       ['결제', '16,974원 · 11/29 결제'],
       ['주문번호', 'C261129UCUKM1'],
-      ['수령확정', '26.12.16 예정'],
-      ['자동 추적', '12/3 18:34 · 통관 전'],
-      ['조회 가능', '국내 통관 이후부터'],
+      ['사유', '배송 과정 사고 · 배송 불가'],
+      ['안내', '12/4(금) 02:25 카카오톡'],
+      ['자동 추적', '추적 종료 (취소·환불)'],
     ],
     link: { href: 'https://trace.cjlogistics.com/next/tracking.html?wblNo=301258543473', label: 'CJ대한통운 배송 조회 바로가기' },
-    note: '해외 직구라 아직 한국 입항·통관 전이야. 12/3 18:34 조회에서도 국내 스캔이 없었고, 송장은 등록된 상태야. 12/4 09:30에 다시 확인할게.',
+    note: '판매자(베스트 셀러)가 12/4 02:25 "배송 과정에서 발생한 사고로 배송이 어려워 주문 취소 및 환불 처리한다"고 알려 왔어. 환불 금액·입금 시점은 안내에 없어서 결제한 수단으로 돌아오는지 확인할게.',
   },
 ];
+
+/* 진행 중인 택배 = 배송 완료·취소를 뺀 것들 (상단 배지 숫자) */
+const parcelActive = (p) => p.stateTone !== 'done' && p.stateTone !== 'cancel';
 
 function renderParcels() {
   const box = $('#parcelList');
@@ -374,6 +381,7 @@ function renderParcels() {
     const go = p.link
       ? `<a class="pc-go" href="${esc(p.link.href)}" target="_blank" rel="noopener">🔎 ${esc(p.link.label)} ↗</a>`
       : '';
+    const note = p.note ? `<p class="pc-note">${esc(p.note)}</p>` : '';
     return `<article class="pc-item" data-tone="${esc(p.tone)}">
       <div class="pc-top">
         <span class="pc-ico" aria-hidden="true">${p.ico}</span>
@@ -381,18 +389,30 @@ function renderParcels() {
         <span class="pc-state" data-tone="${esc(p.stateTone)}">${esc(p.state)}</span>
       </div>
       <ol class="pc-track" aria-label="${esc(p.name)} 배송 단계">${steps}</ol>
-      <dl class="pc-rows">${rows}</dl>${go}
+      <dl class="pc-rows">${rows}</dl>${note}${go}
     </article>`;
   }).join('');
+  const doneN = PARCELS.filter((p) => p.stateTone === 'done').length;
+  const cancelN = PARCELS.filter((p) => p.stateTone === 'cancel').length;
+  const activeN = PARCELS.filter(parcelActive).length;
   const cnt = $('#pcCount');
   if (cnt) {
-    const doneN = PARCELS.filter((p) => p.stateTone === 'done').length;
-    cnt.textContent = doneN ? `${PARCELS.length}건 · ${doneN}건 배송 완료` : `${PARCELS.length}건 · 자동 추적 중`;
+    const bits = [`${PARCELS.length}건`];
+    if (activeN) bits.push(`${activeN}건 배송 중`);
+    if (doneN) bits.push(`${doneN}건 배송 완료`);
+    if (cancelN) bits.push(`${cancelN}건 취소·환불`);
+    cnt.textContent = bits.join(' · ');
+  }
+  const foot = $('#pcFoot');
+  if (foot) {
+    foot.textContent = activeN
+      ? '퐁이 자동 추적 중 · 매일 09:30 · 13:30 · 18:30에 상태가 바뀌면 바로 알려줄게'
+      : '지금 추적 중인 택배는 없어 · 새 택배가 생기면 매일 09:30 · 13:30 · 18:30에 확인할게';
   }
   const dot = $('#tabParcelDot');
-  if (dot) dot.textContent = String(PARCELS.length);
+  if (dot) dot.textContent = String(activeN);
   const tab = $('.tab-parcel');
-  if (tab) tab.setAttribute('aria-label', `올 택배 ${PARCELS.length}건`);
+  if (tab) tab.setAttribute('aria-label', activeN ? `올 택배 ${activeN}건 진행 중` : '올 택배 · 추적 중 0건');
 }
 
 /* ---------------- 메모 ---------------- */

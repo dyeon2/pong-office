@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=16">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=16">
-<link rel="stylesheet" href="./styles.css?v=23">
+<link rel="stylesheet" href="./styles.css?v=24">
 </head>
 <body>
 <div class="app">
@@ -26,7 +26,7 @@
         <h1>퐁이</h1>
         <span class="role">이도연 비서실</span>
       </div>
-      <p class="sub" id="subLine">12/3 (목) 09:19 기준 · 최신 현황</p>
+      <p class="sub" id="subLine">08:22 기준 · 최신 현황</p>
     </div>
     <div class="top-btns">
       <button class="ibtn" id="btnSummary" aria-label="오늘 요약 보기">
@@ -43,7 +43,7 @@
       <button class="tab is-on" data-go="office" role="tab" aria-selected="true"><span class="tb-ico" aria-hidden="true">🏢</span><span class="tb-lbl">오피스</span></button>
       <button class="tab" data-go="feed" role="tab" aria-selected="false"><span class="tb-ico" aria-hidden="true">📋</span><span class="tb-lbl">현황</span></button>
       <a class="tab tab-gift" href="./checklist/" aria-label="연두 출산·혜택 체크리스트 열기"><span class="tb-ico" aria-hidden="true">👶</span><span class="tb-lbl">출산·혜택</span></a>
-      <button class="tab tab-parcel" data-go="parcel" role="tab" aria-selected="false" aria-controls="parcel" aria-label="올 택배 2건"><span class="tb-ico" aria-hidden="true">📦</span><span class="tb-lbl">올 택배</span><span class="tb-dot" id="tabParcelDot" aria-hidden="true">2</span></button>
+      <button class="tab tab-parcel" data-go="parcel" role="tab" aria-selected="false" aria-controls="parcel" aria-label="올 택배 · 추적 중 0건"><span class="tb-ico" aria-hidden="true">📦</span><span class="tb-lbl">올 택배</span><span class="tb-dot" id="tabParcelDot" aria-hidden="true">0</span></button>
     </nav>
   </div>
 
@@ -114,10 +114,10 @@
     <section class="card parcel" id="parcel" aria-label="올 택배 정리" hidden>
       <div class="pc-head">
         <span class="pc-title"><i class="dash" aria-hidden="true"></i>올 택배</span>
-        <span class="pc-sub" id="pcCount">2건 · 1건 배송 완료</span>
+        <span class="pc-sub" id="pcCount">2건 · 1건 배송 완료 · 1건 취소·환불</span>
       </div>
       <div class="pc-list" id="parcelList"></div>
-      <p class="pc-foot">퐁이 자동 추적 중 · 매일 09:30 · 13:30 · 18:30에 상태가 바뀌면 바로 알려줄게</p>
+      <p class="pc-foot" id="pcFoot">지금 추적 중인 택배는 없어 · 새 택배가 생기면 매일 09:30 · 13:30 · 18:30에 확인할게</p>
     </section>
 
     <section class="card office" id="office" aria-label="퐁이 오피스">
@@ -181,6 +181,6 @@
   <div class="sheet-card" id="sheetCard"></div>
 </div>
 
-<script src="./app.js?v=46"></script>
+<script src="./app.js?v=47"></script>
 </body>
 </html>
