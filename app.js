@@ -947,7 +947,7 @@ function wxTipText(vm) {
   else if (WX_WET.includes(code)) bits.push('☔ 비 와요 · 우산 챙겨요');
   else if (Number(n.temp) <= 3) bits.push('🧣 쌀쌀해요 · 따뜻하게 입어요');
   else if (Number(n.temp) >= 28) bits.push('🥤 더워요 · 한낮 외출은 피해요');
-  else bits.push('🌿 산책하기 좋은 날씨예요');
+  else if (worst < 3) bits.push('🌿 산책하기 좋은 날씨예요');
 
   const t = vm.days[0];
   if (t) {
