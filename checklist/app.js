@@ -251,7 +251,7 @@
 
       return {
         v: 2,
-        tab: d.tab === 'benefit' ? 'benefit' : (d.tab === 'gift' ? 'gift' : 'stock'),
+        tab: (d.tab === 'benefit' || d.tab === 'gift' || d.tab === 'settings') ? d.tab : 'stock',
         s: s,
         b: d.b && typeof d.b === 'object' ? d.b : {},
         cS: cS,
@@ -376,19 +376,19 @@
   var openRow = { stock: null, benefit: null };
   var editingGift = null;
 
-  function isTab(tab) { return tab === 'stock' || tab === 'benefit' || tab === 'gift'; }
+  function isTab(tab) { return tab === 'stock' || tab === 'benefit' || tab === 'gift' || tab === 'settings'; }
 
   function setTab(tab, skipHash) {
     if (!isTab(tab)) tab = 'stock';
     curTab = tab;
     state.tab = tab; save();
-    ['stock', 'benefit', 'gift'].forEach(function (t) {
+    ['stock', 'benefit', 'gift', 'settings'].forEach(function (t) {
       var on = t === tab;
       var v = $('view-' + t);
       v.hidden = !on;
       v.classList.toggle('is-on', on);
     });
-    var btns = document.querySelectorAll('.tab');
+    var btns = document.querySelectorAll('.tabbar .tb');
     for (var i = 0; i < btns.length; i++) {
       var on = btns[i].getAttribute('data-tab') === tab;
       btns[i].classList.toggle('is-on', on);
@@ -398,6 +398,7 @@
       try { history.replaceState(null, '', '#' + tab); } catch (e) {}
     }
     if (tab === 'gift') renderGifts();
+    if (tab === 'settings') paintVer();
     updateSub();
     window.scrollTo(0, 0);
   }
@@ -676,7 +677,7 @@
 
   /* ---------------- 이벤트 ---------------- */
 
-  document.querySelectorAll('.tab').forEach(function (b) {
+  document.querySelectorAll('.tabbar .tb').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
   });
 
@@ -986,6 +987,10 @@
   /* ---------------- 부가 ---------------- */
 
   function updateSub() {
+    if (curTab === 'settings') {
+      $('subLine').textContent = '백업·설정 · 기록은 이 폰에만 저장돼요';
+      return;
+    }
     if (curTab === 'gift') {
       var doneN = gifts.filter(function (g) { return g.done; }).length;
       $('subLine').textContent = '받은 선물 ' + gifts.length + '건 · 답례 완료 ' + doneN + '건';
@@ -994,6 +999,12 @@
     var items = stockAll();
     var done = items.filter(function (i) { return i.done; }).length;
     $('subLine').textContent = '연두 준비 ' + done + '/' + items.length + ' · 6개 카테고리 · 예정일 2027-02-26';
+  }
+
+  function paintVer() {
+    var el = $('verLine');
+    if (!el) return;
+    el.innerHTML = '퐁이 연두 준비 노트 v1.4 · 품목 <b>' + stockAll().length + '</b>개 · 선물 <b>' + gifts.length + '</b>건';
   }
 
   /* ---------------- 백업 · 불러오기 (JSON) ---------------- */
@@ -1324,6 +1335,7 @@
   renderBenefit();
   renderGifts();
   paintBackupNote();
+  paintVer();
 
   var hash = (location.hash || '').replace('#', '');
   setTab(isTab(hash) ? hash : 'stock', true);
