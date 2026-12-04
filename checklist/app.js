@@ -1057,24 +1057,29 @@
     }
   }
 
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent || '')
+      || ((navigator.platform === 'MacIntel') && (navigator.maxTouchPoints || 0) > 1);
+  }
+
   function saveBackup() {
     var text = JSON.stringify(snapshot(), null, 2);
     var name = backupName();
     var blob = new Blob([text], { type: 'application/json' });
 
-    /* 아이폰(홈 화면 앱·사파리)은 저장 시트로 넘기는 게 제일 확실해요 */
+    /* 아이폰은 홈 화면 앱에서도 저장 시트가 가장 확실해요 · 그 밖에는 파일로 바로 저장 */
     var file = null;
     try { file = new File([blob], name, { type: 'application/json' }); } catch (e) { file = null; }
     var canShareFile = false;
     if (file && navigator.canShare) {
       try { canShareFile = navigator.canShare({ files: [file] }); } catch (e) { canShareFile = false; }
     }
-    if (canShareFile) {
+    if (isIOS() && canShareFile) {
       navigator.share({ files: [file], title: name }).then(function () {
         markBackup();
         toast('백업 파일을 내보냈어요 💾');
       }).catch(function (err) {
-        if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+        if (err && err.name === 'AbortError') return;
         downloadBlob(blob, name);
       });
       return;
