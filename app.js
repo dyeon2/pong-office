@@ -117,8 +117,12 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-04 09:16',
+  updated: '2026-12-04 13:55',
   items: [
+    { id: 'd8', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-04', day: '12/4 (금) · 오늘', time: '13:55',
+      title: '📦 올 택배에 탱글 프로틴파스타 3입 추가 · 롯데택배 319278140182',
+      body: '11/27 톡딜에서 주문한 삼양식품 프로틴파스타 큰컵 탱글 3입(갈릭쉬림프·바질토마토·머쉬룸크림·갈릭오일)을 올 택배에 넣었어. 롯데택배 319278140182 송장이 등록돼 있고 지금은 발송준비 단계야 — 톡딜 화면은 "상품이 택배사로 이동 중입니다."로 나오는데 롯데택배 조회에는 13:55 기준 아직 집하 스캔이 없어. 집하·배송출발·배송완료로 바뀌면 바로 알려줄게. 받는 곳은 대구 북구 관음동이야.',
+      tags: ['탱글 프로틴파스타 3입', '롯데택배 319278140182', '발송준비 · 집하 전'] },
     { id: 'm4', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-04', day: '12/4 (금) · 오늘', time: '09:10',
       title: '🎁 맘큐 데일리퍼즐 12월 4일차 +50원 · 총 1,700원',
       body: '아침 9시 10분에 4일차 출석체크 끝냈어. 기본 50원이 들어와서 12월 누적은 850원, 11월까지 합친 총 누적은 1,700원이야. 포인트 유효기간이 30일이라 11월에 모은 850원은 12월 말 전에 쓰면 돼.',
@@ -337,6 +341,27 @@ const state = { cat: 'all', status: 'all', date: 'all', part: null, hot: null };
 /* ---------------- 올 택배 (상단 탭 화면) ---------------- */
 const PARCELS = [
   {
+    id: 'tangle', tone: 'lilac', ico: '🍝',
+    name: '삼양식품 프로틴파스타 큰컵 탱글 3입',
+    carrier: '롯데택배', no: '319278140182',
+    state: '발송준비', stateTone: 'ready',
+    track: [
+      { t: '발송준비', d: '12/4 13:55', on: true, cur: true },
+      { t: '집하', d: '롯데택배 대기', on: false },
+      { t: '배송중', d: '—', on: false },
+      { t: '배송 완료', d: '—', on: false },
+    ],
+    rows: [
+      ['주문', '2026.11.27 · 톡딜 첫구매 100원딜'],
+      ['구성', '갈릭쉬림프 · 바질토마토 · 머쉬룸크림 · 갈릭오일'],
+      ['받는 곳', '대구 북구 관음동'],
+      ['현재', '12/4 13:55 발송준비 · 롯데택배 집하 전'],
+      ['자동 추적', '매일 09:30 · 13:30 · 18:30'],
+    ],
+    link: { href: 'https://www.lotteglogis.com/home/reservation/tracking/linkView?InvNo=319278140182', label: '롯데택배 배송 조회 바로가기' },
+    note: '톡딜 화면에는 "상품이 택배사로 이동 중입니다."로 나오고, 롯데택배 조회에는 아직 송장이 잡히지 않아(집하 전). 집하되면 단계가 바뀌는 대로 바로 알려줄게.',
+  },
+  {
     id: 'jellycat', tone: 'mint', ico: '🐰',
     name: '젤리캣 바쉬풀 크림 버니',
     carrier: 'CJ대한통운', no: '531147339211',
@@ -409,7 +434,7 @@ function renderParcels() {
   const cnt = $('#pcCount');
   if (cnt) {
     const bits = [`${PARCELS.length}건`];
-    if (activeN) bits.push(`${activeN}건 배송 중`);
+    if (activeN) bits.push(`${activeN}건 진행 중`);
     if (doneN) bits.push(`${doneN}건 배송 완료`);
     if (cancelN) bits.push(`${cancelN}건 취소·환불`);
     cnt.textContent = bits.join(' · ');
