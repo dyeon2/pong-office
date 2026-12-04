@@ -633,6 +633,7 @@ body.view-parcel .foot-note{display:none}
 }
 .pc-state{flex:none;font-size:9.5px;font-weight:800;padding:4px 7px;border-radius:999px;letter-spacing:-.2px;white-space:nowrap}
 .pc-state[data-tone="wait"]{background:#FFF3D9;color:#B4790F;border:1px solid #FBE3AF}
+.pc-state[data-tone="hold"]{background:#FFF0E2;color:#A15C21;border:1px solid #F8DABB}
 .pc-state[data-tone="ready"]{background:#EAF4FE;color:#1B6E9C;border:1px solid #CFE7F9}
 .pc-state[data-tone="done"]{background:#E6F7EF;color:#1B7A45;border:1px solid #C5EBD7}
 .pc-state[data-tone="cancel"]{background:#FDECEF;color:#AD4359;border:1px solid #F6D2D9}
