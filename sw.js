@@ -1,5 +1,5 @@
 /* 퐁이 오피스 서비스 워커 — 온라인이면 항상 최신, 오프라인이면 마지막 화면 */
-const CACHE = 'pong-office-v53';
+const CACHE = 'pong-office-v54';
 const SHELL = [
   './',
   './index.html',

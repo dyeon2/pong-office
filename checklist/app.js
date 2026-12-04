@@ -1004,7 +1004,7 @@
   function paintVer() {
     var el = $('verLine');
     if (!el) return;
-    el.innerHTML = '퐁이 연두 준비 노트 v1.4 · 품목 <b>' + stockAll().length + '</b>개 · 선물 <b>' + gifts.length + '</b>건';
+    el.innerHTML = '퐁이 연두 준비 노트 v1.5 · 품목 <b>' + stockAll().length + '</b>개 · 선물 <b>' + gifts.length + '</b>건';
   }
 
   /* ---------------- 백업 · 불러오기 (JSON) ---------------- */
@@ -1337,8 +1337,10 @@
   paintBackupNote();
   paintVer();
 
+  /* 백업·설정 화면은 탭에서 빠졌어요. 주소로 #backup 을 직접 열 때만 보여요(오피스 하단 💾 백업이 기본 길) */
   var hash = (location.hash || '').replace('#', '');
-  setTab(isTab(hash) ? hash : 'stock', true);
+  var wantBackup = hash === 'backup' || /[?&]backup=1/.test(location.search || '');
+  setTab(wantBackup ? 'settings' : (hash === 'benefit' || hash === 'gift' ? hash : 'stock'), true);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

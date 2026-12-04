@@ -1277,6 +1277,250 @@ async function copyText(text) {
   }
 }
 
+/* ---------------- 💾 백업 · 불러오기 (연두 노트) ----------------
+   출산 준비물 · 출산 혜택(체크리스트)과 축하 선물 기록을 파일 하나로 저장·복원.
+   같은 주소(dyeon2.github.io)라 저장소(localStorage)를 그대로 읽고 씁니다. */
+const CK_KEY = 'pong-checklist-v1';
+const GT_KEY = 'pong-gifts-v1';
+const BK_KEY = 'pong-backup-last';
+let bkPending = null;
+
+function readLS(key) {
+  try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+}
+function readCk() {
+  const c = readLS(CK_KEY);
+  return c && typeof c === 'object' && !Array.isArray(c) ? c : null;
+}
+function ckCounts(c) {
+  if (!c) return { marks: 0, custom: 0 };
+  const marks = Object.keys(c.s || {}).length + Object.keys(c.b || {}).length;
+  const custom = (Array.isArray(c.cS) ? c.cS.length : 0) + (Array.isArray(c.cB) ? c.cB.length : 0);
+  return { marks, custom };
+}
+function giftItems() {
+  const g = readLS(GT_KEY);
+  const arr = Array.isArray(g) ? g : (g && Array.isArray(g.items) ? g.items : []);
+  return arr.filter((x) => x && typeof x === 'object' && x.id);
+}
+function giftSig(g) {
+  return (String(g.from || '') + '|' + String(g.gift || '') + '|' + String(g.date || ''))
+    .replace(/\s+/g, '').toLowerCase();
+}
+function isoDay() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function lastBackupText() {
+  let at = '';
+  try { at = localStorage.getItem(BK_KEY) || ''; } catch (e) { at = ''; }
+  const d = at ? new Date(at) : null;
+  if (!d || isNaN(d.getTime())) return '마지막 백업: 아직 없어요';
+  const p = (n) => String(n).padStart(2, '0');
+  return `마지막 백업: ${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function bkMark() {
+  try { localStorage.setItem(BK_KEY, new Date().toISOString()); } catch (e) {}
+}
+function bkSnapshot() {
+  const ck = readCk();
+  return {
+    app: 'pong-office',
+    kind: 'backup',
+    v: 1,
+    exportedAt: new Date().toISOString(),
+    checklist: ck ? { v: 2, s: ck.s || {}, b: ck.b || {}, cS: Array.isArray(ck.cS) ? ck.cS : [], cB: Array.isArray(ck.cB) ? ck.cB : [] } : null,
+    gifts: giftItems().map((g) => ({
+      id: String(g.id), from: g.from || '', gift: g.gift || '', date: g.date || '',
+      memo: g.memo || '', done: !!g.done, at: Number(g.at) || 0
+    }))
+  };
+}
+function isIOS() {
+  const ua = navigator.userAgent || '';
+  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+}
+function bkDownload(text, name) {
+  try {
+    const blob = new Blob([text], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    bkMark();
+    toast('백업 파일을 저장했어 💾');
+    openBackup();
+  } catch (e) { toast('백업 파일을 만들지 못했어'); }
+}
+function bkSave() {
+  const text = JSON.stringify(bkSnapshot(), null, 2);
+  const name = `pong-backup-${isoDay()}.json`;
+  const blob = new Blob([text], { type: 'application/json' });
+  /* 아이폰은 홈 화면 앱에서도 공유 시트가 가장 확실해요 */
+  let file = null;
+  try { file = new File([blob], name, { type: 'application/json' }); } catch (e) { file = null; }
+  let canShareFile = false;
+  if (file && navigator.canShare) {
+    try { canShareFile = navigator.canShare({ files: [file] }); } catch (e) { canShareFile = false; }
+  }
+  if (isIOS() && canShareFile) {
+    navigator.share({ files: [file], title: name }).then(() => {
+      bkMark();
+      toast('백업 파일을 내보냈어 💾');
+      openBackup();
+    }).catch((err) => {
+      if (err && err.name === 'AbortError') return;
+      bkDownload(text, name);
+    });
+    return;
+  }
+  bkDownload(text, name);
+}
+function bkMainHTML() {
+  const c = ckCounts(readCk());
+  const gN = giftItems().length;
+  return `
+    <p class="bdesc">연두 노트(<b>출산 준비물 · 출산 혜택 · 축하 선물</b>) 기록을 <b>파일 하나</b>로 저장해 둬요.<br>폰을 바꾸거나 기록이 사라져도 이 파일로 되살릴 수 있어요.</p>
+    <div class="bstat">
+      <div><b>${c.marks}</b><span>체크·메모</span></div>
+      <div><b>${c.custom}</b><span>추가한 품목</span></div>
+      <div><b>${gN}</b><span>축하 선물</span></div>
+    </div>
+    <p class="bwhen">${lastBackupText()}</p>
+    <div class="bbtns">
+      <button class="bmain" id="bkSave" type="button">백업 저장 (JSON)</button>
+      <button class="bghost" id="bkLoad" type="button">백업 불러오기</button>
+    </div>
+    <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    <p class="bfoot">기록은 이 폰(브라우저)에만 저장돼요 · 가계부는 퐁이 가계부의 백업을 따로 써 주세요</p>
+  `;
+}
+function openBackup() {
+  bkPending = null;
+  $('#bkTitle').textContent = '💾 연두 노트 백업';
+  $('#bkBody').innerHTML = bkMainHTML();
+  $('#bkSheet').hidden = false;
+}
+function closeBackup() {
+  $('#bkSheet').hidden = true;
+  bkPending = null;
+}
+function bkPickState(parsed) {
+  const c = parsed.checklist || parsed.state || (parsed.data && parsed.data.checklist) || parsed;
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
+  const has = (c.s && typeof c.s === 'object') || (c.b && typeof c.b === 'object')
+    || Array.isArray(c.cS) || Array.isArray(c.cB);
+  if (!has) return null;
+  return {
+    s: (c.s && typeof c.s === 'object') ? c.s : {},
+    b: (c.b && typeof c.b === 'object') ? c.b : {},
+    cS: Array.isArray(c.cS) ? c.cS.filter((x) => x && x.id) : [],
+    cB: Array.isArray(c.cB) ? c.cB.filter((x) => x && x.id) : []
+  };
+}
+function bkHandleFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let parsed = null;
+    try { parsed = JSON.parse(String(reader.result || '')); } catch (e) { parsed = null; }
+    if (!parsed || typeof parsed !== 'object') { toast('백업 파일(JSON)을 읽지 못했어'); return; }
+    const ck = bkPickState(parsed);
+    const giftSrc = Array.isArray(parsed) ? parsed : (parsed.gifts || (parsed.data && parsed.data.gifts) || null);
+    const hasGiftSection = Array.isArray(giftSrc);
+    const gifts = (hasGiftSection ? giftSrc : []).filter((g) => g && typeof g === 'object' && g.id);
+    if (!ck && !gifts.length) { toast('백업 파일에서 기록을 찾지 못했어'); return; }
+    bkPending = { ck, gifts, hasGiftSection };
+    const marks = ck ? Object.keys(ck.s).length + Object.keys(ck.b).length : 0;
+    const custom = ck ? ck.cS.length + ck.cB.length : 0;
+    const when = parsed.exportedAt ? new Date(String(parsed.exportedAt)) : null;
+    const whenTxt = (when && !isNaN(when.getTime()))
+      ? `${when.getFullYear()}. ${when.getMonth() + 1}. ${when.getDate()}.에 저장한 파일` : '';
+    const bits = [];
+    if (marks) bits.push(`체크·메모 <b>${marks}개</b>`);
+    if (custom) bits.push(`추가한 품목 <b>${custom}개</b>`);
+    if (gifts.length) bits.push(`축하 선물 <b>${gifts.length}건</b>`);
+    $('#bkTitle').textContent = '백업 파일을 찾았어요';
+    $('#bkBody').innerHTML = `
+      <p class="bdesc">${whenTxt ? whenTxt + '<br>' : ''}${bits.join(' · ')}</p>
+      <div class="bwhat"><b>지금 기록에 더하기</b> — 있는 건 그대로 두고 없는 것만 채워요.<br><b>백업으로 바꾸기</b> — 지금 기록을 지우고 백업 내용으로 다시 채워요.</div>
+      <div class="bbtns" style="margin-top:12px">
+        <button class="bmain" id="bkMerge" type="button">지금 기록에 더하기</button>
+        <button class="bghost" id="bkReplace" type="button">백업으로 바꾸기</button>
+        <button class="blink" id="bkCancel" type="button">취소</button>
+      </div>
+    `;
+    $('#bkMerge').addEventListener('click', () => bkApply('merge'));
+    $('#bkReplace').addEventListener('click', () => bkApply('replace'));
+    $('#bkCancel').addEventListener('click', openBackup);
+  };
+  reader.onerror = () => toast('파일을 읽지 못했어');
+  reader.readAsText(file);
+}
+function bkApply(mode) {
+  const p = bkPending;
+  if (!p) { openBackup(); return; }
+  const cur = readCk() || {};
+  const base = {
+    v: 2,
+    tab: (cur.tab === 'benefit' || cur.tab === 'gift') ? cur.tab : 'stock',
+    s: Object.assign({}, cur.s || {}),
+    b: Object.assign({}, cur.b || {}),
+    cS: Array.isArray(cur.cS) ? cur.cS.slice() : [],
+    cB: Array.isArray(cur.cB) ? cur.cB.slice() : []
+  };
+  let added = 0;
+  if (p.ck) {
+    if (mode === 'replace') {
+      base.s = Object.assign({}, p.ck.s);
+      base.b = Object.assign({}, p.ck.b);
+      base.cS = p.ck.cS.slice();
+      base.cB = p.ck.cB.slice();
+    } else {
+      Object.keys(p.ck.s).forEach((k) => { if (!base.s[k]) { base.s[k] = p.ck.s[k]; added++; } });
+      Object.keys(p.ck.b).forEach((k) => { if (!base.b[k]) { base.b[k] = p.ck.b[k]; added++; } });
+      p.ck.cS.forEach((c) => { if (!base.cS.some((x) => x && x.id === c.id)) { base.cS.push(c); added++; } });
+      p.ck.cB.forEach((c) => { if (!base.cB.some((x) => x && x.id === c.id)) { base.cB.push(c); added++; } });
+    }
+  }
+  let outGifts = giftItems().slice();
+  if (mode === 'replace') {
+    if (p.hasGiftSection) outGifts = p.gifts.slice();
+  } else {
+    p.gifts.forEach((g) => {
+      if (outGifts.some((x) => String(x.id) === String(g.id) || giftSig(x) === giftSig(g))) return;
+      outGifts.push(g); added++;
+    });
+  }
+  try {
+    localStorage.setItem(CK_KEY, JSON.stringify(base));
+    localStorage.setItem(GT_KEY, JSON.stringify({ v: 1, items: outGifts }));
+  } catch (e) {
+    toast('저장 공간이 부족해 되돌리지 못했어');
+    return;
+  }
+  closeBackup();
+  toast(mode === 'replace' ? '백업으로 되돌렸어 · 연두 노트를 새로 열어 봐' : `기록 ${added}개를 더했어 · 연두 노트를 새로 열어 봐`);
+}
+function bindBackup() {
+  const sheet = $('#bkSheet');
+  if (!sheet) return;
+  sheet.addEventListener('click', (e) => {
+    if (e.target === sheet || e.target.closest('#bkClose')) { closeBackup(); return; }
+    if (e.target.closest('#bkSave')) { bkSave(); return; }
+    if (e.target.closest('#bkLoad')) { const f = $('#bkFile'); if (f) f.click(); }
+  });
+  sheet.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'bkFile') {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      bkHandleFile(f);
+    }
+  });
+}
+
 /* ---------------- 메모 ---------------- */
 function addMemo() {
   const input = $('#memo');
@@ -1350,6 +1594,9 @@ function bind() {
   document.addEventListener('click', (e) => { if (e.target.closest('#btnRefresh2')) refresh(e); });
 
   $('#btnSummary').addEventListener('click', openSummary);
+  const bkBtn = $('#btnBackup');
+  if (bkBtn) bkBtn.addEventListener('click', openBackup);
+  bindBackup();
   $('#sheet').addEventListener('click', (e) => {
     if (e.target.id === 'sheet' || e.target.closest('#closeSheet')) $('#sheet').classList.remove('show');
   });
@@ -1437,6 +1684,7 @@ function init() {
   wxInit();
   startBabyClock();
   if (location.hash === '#parcel') openView('parcel');
+  if (location.hash === '#backup') openBackup();
 
   /* PWA: 서비스 워커 */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
