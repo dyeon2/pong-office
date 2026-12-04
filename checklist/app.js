@@ -1195,7 +1195,8 @@
     var ck = pickState(parsed);
     var giftSrc = Array.isArray(parsed) ? parsed
       : (parsed.gifts || (parsed.data && parsed.data.gifts) || null);
-    var incGifts = (Array.isArray(giftSrc) ? giftSrc : []).map(normGift).filter(function (g) { return !!g; });
+    var hasGiftSection = Array.isArray(giftSrc);
+    var incGifts = (hasGiftSection ? giftSrc : []).map(normGift).filter(function (g) { return !!g; });
 
     var markN = ck ? Object.keys(ck.s).length + Object.keys(ck.b).length : 0;
     var customN = ck ? ck.cS.length + ck.cB.length : 0;
@@ -1222,7 +1223,7 @@
       '</div>'
     ).then(function (ans) {
       if (ans === 'merge') mergeBackup(ck, incGifts);
-      else if (ans === 'replace') replaceBackup(ck, incGifts);
+      else if (ans === 'replace') replaceBackup(ck, incGifts, hasGiftSection);
     });
   }
 
@@ -1272,12 +1273,13 @@
     toast(parts.length ? parts.join(' · ') + '을 더했어요' : '이미 다 들어 있어요 · 바뀐 게 없어요');
   }
 
-  function replaceBackup(ck, incGifts) {
+  function replaceBackup(ck, incGifts, hasGiftSection) {
     var tab = curTab;
     if (ck) {
       state = { v: 2, tab: tab, s: ck.s, b: ck.b, cS: ck.cS, cB: ck.cB };
     }
-    if (ck || incGifts.length) {
+    /* 파일에 선물 기록이 들어 있을 때만 선물을 그 내용으로 맞쳐요(없으면 지금 기록 유지) */
+    if (hasGiftSection) {
       var seen = {};
       gifts = incGifts.filter(function (g) {
         if (seen[g.id]) return false;
