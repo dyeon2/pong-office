@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.json?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=1">
-<link rel="stylesheet" href="./styles.css?v=8">
+<link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body>
 <div class="app">
@@ -189,11 +189,31 @@
 
   </main>
 
+  <!-- ================= 백업 · 불러오기 ================= -->
+  <section class="card backup" aria-labelledby="bkTitle">
+    <div class="bk-head">
+      <h2 id="bkTitle">💾 백업 · 불러오기</h2>
+      <p>체크·메모·가격·축하 선물을 <b>파일 하나</b>로 저장해 둘 수 있어요.<br>
+        기록이 사라지거나 폰을 바꿔도 이 파일로 되살려요.</p>
+    </div>
+    <div class="bk-btns">
+      <button class="bk-btn save" type="button" id="btnBackupSave">백업 저장 (JSON)</button>
+      <button class="bk-btn load" type="button" id="btnBackupLoad">백업 불러오기</button>
+    </div>
+    <input type="file" id="backupFile" accept=".json,application/json" hidden>
+    <p class="bk-note" id="bkNote">마지막 백업: 아직 없어요</p>
+  </section>
+
   <p class="foot">체크·메모·가격·선물 기록은 <b>이 폰(브라우저)에만</b> 저장돼요 · <a href="../">퐁이 오피스로</a></p>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-ans="0"></div>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=10"></script>
+<script src="./app.js?v=11"></script>
 </body>
 </html>

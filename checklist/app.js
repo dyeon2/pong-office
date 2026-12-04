@@ -4,6 +4,7 @@
 
   var LS_KEY = 'pong-checklist-v1';
   var GIFT_KEY = 'pong-gifts-v1'; /* 축하 선물 기록은 이 키에만 (공개 저장소 코드에는 넣지 않음) */
+  var BK_KEY = 'pong-backup-last'; /* 마지막 백업 시각만 (이 폰에만) */
 
   /* ---------------- 기본 데이터 ---------------- */
 
@@ -273,25 +274,26 @@
 
   var gifts = loadGifts();
 
+  function normGift(g) {
+    if (!g || typeof g !== 'object' || !g.id) return null;
+    return {
+      id: String(g.id),
+      from: String(g.from == null ? '' : g.from).slice(0, 20),
+      gift: String(g.gift == null ? '' : g.gift).slice(0, 40),
+      date: String(g.date == null ? '' : g.date),
+      memo: String(g.memo == null ? '' : g.memo).slice(0, 80),
+      done: !!g.done,
+      at: Number(g.at) || 0
+    };
+  }
+
   function loadGifts() {
     try {
       var raw = localStorage.getItem(GIFT_KEY);
       if (!raw) return [];
       var d = JSON.parse(raw);
       var arr = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
-      return arr.filter(function (g) {
-        return g && typeof g === 'object' && g.id;
-      }).map(function (g) {
-        return {
-          id: String(g.id),
-          from: String(g.from == null ? '' : g.from),
-          gift: String(g.gift == null ? '' : g.gift),
-          date: String(g.date == null ? '' : g.date),
-          memo: String(g.memo == null ? '' : g.memo),
-          done: !!g.done,
-          at: Number(g.at) || 0
-        };
-      });
+      return arr.map(normGift).filter(function (g) { return !!g; });
     } catch (e) {
       return [];
     }
@@ -994,11 +996,320 @@
     $('subLine').textContent = '연두 준비 ' + done + '/' + items.length + ' · 6개 카테고리 · 예정일 2027-02-26';
   }
 
+  /* ---------------- 백업 · 불러오기 (JSON) ---------------- */
+
+  function backupName() {
+    return 'pong-checklist-backup-' + todayISO() + '.json';
+  }
+
+  /* 체크리스트 상태(체크·가격·메모·추가 품목) + 축하 선물을 한 파일로 */
+  function snapshot() {
+    return {
+      app: 'pong-checklist',
+      kind: 'backup',
+      v: 1,
+      exportedAt: new Date().toISOString(),
+      checklist: {
+        v: 2,
+        s: state.s,
+        b: state.b,
+        cS: state.cS,
+        cB: state.cB
+      },
+      gifts: gifts.map(function (g) {
+        return { id: g.id, from: g.from, gift: g.gift, date: g.date, memo: g.memo, done: !!g.done, at: g.at || 0 };
+      })
+    };
+  }
+
+  function markBackup() {
+    try { localStorage.setItem(BK_KEY, new Date().toISOString()); } catch (e) {}
+    paintBackupNote();
+  }
+
+  function paintBackupNote() {
+    var el = $('bkNote');
+    if (!el) return;
+    var at = '';
+    try { at = localStorage.getItem(BK_KEY) || ''; } catch (e) { at = ''; }
+    var d = at ? new Date(at) : null;
+    if (!d || isNaN(d.getTime())) { el.textContent = '마지막 백업: 아직 없어요'; return; }
+    var hh = d.getHours(), mm = d.getMinutes();
+    el.textContent = '마지막 백업: ' + d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. '
+      + (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+  }
+
+  function downloadBlob(blob, name) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      markBackup();
+      toast('백업 파일을 저장했어요 💾');
+    } catch (e) {
+      toast('백업 파일을 만들지 못했어요');
+    }
+  }
+
+  function saveBackup() {
+    var text = JSON.stringify(snapshot(), null, 2);
+    var name = backupName();
+    var blob = new Blob([text], { type: 'application/json' });
+
+    /* 아이폰(홈 화면 앱·사파리)은 저장 시트로 넘기는 게 제일 확실해요 */
+    var file = null;
+    try { file = new File([blob], name, { type: 'application/json' }); } catch (e) { file = null; }
+    var canShareFile = false;
+    if (file && navigator.canShare) {
+      try { canShareFile = navigator.canShare({ files: [file] }); } catch (e) { canShareFile = false; }
+    }
+    if (canShareFile) {
+      navigator.share({ files: [file], title: name }).then(function () {
+        markBackup();
+        toast('백업 파일을 내보냈어요 💾');
+      }).catch(function (err) {
+        if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+        downloadBlob(blob, name);
+      });
+      return;
+    }
+    downloadBlob(blob, name);
+  }
+
+  /* ---------- 모달 ---------- */
+
+  var modalResolve = null;
+
+  function chooseModal(html) {
+    return new Promise(function (resolve) {
+      modalResolve = resolve;
+      $('modalCard').innerHTML = html;
+      $('modal').hidden = false;
+      setTimeout(function () { $('modal').classList.add('on'); }, 10);
+    });
+  }
+
+  function closeModal(ans) {
+    var m = $('modal');
+    m.classList.remove('on');
+    setTimeout(function () { m.hidden = true; }, 180);
+    var r = modalResolve;
+    modalResolve = null;
+    if (r) r(ans);
+  }
+
+  $('modal').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ans]');
+    if (!b) return;
+    closeModal(b.getAttribute('data-ans'));
+  });
+
+  /* ---------- 불러오기 ---------- */
+
+  function cleanMarks(src) {
+    var out = {};
+    if (!src || typeof src !== 'object') return out;
+    Object.keys(src).forEach(function (k) {
+      var o = src[k];
+      if (!o || typeof o !== 'object') return;
+      var r = {};
+      if (typeof o.done === 'boolean') r.done = o.done;
+      if (typeof o.price === 'string' || typeof o.price === 'number') {
+        var p = digits(String(o.price));
+        if (p) r.price = p;
+      }
+      if (typeof o.memo === 'string' && o.memo) r.memo = o.memo.slice(0, 120);
+      if (Object.keys(r).length) out[String(k)] = r;
+    });
+    return out;
+  }
+
+  function cleanCustomStock(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (c) {
+      if (!c || typeof c !== 'object' || !c.id || !c.name) return;
+      var g = GROUPS.some(function (x) { return x.id === c.g; }) ? c.g : 'home';
+      out.push({
+        id: String(c.id), g: g, name: String(c.name).slice(0, 40),
+        ref: String(c.ref || '가격 미정'), est: Number(c.est) || 0, tip: String(c.tip || '')
+      });
+    });
+    return out;
+  }
+
+  function cleanCustomBenefit(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (c) {
+      if (!c || typeof c !== 'object' || !c.id || !c.name) return;
+      out.push({
+        id: String(c.id), s: c.s === 'after' ? 'after' : 'pregnant',
+        name: String(c.name).slice(0, 40), amount: String(c.amount || '').slice(0, 50)
+      });
+    });
+    return out;
+  }
+
+  /* 백업 파일에서 체크리스트 부분을 찾는다(여러 모양 허용) */
+  function pickState(parsed) {
+    var c = parsed.checklist || parsed.state || (parsed.data && parsed.data.checklist) || parsed;
+    if (!c || typeof c !== 'object') return null;
+    var hasS = c.s && typeof c.s === 'object';
+    var hasB = c.b && typeof c.b === 'object';
+    var hasCS = Array.isArray(c.cS);
+    var hasCB = Array.isArray(c.cB);
+    if (!hasS && !hasB && !hasCS && !hasCB) return null;
+    return {
+      s: cleanMarks(hasS ? c.s : null),
+      b: cleanMarks(hasB ? c.b : null),
+      cS: cleanCustomStock(hasCS ? c.cS : null),
+      cB: cleanCustomBenefit(hasCB ? c.cB : null)
+    };
+  }
+
+  function giftSig(g) {
+    return (String(g.from || '') + '|' + String(g.gift || '') + '|' + String(g.date || ''))
+      .replace(/\s+/g, '').toLowerCase();
+  }
+
+  function hasGift(g) {
+    var sig = giftSig(g);
+    return gifts.some(function (x) { return x.id === g.id || giftSig(x) === sig; });
+  }
+
+  function readBackup(text) {
+    var parsed = null;
+    try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
+    if (!parsed || typeof parsed !== 'object') { toast('백업 파일(JSON)을 읽지 못했어요'); return; }
+
+    var ck = pickState(parsed);
+    var giftSrc = Array.isArray(parsed) ? parsed
+      : (parsed.gifts || (parsed.data && parsed.data.gifts) || null);
+    var incGifts = (Array.isArray(giftSrc) ? giftSrc : []).map(normGift).filter(function (g) { return !!g; });
+
+    var markN = ck ? Object.keys(ck.s).length + Object.keys(ck.b).length : 0;
+    var customN = ck ? ck.cS.length + ck.cB.length : 0;
+    if (!markN && !customN && !incGifts.length) { toast('백업 파일에서 기록을 찾지 못했어요'); return; }
+
+    var when = '';
+    var at = parsed.exportedAt ? new Date(String(parsed.exportedAt)) : null;
+    if (at && !isNaN(at.getTime())) when = at.getFullYear() + '. ' + (at.getMonth() + 1) + '. ' + at.getDate() + '.에 저장한 파일';
+
+    var bits = [];
+    if (markN) bits.push('체크·메모 <b>' + markN + '개</b>');
+    if (customN) bits.push('추가한 품목 <b>' + customN + '개</b>');
+    if (incGifts.length) bits.push('축하 선물 <b>' + incGifts.length + '건</b>');
+
+    chooseModal(
+      '<h3 id="modalTitle">백업 파일을 찾았어요</h3>' +
+      '<p class="modal-msg">' + (when ? when + '<br>' : '') + bits.join(' · ') + '<br>' +
+        '<b>지금 기록에 더하기</b>는 있는 건 그대로 두고 없는 것만 채워요.<br>' +
+        '<b>백업으로 바꾸기</b>는 지금 기록을 지우고 백업 내용으로 다시 채워요.</p>' +
+      '<div class="modal-btns col">' +
+        '<button class="mbtn primary" type="button" data-ans="merge">지금 기록에 더하기</button>' +
+        '<button class="mbtn ghost" type="button" data-ans="replace">백업으로 바꾸기</button>' +
+        '<button class="mbtn link" type="button" data-ans="0">취소</button>' +
+      '</div>'
+    ).then(function (ans) {
+      if (ans === 'merge') mergeBackup(ck, incGifts);
+      else if (ans === 'replace') replaceBackup(ck, incGifts);
+    });
+  }
+
+  function mergeBackup(ck, incGifts) {
+    var marks = 0, customs = 0, giftN = 0;
+    if (ck) {
+      Object.keys(ck.s).forEach(function (k) {
+        if (state.s[k]) return;
+        state.s[k] = ck.s[k];
+        marks++;
+      });
+      Object.keys(ck.b).forEach(function (k) {
+        if (state.b[k]) return;
+        state.b[k] = ck.b[k];
+        marks++;
+      });
+      ck.cS.forEach(function (c) {
+        if (state.cS.some(function (x) { return x.id === c.id; })) return;
+        state.cS.push(c);
+        customs++;
+      });
+      ck.cB.forEach(function (c) {
+        if (state.cB.some(function (x) { return x.id === c.id; })) return;
+        state.cB.push(c);
+        customs++;
+      });
+    }
+    incGifts.forEach(function (g) {
+      if (hasGift(g)) return;
+      gifts.push(g);
+      giftN++;
+    });
+
+    save();
+    saveGifts();
+    openRow = { stock: null, benefit: null };
+    editingGift = null;
+    renderStock();
+    renderBenefit();
+    renderGifts();
+    updateSub();
+
+    var parts = [];
+    if (marks) parts.push('체크·메모 ' + marks + '개');
+    if (customs) parts.push('품목 ' + customs + '개');
+    if (giftN) parts.push('선물 ' + giftN + '건');
+    toast(parts.length ? parts.join(' · ') + '을 더했어요' : '이미 다 들어 있어요 · 바뀐 게 없어요');
+  }
+
+  function replaceBackup(ck, incGifts) {
+    var tab = curTab;
+    if (ck) {
+      state = { v: 2, tab: tab, s: ck.s, b: ck.b, cS: ck.cS, cB: ck.cB };
+    }
+    if (ck || incGifts.length) {
+      var seen = {};
+      gifts = incGifts.filter(function (g) {
+        if (seen[g.id]) return false;
+        seen[g.id] = true;
+        return true;
+      });
+    }
+    save();
+    saveGifts();
+    filters = { stock: 'all', benefit: 'all', gift: 'all' };
+    openRow = { stock: null, benefit: null };
+    editingGift = null;
+    renderStock();
+    renderBenefit();
+    renderGifts();
+    updateSub();
+    toast('백업으로 되돌렸어요');
+  }
+
+  $('btnBackupSave').addEventListener('click', saveBackup);
+  $('btnBackupLoad').addEventListener('click', function () { $('backupFile').click(); });
+  $('backupFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () { readBackup(String(reader.result || '')); };
+    reader.onerror = function () { toast('파일을 읽지 못했어요'); };
+    reader.readAsText(f);
+  });
+
   /* ---------------- 시작 ---------------- */
 
   renderStock();
   renderBenefit();
   renderGifts();
+  paintBackupNote();
 
   var hash = (location.hash || '').replace('#', '');
   setTab(isTab(hash) ? hash : 'stock', true);
