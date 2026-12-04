@@ -1196,7 +1196,14 @@
     var giftSrc = Array.isArray(parsed) ? parsed
       : (parsed.gifts || (parsed.data && parsed.data.gifts) || null);
     var hasGiftSection = Array.isArray(giftSrc);
-    var incGifts = (hasGiftSection ? giftSrc : []).map(normGift).filter(function (g) { return !!g; });
+    var incGifts = [];
+    var seenGid = {};
+    (hasGiftSection ? giftSrc : []).forEach(function (raw) {
+      var g = normGift(raw);
+      if (!g || seenGid[g.id]) return;
+      seenGid[g.id] = true;
+      incGifts.push(g);
+    });
 
     var markN = ck ? Object.keys(ck.s).length + Object.keys(ck.b).length : 0;
     var customN = ck ? ck.cS.length + ck.cB.length : 0;
