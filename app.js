@@ -84,9 +84,9 @@ const ART = {
 const PARTS = {
   review:   { icon: '📝', label: '리뷰 대행',     sub: '쿠팡 · 다이소 · 올리브영',          cats: ['review'],           char: 'bear',   pin: [17, 27], lines: ['리뷰 쓰는 중!', '쿠팡 잔여 0건!', '다이소도 끝냈어'] },
   gift:     { icon: '🎁', label: '임신축하박스',  sub: '킨도·베베쿡 12/8 확인',             cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '킨도 확인!', '베베쿡 12/8!'] },
-  survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 +12건 · 맘큐 850원',      cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
+  survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 +12건 · 맘큐 1,500원',      cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
   schedule: { icon: '📅', label: '12월 일정',     sub: '베이비페어 · 은정 치과 · 결혼식',      cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/5 베이비페어!', '12/7 은정 치과!', '일정 챙길게'] },
-  office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 28주 0일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '택배 2건 확인 중!'] },
+  office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 28주 1일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '택배 2건 확인 중!'] },
 };
 const CHAR_NAME = { pong: '퐁이', bear: '곰돌이', rabbit: '토끼', sheep: '양' };
 /* 배경 그림 속 캐릭터 위치 (스포트라이트) */
@@ -117,8 +117,16 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-05 02:58',
+  updated: '2026-12-05 09:16',
   items: [
+    { id: 'm5', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-05', day: '12/5 (토) · 오늘', time: '09:08',
+      title: '🎁 맘큐 데일리퍼즐 5회차 +650원 · 총 2,350원',
+      body: '아침 9시 8분에 5회차 출석체크 끝냈어. 기본 50원에 5회차 보너스 600원이 붙어서 650원 들어왔고, 12월 누적은 1,500원이야. 11월에 모은 850원까지 합쳐서 지금 쓸 수 있는 포인트는 2,350원인데, 그중 1,700원은 30일 안에 소멸 예정이라 12월 말 전에 쓰면 돼. 다음은 12/6 6회차 +50원, 12/10 10회차 보너스 +300원이야.',
+      tags: ['맘큐', '5회차 +650원', '12월 1,500원'] },
+    { id: 'b4', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-05', day: '12/5 (토) · 오늘', time: '06:12',
+      title: '☕ 토요일 아침 브리핑 · 고성동 브롱(BRONG coffee)',
+      body: '관음동은 4~12°C로 흐리고, 낮 12시부터 비가 와서 밤까지 이어져(강수 77~89%). 미세먼지는 태전동 09시 기준 PM10 42·PM2.5 32로 보통이야. 산책 코스는 고성동2가 브롱(BRONG coffee)으로 잡았어 — 9.0km·차로 18분, 반려견 동반 되는 1층 카페이고 전용 주차는 없어. 오늘 10:30 베이비&키즈페어가 있으니 우산 챙겨서 나가자.',
+      tags: ['06:12 브리핑', '브롱 · 고성동2가', '오후부터 비'] },
     { id: 'd10', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-05', day: '12/5 (토) · 오늘', time: '02:58',
       title: '📦 탱글 프로틴파스타 집하 완료 · 중부권MEGAHUB로 이동 중',
       body: '12/4 저녁 8시에 진천풀필먼트센터에서 집하 스캔이 찍혔고, 오늘 새벽 1시 26분에 중부권MEGAHUB(터)로 셔틀 도착했어. 올 택배 상태를 발송준비에서 이동 중으로 바꿨고, 진행 막대도 집하 단계까지 켜 뒀어. 이제 대구로 내려오는 간선에 붙으면 배송출발로 바뀌어 — 바뀌는 대로 바로 알려줄게.',
@@ -388,8 +396,8 @@ const STATUSES = [
   { k: 'plan', l: '일정' }, { k: 'done', l: '완료' },
 ];
 const DATES = [
-  { k: 'all', l: '전체' }, { k: '2026-12-04', l: '오늘' }, { k: '2026-12-03', l: '12/3' }, { k: '2026-12-02', l: '12/2' }, { k: '2026-12-01', l: '12/1' }, { k: '2026-11-30', l: '11/30' },
-  { k: '2026-12-05', l: '12/5' }, { k: '2026-12-07', l: '12/7' }, { k: '2026-12-08', l: '12/8' },
+  { k: 'all', l: '전체' }, { k: '2026-12-05', l: '오늘' }, { k: '2026-12-04', l: '12/4' }, { k: '2026-12-03', l: '12/3' }, { k: '2026-12-02', l: '12/2' }, { k: '2026-12-01', l: '12/1' }, { k: '2026-11-30', l: '11/30' },
+  { k: '2026-12-07', l: '12/7' }, { k: '2026-12-08', l: '12/8' },
   { k: '2026-12-11', l: '12/11' },
   { k: '2026-12-12', l: '12/12' },
   { k: '2026-12-13', l: '12/13' }, { k: '2026-12-14', l: '12/14' }, { k: '2026-12-15', l: '12/15' },
@@ -963,34 +971,34 @@ const WX_MARK = {
 const WX_WET = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
 const WX_SNOW = [71, 73, 75, 77, 85, 86];
 
-/* 기본 화면 값 — 2026-12-04 22:02 KST 실측 스냅샷
+/* 기본 화면 값 — 2026-12-05 09:16 KST 실측 스냅샷
    · weather 'Gwaneum-dong, Buk-gu, Daegu, South Korea' → Apple Weather (현재·체감·습도·바람·일출일몰·시간대별·날짜별)
-   · air_quality → AirKorea 태전동 측정소(2.1km · 12-04 21:00 관측) PM10 52 / PM2.5 28
+   · air_quality → AirKorea 태전동 측정소(2.1km · 12-05 09:00 관측) PM10 42 / PM2.5 32
    기본값은 예약 갱신(매일 09:15·14:30·22:00)으로 최신화하고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
    (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
 const WX_BASE = {
-  issuedLabel: '12/4 22:00',
+  issuedLabel: '12/5 09:16',
   now: {
-    time: '22:02', temp: 6, feels: 4, code: 0, cond: '맑음',
-    low: 4, high: 14, humidity: 79, windDir: '북', windKmh: 5,
-    pop: 0, sunrise: '07:19', sunset: '17:11', uv: 0,
+    time: '09:16', temp: 7, feels: 7, code: 3, cond: '흐림',
+    low: 4, high: 12, humidity: 77, windDir: '동', windKmh: 2,
+    pop: 0, sunrise: '07:20', sunset: '17:11', uv: 1,
   },
   hourly: [
-    { t: '00시', code: 0, temp: 5, pop: 0 },
-    { t: '03시', code: 3, temp: 5, pop: 0 },
-    { t: '06시', code: 3, temp: 4, pop: 0 },
-    { t: '09시', code: 3, temp: 6, pop: 0 },
-    { t: '12시', code: 61, temp: 9, pop: 64 },
+    { t: '12시', code: 61, temp: 8, pop: 77 },
+    { t: '15시', code: 61, temp: 8, pop: 89 },
+    { t: '18시', code: 61, temp: 9, pop: 87 },
+    { t: '21시', code: 61, temp: 11, pop: 75 },
+    { t: '00시', code: 61, temp: 12, pop: 77 },
   ],
   days: [
-    { tag: '내일', md: '12/5', wd: '토', code: 61, low: 4, high: 12, pop: 96, note: '베이비&키즈페어 · 비 예보' },
-    { tag: '', md: '12/6', wd: '일', code: 61, low: 11, high: 14, pop: 99 },
-    { tag: '', md: '12/7', wd: '월', code: 61, low: 12, high: 14, pop: 95 },
-    { tag: '', md: '12/8', wd: '화', code: 61, low: 11, high: 14, pop: 92 },
+    { tag: '내일', md: '12/6', wd: '일', code: 65, low: 11, high: 14, pop: 99 },
+    { tag: '', md: '12/7', wd: '월', code: 65, low: 12, high: 15, pop: 95 },
+    { tag: '', md: '12/8', wd: '화', code: 51, low: 10, high: 13, pop: 92 },
+    { tag: '', md: '12/9', wd: '수', code: 61, low: 7, high: 10, pop: 89 },
   ],
   air: {
-    station: '태전동', distance: 2.1, atLabel: '12/4 21:00',
-    pm10: 52, pm25: 28, g10: '보통', g25: '보통', g10_24: '보통', g25_24: '보통',
+    station: '태전동', distance: 2.1, atLabel: '12/5 09:00',
+    pm10: 42, pm25: 32, g10: '보통', g25: '보통', g10_24: '보통', g25_24: '보통',
   },
 };
 
