@@ -83,7 +83,7 @@ const ART = {
 /* ---------------- 5개 파트 (지도 핀) ---------------- */
 const PARTS = {
   review:   { icon: '📝', label: '리뷰 대행',     sub: '쿠팡 · 다이소 · 올리브영',          cats: ['review'],           char: 'bear',   pin: [17, 27], lines: ['리뷰 쓰는 중!', '쿠팡 잔여 0건!', '다이소도 끝냈어'] },
-  gift:     { icon: '🎁', label: '임신축하박스',  sub: '킨도·베베쿡 12/8 확인',             cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '킨도 확인!', '베베쿡 12/8!'] },
+  gift:     { icon: '🎁', label: '임신축하박스',  sub: '킨도·위틀집·베베쿡 12/8 확인',             cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '킨도 확인!', '베베쿡 12/8!'] },
   survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 +12건 · 맘큐 1,500원',      cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
   schedule: { icon: '📅', label: '12월 일정',     sub: '베이비페어 · 은정 치과 · 결혼식',      cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/5 베이비페어!', '12/7 은정 치과!', '일정 챙길게'] },
   office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 28주 1일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '택배 2건 확인 중!'] },
@@ -117,8 +117,16 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-05 10:56',
+  updated: '2026-12-05 14:31',
   items: [
+    { id: 'a6', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-05', day: '12/5 (토) · 오늘', time: '10:01',
+      title: '💚 네이버페이 포인트 줍기 +45원 · 잔액 170원',
+      body: '어제 막혔던 "이 환경에서는 로그인할 수 없어요" 차단이 풀려서 오늘 10시 클릭 미션을 그냥 로그인으로 들어가 끝냈어. 클릭 10건 중 이미 참여한 7건을 빼고 슈퍼적립·KB손해보험 자동차보험료·네플스 적립챌린지 3건에서 15원씩 45원이 들어왔어. 잔액은 125원에서 170원이 됐고 적립 예정 115원은 따로 있어. 내일 10시에도 새 캠페인이 뜨는지 자동으로 확인할게.',
+      tags: ['네이버페이', '+45원', '잔액 170원'] },
+    { id: 'g11', team: 'gift', cat: 'gift', status: 'done', date: '2026-12-05', day: '12/5 (토) · 오늘', time: '10:34',
+      title: '🎁 킨도·위틀집 12월 회차 아직 미오픈 · 12/8 10:30 재확인',
+      body: '오늘 10시 30분에 둘 다 다시 열어 봤는데 아직이야. 킨도 감탄박스는 신청 버튼이 여전히 주석으로 가려져 있고 배너도 9월·11월 것 그대로라 신청기간·발표일 문구가 없어. 위틀집은 진행 중 이벤트 11건과 12월 달력에 임신축하박스 일정이 없고 공지도 10월 당첨자 발표가 마지막이야. 12/8(화) 10:30에 한 번 더 확인하고, 열려 있으면 바로 신청할게.',
+      tags: ['킨도 미오픈', '위틀집 미오픈', '12/8 10:30 재확인'] },
     { id: 'd11', team: 'office', cat: 'delivery', status: 'doing', date: '2026-12-05', day: '12/5 (토) · 오늘', time: '10:56',
       title: '📦 탱글 프로틴파스타 배송 출발 · 오늘 15~17시 도착 예정',
       body: '아침 9시 6분에 대구구암(대)에서 배달전으로 바뀌었어. 새벽 1시 26분 중부권MEGAHUB(터)를 출발해 8시 53분 대구집배센터(북구), 9시 1분 동대구서브집배센터를 거쳐 지금은 배달 기사님께 넘어간 상태야. 롯데택배 안내로는 오늘 15시~17시에 관음동으로 배달 예정이야. 올 택배 상태도 이동 중에서 배송 출발로 바꾸고 진행 막대 3단계를 켰어 — 도착하면 바로 알려줄게.',
@@ -338,6 +346,10 @@ const DATA = {
     { id: 'p5', team: 'office', cat: 'schedule', status: 'plan', date: '2026-12-07', day: '12/7 (월)', time: '미정',
       title: '은정 님 치과', body: '은정 님 치과 일정. 시간 정해지면 알려줘.',
       tags: ['은정 님', '치과', '시간 미정'] },
+    { id: 'g12', team: 'gift', cat: 'gift', status: 'wait', date: '2026-12-08', day: '12/8 (화)', time: '10:30',
+      title: '🎁 킨도·위틀집 12월 회차 재확인',
+      body: '12/5에 둘 다 미오픈이어서 12/8(화) 10:30에 다시 확인해. 킨도 감탄박스 신청 버튼이 열렸는지, 위틀집 공지·12월 달력에 임신축하박스가 올라왔는지 보고, 열려 있으면 무료 조건 확인 후 바로 신청할게.',
+      tags: ['킨도·위틀집', '12/8 10:30', '열리면 바로 신청'] },
     { id: 'g4', team: 'gift', cat: 'gift', status: 'wait', date: '2026-12-08', day: '12/8 (화)', time: '10:30',
       title: '베베쿡 발표 확인', body: '베베쿡 핑크박스 발표일. 결과 나오면 알려줄게.',
       tags: ['베베쿡', '12/8 발표'] },
@@ -982,28 +994,28 @@ const WX_SNOW = [71, 73, 75, 77, 85, 86];
    기본값은 예약 갱신(매일 09:15·14:30·22:00)으로 최신화하고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
    (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
 const WX_BASE = {
-  issuedLabel: '12/5 09:16',
+  issuedLabel: '12/5 14:31',
   now: {
-    time: '09:16', temp: 7, feels: 7, code: 3, cond: '흐림',
-    low: 4, high: 12, humidity: 77, windDir: '동', windKmh: 2,
-    pop: 0, sunrise: '07:20', sunset: '17:11', uv: 1,
+    time: '14:31', temp: 9, feels: 7, code: 61, cond: '비',
+    low: 4, high: 11, humidity: 89, windDir: '동', windKmh: 7,
+    pop: 100, sunrise: '07:20', sunset: '17:11', uv: 1,
   },
   hourly: [
-    { t: '12시', code: 61, temp: 8, pop: 77 },
-    { t: '15시', code: 61, temp: 8, pop: 89 },
-    { t: '18시', code: 61, temp: 9, pop: 87 },
-    { t: '21시', code: 61, temp: 11, pop: 75 },
-    { t: '00시', code: 61, temp: 12, pop: 77 },
+    { t: '15시', code: 61, temp: 9, pop: 98 },
+    { t: '18시', code: 61, temp: 9, pop: 89 },
+    { t: '21시', code: 61, temp: 11, pop: 82 },
+    { t: '00시', code: 61, temp: 11, pop: 75 },
+    { t: '03시', code: 61, temp: 11, pop: 74 },
   ],
   days: [
-    { tag: '내일', md: '12/6', wd: '일', code: 65, low: 11, high: 14, pop: 99 },
-    { tag: '', md: '12/7', wd: '월', code: 65, low: 12, high: 15, pop: 95 },
-    { tag: '', md: '12/8', wd: '화', code: 51, low: 10, high: 13, pop: 92 },
-    { tag: '', md: '12/9', wd: '수', code: 61, low: 7, high: 10, pop: 89 },
+    { tag: '내일', md: '12/6', wd: '일', code: 61, low: 10, high: 14, pop: 99 },
+    { tag: '', md: '12/7', wd: '월', code: 61, low: 12, high: 15, pop: 95 },
+    { tag: '', md: '12/8', wd: '화', code: 61, low: 10, high: 13, pop: 91 },
+    { tag: '', md: '12/9', wd: '수', code: 61, low: 8, high: 10, pop: 88 },
   ],
   air: {
-    station: '태전동', distance: 2.1, atLabel: '12/5 09:00',
-    pm10: 42, pm25: 32, g10: '보통', g25: '보통', g10_24: '보통', g25_24: '보통',
+    station: '태전동', distance: 2.13, atLabel: '12/5 14:00',
+    pm10: 46, pm25: 37, g10: '보통', g25: '나쁨', g10_24: '보통', g25_24: '보통',
   },
 };
 
