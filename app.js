@@ -85,7 +85,7 @@ const PARTS = {
   review:   { icon: '📝', label: '리뷰 대행',     sub: '쿠팡 · 다이소 · 올리브영',          cats: ['review'],           char: 'bear',   pin: [17, 27], lines: ['리뷰 쓰는 중!', '쿠팡 잔여 0건!', '다이소도 끝냈어'] },
   gift:     { icon: '🎁', label: '임신축하박스',  sub: '킨도·위틀집·베베쿡 12/8 확인',             cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '킨도 확인!', '베베쿡 12/8!'] },
   survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 +12건 · 맘큐 1,500원',      cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
-  schedule: { icon: '📅', label: '12월 일정',     sub: '베이비페어 · 은정 치과 · 결혼식',      cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/5 베이비페어!', '12/7 은정 치과!', '일정 챙길게'] },
+  schedule: { icon: '📅', label: '12월 일정',     sub: '은정 치과 · 혜지 결혼식 · 렌즈 교체',   cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/7 은정 치과!', '12/13 혜지 결혼식!', '일정 챙길게'] },
   office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 28주 1일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '택배 1건 보류 중!'] },
 };
 const CHAR_NAME = { pong: '퐁이', bear: '곰돌이', rabbit: '토끼', sheep: '양' };
@@ -117,8 +117,12 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-05 15:56',
+  updated: '2026-12-05 22:01',
   items: [
+    { id: 's6', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-05', day: '12/5 (토) · 오늘', time: '16:38',
+      title: '💊 임신 28주 영양제 조합 점검 · 철분과 칼마디는 2시간 간격',
+      body: '칼마디·오메가3·철분·유산균 네 가지를 먹고 있다고 해서 조합을 봤어. 필요한 성분은 다 갖춰져 있고 하나만 주의하면 돼 — 칼슘·마그네슘이 철분 흡수를 막아서 칼마디와 철분은 최소 2시간은 띄워 먹는 게 좋아. 아침 공복에 유산균·철분, 점심이나 저녁 식후에 오메가3, 저녁 식후나 잠들기 전에 칼마디 순서를 권했어. 종합영양제를 따로 안 먹으면 중복 걱정은 없고, 36주 무렵 진료 때 오메가3를 언제 끊을지만 한 번 물어보면 돼.',
+      tags: ['칼마디·오메가3·철분·유산균', '철분·칼슘 2시간 간격', '36주 오메가3 상담'] },
     { id: 'd12', team: 'office', cat: 'delivery', status: 'done', date: '2026-12-05', day: '12/5 (토) · 오늘', time: '14:32',
       title: '📦 탱글 프로틴파스타 배송 완료 · 12/5 14:32 대구구암(대)',
       body: '오후 2시 32분에 대구구암(대)에서 "배달 완료하였습니다."로 배송이 끝났어. 어제 저녁 8시 진천풀필먼트센터 집하 → 새벽 1시 26분 중부권MEGAHUB(터) → 8시 53분 대구집배센터(북구) → 9시 6분 대구구암(대) 배달전 → 14시 32분 배달 완료까지 4단계 다 끝났어. 올 택배 카드도 배송 완료로 바꿨고 30분 자동 추적 예약은 종료했어. 이제 택배는 에바비바 1건만 보류로 남아 있어.',
@@ -344,9 +348,9 @@ const DATA = {
       title: '매일 06:12 아침 브리핑', body: '내일도 06:12에 대구 날씨 · 현황 · 산책 코스로 브리핑할게.',
       tags: ['매일 06:12', '아침 브리핑'] },
 
-    { id: 'p4', team: 'office', cat: 'schedule', status: 'plan', date: '2026-12-05', day: '12/5 (토)', time: '10:30',
-      title: '베이비&키즈페어 · 대구 엑스코 동관', body: '엄마와 10:30~11:00 만나 식사 후 대구 엑스코 동관으로 출발 예정. 비 예보(강수 96%)라 우산 챙기고, 필요한 것 리스트·기준가 정리해 뒀어. 아침 9시 30분에 알림도 걸어 뒀어.',
-      tags: ['10:30 엄마와 식사', '대구 엑스코 동관', '비 96% · 9:30 알림'] },
+    { id: 'p4', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-05', day: '12/5 (토)', time: '10:30',
+      title: '👶 베이비&키즈페어 · 대구 엑스코 동관 (지난 일정)', body: '오늘 다녀온 일정으로 정리했어. 비 오는 날이라 우산 챙겨서 엄마와 10:30에 만나 식사하고 대구 엑스코 동관으로 갔어. 현장에서 본 유모차·카시트 가격표를 보내주면 최저가랑 바로 비교해 줄게. 다음 일정은 12/7(월) 은정 님 치과야.',
+      tags: ['베이비&키즈페어', '엑스코 동관', '12/5 지난 일정'] },
     { id: 'p5', team: 'office', cat: 'schedule', status: 'plan', date: '2026-12-07', day: '12/7 (월)', time: '미정',
       title: '은정 님 치과', body: '은정 님 치과 일정. 시간 정해지면 알려줘.',
       tags: ['은정 님', '치과', '시간 미정'] },
@@ -993,32 +997,32 @@ const WX_SNOW = [71, 73, 75, 77, 85, 86];
 
 /* 기본 화면 값 — 2026-12-05 09:16 KST 실측 스냅샷
    · weather 'Gwaneum-dong, Buk-gu, Daegu, South Korea' → Apple Weather (현재·체감·습도·바람·일출일몰·시간대별·날짜별)
-   · air_quality → AirKorea 태전동 측정소(2.1km · 12-05 09:00 관측) PM10 42 / PM2.5 32
+   · air_quality → AirKorea 태전동 측정소(2.1km · 12-05 21:00 관측) PM10 25 / PM2.5 22
    기본값은 예약 갱신(매일 09:15·14:30·22:00)으로 최신화하고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
    (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
 const WX_BASE = {
-  issuedLabel: '12/5 14:31',
+  issuedLabel: '12/5 22:01',
   now: {
-    time: '14:31', temp: 9, feels: 7, code: 61, cond: '비',
-    low: 4, high: 11, humidity: 89, windDir: '동', windKmh: 7,
-    pop: 100, sunrise: '07:20', sunset: '17:11', uv: 1,
+    time: '22:01', temp: 12, feels: 12, code: 95, cond: '천둥번개',
+    low: 4, high: 12, humidity: 90, windDir: '남', windKmh: 3,
+    pop: 100, sunrise: '07:20', sunset: '17:11', uv: 0,
   },
   hourly: [
-    { t: '15시', code: 61, temp: 9, pop: 98 },
-    { t: '18시', code: 61, temp: 9, pop: 89 },
-    { t: '21시', code: 61, temp: 11, pop: 82 },
-    { t: '00시', code: 61, temp: 11, pop: 75 },
-    { t: '03시', code: 61, temp: 11, pop: 74 },
+    { t: '00시', code: 61, temp: 12, pop: 76 },
+    { t: '03시', code: 51, temp: 11, pop: 69 },
+    { t: '06시', code: 51, temp: 11, pop: 44 },
+    { t: '09시', code: 3, temp: 12, pop: 7 },
+    { t: '12시', code: 3, temp: 14, pop: 21 },
   ],
   days: [
-    { tag: '내일', md: '12/6', wd: '일', code: 61, low: 10, high: 14, pop: 99 },
-    { tag: '', md: '12/7', wd: '월', code: 61, low: 12, high: 15, pop: 95 },
-    { tag: '', md: '12/8', wd: '화', code: 61, low: 10, high: 13, pop: 91 },
-    { tag: '', md: '12/9', wd: '수', code: 61, low: 8, high: 10, pop: 88 },
+    { tag: '내일', md: '12/6', wd: '일', code: 61, low: 11, high: 14, pop: 99 },
+    { tag: '', md: '12/7', wd: '월', code: 61, low: 12, high: 14, pop: 96 },
+    { tag: '', md: '12/8', wd: '화', code: 51, low: 10, high: 13, pop: 92 },
+    { tag: '', md: '12/9', wd: '수', code: 51, low: 8, high: 10, pop: 87 },
   ],
   air: {
-    station: '태전동', distance: 2.13, atLabel: '12/5 14:00',
-    pm10: 46, pm25: 37, g10: '보통', g25: '나쁨', g10_24: '보통', g25_24: '보통',
+    station: '태전동', distance: 2.13, atLabel: '12/5 21:00',
+    pm10: 25, pm25: 22, g10: '좋음', g25: '보통', g10_24: '좋음', g25_24: '보통',
   },
 };
 
