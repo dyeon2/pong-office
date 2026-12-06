@@ -117,8 +117,12 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-06 09:19',
+  updated: '2026-12-06 14:34',
   items: [
+    { id: 'a7', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-06', day: '12/6 (일) · 오늘', time: '10:13',
+      title: '💚 네이버페이 포인트 줍기 +11원 · 잔액 181원',
+      body: '오늘 10시 클릭 미션을 열어 봤는데 15원짜리 광고는 이미 다 받아서 새로 뜬 게 없었어. 대신 BMW 시승 10원 클릭형에서 10원, 클릭 미션에서 1원이 들어와서 2건 11원이야. 그래서 지금 잔액은 181원이 됐고 적립 예정 115원은 따로 그대로 있어. 12월 이벤트 적립은 오늘까지 149원이고, 내일 10시에도 새 캠페인이 뜨는지 자동으로 확인할게.',
+      tags: ['네이버페이', '+11원', '잔액 181원'] },
     { id: 'm6', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-06', day: '12/6 (일) · 오늘', time: '09:12',
       title: '🎁 맘큐 데일리퍼즐 6회차 +50원 · 총 2,400원',
       body: '아침 9시 12분에 6회차 출석체크 끝냈어. 기본 50원이 들어와서 12월 누적은 1,550원이야. 11월에 모은 850원까지 합쳐서 지금 쓸 수 있는 포인트는 2,400원인데, 그중 2,350원은 30일 안에 소멸 예정이라 12월 말 전에 쓰면 돼. 다음은 12/10 10회차 보너스 +300원이야.',
@@ -1015,34 +1019,34 @@ const WX_MARK = {
 const WX_WET = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
 const WX_SNOW = [71, 73, 75, 77, 85, 86];
 
-/* 기본 화면 값 — 2026-12-06 09:19 KST 실측 스냅샷
+/* 기본 화면 값 — 2026-12-06 14:34 KST 실측 스냅샷
    · weather 'Gwaneum-dong, Buk-gu, Daegu, South Korea' → Apple Weather (현재·체감·습도·바람·일출일몰·시간대별·날짜별)
-   · air_quality → AirKorea 태전동 측정소(2.13km · 12-06 09:00 관측) PM10 13 / PM2.5 11
+   · air_quality → AirKorea 태전동 측정소(2.13km · 12-06 14:00 관측) PM10 4 / PM2.5 6
    기본값은 예약 갱신(매일 09:15·14:30·22:00)으로 최신화하고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
    (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
 const WX_BASE = {
-  issuedLabel: '12/6 09:19',
+  issuedLabel: '12/6 14:34',
   now: {
-    time: '09:19', temp: 12, feels: 11, code: 3, cond: '흐림',
-    low: 10, high: 14, humidity: 91, windDir: '동', windKmh: 5,
-    pop: 0, sunrise: '07:21', sunset: '17:11', uv: 1,
+    time: '14:34', temp: 14, feels: 13, code: 3, cond: '흐림',
+    low: 10, high: 14, humidity: 87, windDir: '동', windKmh: 5,
+    pop: 70, sunrise: '07:21', sunset: '17:11', uv: 1,
   },
   hourly: [
-    { t: '12시', code: 51, temp: 14, pop: 46 },
-    { t: '15시', code: 63, temp: 13, pop: 78 },
-    { t: '18시', code: 51, temp: 13, pop: 63 },
-    { t: '21시', code: 51, temp: 13, pop: 63 },
-    { t: '00시', code: 63, temp: 13, pop: 64 },
+    { t: '15시', code: 63, temp: 13, pop: 84 },
+    { t: '18시', code: 51, temp: 13, pop: 68 },
+    { t: '21시', code: 51, temp: 13, pop: 58 },
+    { t: '00시', code: 63, temp: 13, pop: 66 },
+    { t: '03시', code: 51, temp: 13, pop: 63 },
   ],
   days: [
-    { tag: '내일', md: '12/7', wd: '월', code: 63, low: 13, high: 14, pop: 96, note: '은정 님 치과' },
-    { tag: '', md: '12/8', wd: '화', code: 63, low: 10, high: 13, pop: 95 },
-    { tag: '', md: '12/9', wd: '수', code: 63, low: 7, high: 10, pop: 94 },
-    { tag: '', md: '12/10', wd: '목', code: 51, low: 6, high: 9, pop: 80 },
+    { tag: '내일', md: '12/7', wd: '월', code: 65, low: 13, high: 14, pop: 98, note: '은정 님 치과' },
+    { tag: '', md: '12/8', wd: '화', code: 63, low: 11, high: 13, pop: 97 },
+    { tag: '', md: '12/9', wd: '수', code: 63, low: 7, high: 11, pop: 95 },
+    { tag: '', md: '12/10', wd: '목', code: 51, low: 6, high: 9, pop: 81 },
   ],
   air: {
-    station: '태전동', distance: 2.13, atLabel: '12/6 09:00',
-    pm10: 13, pm25: 11, g10: '좋음', g25: '좋음', g10_24: '좋음', g25_24: '좋음',
+    station: '태전동', distance: 2.13, atLabel: '12/6 14:00',
+    pm10: 4, pm25: 6, g10: '좋음', g25: '좋음', g10_24: '좋음', g25_24: '좋음',
   },
 };
 
