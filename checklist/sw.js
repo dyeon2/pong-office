@@ -1,11 +1,11 @@
 /* 퐁이 출산 준비 노트 서비스 워커 — /pong-office/checklist/ 안에서만 동작 (오피스 캐시와 분리) */
-const CACHE = 'pong-checklist-v15';
+const CACHE = 'pong-checklist-v16';
 const SCOPE = '/pong-office/checklist/';
 const SHELL = [
   './',
   './index.html',
-  './styles.css?v=14',
-  './app.js?v=14',
+  './styles.css?v=16',
+  './app.js?v=16',
   './manifest.json?v=1',
   './assets/icon-192.png?v=1',
   './assets/icon-512.png?v=1',

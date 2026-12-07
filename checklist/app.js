@@ -204,7 +204,14 @@
       sum: '소득 기준(중위 150% 이하 등) 충족 시 산후도우미 파견',
       where: '복지로 · 보건소',
       need: '신분증 · 출생증명서 · 건강보험료 납부확인서',
-      tip: '예정일 40일 전(1월 중순)부터 신청할 수 있어요. 미리 소득 기준 확인해 두면 좋아요.' }
+      tip: '예정일 40일 전(1월 중순)부터 신청할 수 있어요. 업체는 이레아이맘 3주로 예약해 뒀으니 1월 중순에 바우처만 신청하면 돼요.' },
+    { id: 'ba6', s: 'after', name: '산후도우미 업체 예약 (이레아이맘)', amount: '3주 · 예약금 10만 원',
+      sum: '이레아이맘 대구지점 · 3주 예약 완료 (2026-12-07, 예약금 10만 원)',
+      where: '이레아이맘 대구지점',
+      need: '',
+      done: true,
+      memo: '이레아이맘 3주, 예약금 10만 원',
+      tip: '업체 예약과 정부지원 바우처는 따로예요. 바우처는 예정일 40일 전인 1월 중순에 복지로·보건소에서 신청해야 해요.' }
   ];
 
   var STAGES = [
@@ -356,7 +363,8 @@
       return {
         id: it.id, s: it.s, name: it.name, amount: it.amount, sum: it.sum,
         where: it.where, need: it.need, tip: it.tip, custom: !!it.custom,
-        done: !!o.done, memo: o.memo || ''
+        done: typeof o.done === 'boolean' ? o.done : !!it.done,
+        memo: typeof o.memo === 'string' ? o.memo : (it.memo || '')
       };
     });
   }
@@ -750,8 +758,9 @@
     var a = act ? act.getAttribute('data-act') : null;
 
     if (a === 'toggle') {
+      var cur = benefitAll().filter(function (i) { return i.id === id; })[0];
       state.b[id] = state.b[id] || {};
-      state.b[id].done = !state.b[id].done;
+      state.b[id].done = !(cur && cur.done);
       save(); renderBenefit();
       if (state.b[id].done) toast('챙겼어요 ✓');
       return;
