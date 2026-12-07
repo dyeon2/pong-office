@@ -84,7 +84,7 @@ const ART = {
 const PARTS = {
   review:   { icon: '📝', label: '리뷰 대행',     sub: '쿠팡 · 다이소 · 올리브영',          cats: ['review'],           char: 'bear',   pin: [17, 27], lines: ['리뷰 쓰는 중!', '쿠팡 잔여 0건!', '다이소도 끝냈어'] },
   gift:     { icon: '🎁', label: '임신축하박스',  sub: '킨도·위틀집·베베쿡 12/8 확인',             cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['무료만 신청!', '킨도 확인!', '베베쿡 12/8!'] },
-  survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 22건 · 맘큐 1,600원',      cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
+  survey:   { icon: '📋', label: '설문·앱테크',   sub: '12월 설문 30건 · 맘큐 2,450원',      cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['출석 완료!', '포인트 줍줍', '메에~'] },
   schedule: { icon: '📅', label: '12월 일정',     sub: '혜지 결혼식 · 렌즈 교체 · 입체초음파',   cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/13 혜지 결혼식!', '12/18 입체초음파!', '일정 챙길게'] },
   office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 28주 3일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '택배 추적 0건!'] },
 };
@@ -637,6 +637,73 @@ function renderParcels() {
   if (tab) tab.setAttribute('aria-label', watchN ? `올 택배 ${watchN}건 확인 중` : '올 택배 · 추적 중 0건');
 }
 
+/* ---------------- 🪙 쌀먹 대시보드 (맘큐 · 네이버페이 · 공공설문) ----------------
+   새 설문 패널은 더 늘리지 않고 실제로 돌고 있는 3곳만 본다.
+   숫자는 적립·응모 기록에서 확인한 값 — 바뀌면 이 객체만 고치면 된다. */
+const SSAL = {
+  asOf: '12/7 22:53',
+  todayPlus: 125,
+  weekSum: 1824,
+  days: [
+    { d: '12/1', v: 700 }, { d: '12/2', v: 140 }, { d: '12/3', v: 53 },
+    { d: '12/4', v: 50 },  { d: '12/5', v: 695 }, { d: '12/6', v: 61 },
+    { d: '12/7', v: 125, today: true },
+  ],
+  kpi: [
+    { k: '운영 채널', v: '3곳', s: '맘큐 · 네이버페이 · 공공설문' },
+    { k: '확보 적립금', v: '2,706원+', s: '맘큐 2,450 + 네이버페이 256 · 예정 115', tone: 'coin' },
+    { k: '이번 달 응모·퀴즈', v: '30건', s: '전체 53건 · 당첨 대기 15건' },
+    { k: '최근 7일 적립', v: '1,824원', s: '오늘 +125원', tone: 'mint' },
+  ],
+  channels: [
+    { ico: '🍼', name: '유한킴벌리 맘큐', val: '2,450원', valSub: '12월 1,600원',
+      auto: '매일 09:05 자동 출석', next: '12/10 10회차 +300원' },
+    { ico: '💚', name: '네이버페이 포인트 줍기', val: '256원', valSub: '예정 115원',
+      auto: '매일 10:00 자동', next: '오늘 +75원' },
+    { ico: '🎫', name: '공공설문 · 기프티콘', val: '53건', valSub: '응모 누적',
+      auto: '이틀마다 자동 탐색', next: '당첨 대기 15건' },
+  ],
+  foot: '운영 채널은 이 3곳만 · 🗓️ 주간 실적 정리 매주 일요일 10:00',
+};
+
+function renderSsal() {
+  const box = $('#ssalBody');
+  if (!box) return;
+  const sub = $('#slSub');
+  if (sub) sub.textContent = `${SSAL.asOf} 기준`;
+
+  const max = Math.max.apply(null, SSAL.days.map((d) => d.v)) || 1;
+  const bars = SSAL.days.map((d) => {
+    const h = Math.max(5, Math.round((d.v / max) * 54));
+    return `<div class="sl-bar${d.today ? ' is-today' : ''}" title="${esc(d.d)} ${d.v}원">
+      <b class="sl-v">${d.v}</b>
+      <i class="sl-col" style="height:${h}px"></i>
+      <span class="sl-d">${d.today ? '오늘' : esc(d.d)}</span>
+    </div>`;
+  }).join('');
+
+  const cells = SSAL.kpi.map((c) =>
+    `<div class="sl-cell"${c.tone ? ` data-tone="${esc(c.tone)}"` : ''}>
+      <u>${esc(c.k)}</u><b>${esc(c.v)}</b><small>${esc(c.s)}</small>
+    </div>`).join('');
+
+  const rows = SSAL.channels.map((c) =>
+    `<div class="sl-crow">
+      <span class="sl-cico" aria-hidden="true">${c.ico}</span>
+      <div class="sl-cmain">
+        <div class="sl-cname">${esc(c.name)}</div>
+        <div class="sl-cauto">${esc(c.auto)} <i>·</i> ${esc(c.next)}</div>
+      </div>
+      <div class="sl-cval"><b>${esc(c.val)}</b><small>${esc(c.valSub)}</small></div>
+    </div>`).join('');
+
+  box.innerHTML =
+    `<div class="sl-kpi">${cells}</div>
+     <div class="sl-chart" role="img" aria-label="최근 7일 일별 적립 ${SSAL.weekSum}원 — ${SSAL.days.map((d) => `${d.d} ${d.v}원`).join(', ')}">${bars}</div>
+     <div class="sl-ch">${rows}</div>
+     <p class="pc-foot">${esc(SSAL.foot)}</p>`;
+}
+
 /* ---------------- 메모 ---------------- */
 const MEMO_KEY = 'pongOffice.memos.v1';
 let memos = [];
@@ -1053,7 +1120,7 @@ function renderStatus() {
 }
 
 function renderAll() {
-  renderHeader(); renderBabyBadge(); renderOfficeCounts(); renderStatus(); renderFilters(); renderFeed(); updatePins(); renderParcels();
+  renderHeader(); renderBabyBadge(); renderOfficeCounts(); renderStatus(); renderSsal(); renderFilters(); renderFeed(); updatePins(); renderParcels();
 }
 
 /* ---------------- 날씨 · 미세먼지 (대구 북구 관음동) ---------------- */
@@ -1773,12 +1840,11 @@ function bind() {
   $$('.bnav').forEach((b) => b.addEventListener('click', () => {
     const go = b.dataset.go;
     if (go === 'office' || go === 'parcel') { openView(go); return; }
-    openView('feed');
+    openView('feed', '#ssal');
     state.part = null; state.cat = 'gift'; state.status = 'all'; state.date = 'all';
     $$('#spots .spot').forEach((el) => el.classList.remove('on'));
     setBubble('핀 눌러서 파트 열어 봐요 ✨', '');
     updatePins(); renderFilters(); renderFeed();
-    $('#feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
 
   /* 처음엔 인사만, 회의는 살짝 뒤에 */
@@ -1787,7 +1853,7 @@ function bind() {
 }
 
 /* 화면 전환: office(지도) · feed(현황) · parcel(올 택배) */
-function openView(which) {
+function openView(which, anchor) {
   const v = which === 'feed' || which === 'parcel' ? which : 'office';
   const parcel = $('#parcel');
   const onParcel = v === 'parcel';
@@ -1798,7 +1864,7 @@ function openView(which) {
     renderParcels();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else {
-    const el = v === 'feed' ? $('#feed') : $('#office');
+    const el = (anchor && $(anchor)) || (v === 'feed' ? $('#feed') : $('#office'));
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }

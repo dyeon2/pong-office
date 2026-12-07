@@ -704,6 +704,52 @@ body.view-parcel .foot-note{display:none}
 .pc-go:focus-visible{outline:2px solid #7FC7EE;outline-offset:2px}
 .pc-foot{margin:9px 2px 0;font-size:9px;font-weight:700;color:#9FB4C4;text-align:center;line-height:1.5;letter-spacing:-.1px}
 
+/* ============================================================
+   🪙 쌀먹 대시보드 (맘큐 · 네이버페이 · 공공설문)
+   ============================================================ */
+.ssal{
+  position:relative;overflow:hidden;
+  padding:11px 11px 9px;margin-bottom:12px;scroll-margin-top:12px;
+  border:1px solid #CFE8F9;
+  background:linear-gradient(150deg,#FFFFFF 0%,#F5FBFF 52%,#E9F6FE 100%);
+  box-shadow:0 8px 20px rgba(56,140,199,.13);
+}
+.ssal::before{
+  content:'';position:absolute;right:-36px;top:-54px;width:132px;height:132px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0) 72%);pointer-events:none;
+}
+body.view-parcel .ssal{display:none}
+
+.sl-kpi{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 0}
+.sl-cell{padding:7px 9px 6px;border-radius:13px;background:#F5FBFF;border:1px solid #DFEFFB;min-width:0}
+.sl-cell u{display:block;font-size:8.5px;font-weight:800;color:#8AA2B4;letter-spacing:-.2px;text-decoration:none}
+.sl-cell b{display:block;margin-top:1px;font-size:15px;font-weight:800;letter-spacing:-.6px;color:#173D57;line-height:1.15;font-variant-numeric:tabular-nums}
+.sl-cell small{display:block;margin-top:1px;font-size:8px;font-weight:700;color:#93A9BA;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-cell[data-tone="coin"]{background:linear-gradient(150deg,#FFFBEF,#FFF3D8);border-color:#F8E7BE}
+.sl-cell[data-tone="coin"] b{color:#B4790F}
+.sl-cell[data-tone="mint"]{background:#F1FAFF;border-color:#D6EEFC}
+.sl-cell[data-tone="mint"] b{color:#1476B4}
+
+.sl-chart{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:3px;margin:11px 0 1px;padding:0 1px}
+.sl-bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sl-v{font-size:8px;font-weight:800;color:#7E97AA;letter-spacing:-.2px;line-height:1;font-variant-numeric:tabular-nums}
+.sl-col{display:block;width:100%;max-width:20px;border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#9BD8F6,#5FBBEC);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.sl-d{font-size:8px;font-weight:700;color:#9FB4C4;letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
+.sl-bar.is-today .sl-v{color:#B4790F}
+.sl-bar.is-today .sl-col{background:linear-gradient(180deg,#FFD98A,#E9A93A);box-shadow:0 3px 8px rgba(233,169,58,.32)}
+.sl-bar.is-today .sl-d{color:#B4790F;font-weight:800}
+
+.sl-ch{display:grid;gap:5px;margin-top:9px}
+.sl-crow{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:12px;background:#FFFFFF;border:1px solid #E4F0FA;box-shadow:0 2px 7px rgba(38,92,130,.05)}
+.sl-cico{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:#F2FAFF;border:1px solid #DDEFFB}
+.sl-cmain{flex:1;min-width:0}
+.sl-cname{font-size:11px;font-weight:800;color:#23475F;letter-spacing:-.3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-cauto{margin-top:1px;font-size:8.5px;font-weight:700;color:#8AA2B4;letter-spacing:-.1px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-cauto i{font-style:normal;color:#C1D2DF}
+.sl-cval{flex:none;text-align:right}
+.sl-cval b{display:block;font-size:11.5px;font-weight:800;color:#1476B4;letter-spacing:-.3px;line-height:1.25;font-variant-numeric:tabular-nums}
+.sl-cval small{display:block;margin-top:1px;font-size:8px;font-weight:700;color:#9FB4C4;letter-spacing:-.1px;white-space:nowrap}
+
 .foot-note{margin:18px 4px 0;font-size:9.5px;color:#9FB4C4;text-align:center;line-height:1.6}
 .foot-note b{color:#7E97AA}
 
