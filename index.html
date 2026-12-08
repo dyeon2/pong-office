@@ -46,7 +46,7 @@
       <button class="tab is-on" data-go="office" role="tab" aria-selected="true"><span class="tb-ico" aria-hidden="true">🏢</span><span class="tb-lbl">오피스</span></button>
       <button class="tab" data-go="feed" role="tab" aria-selected="false"><span class="tb-ico" aria-hidden="true">📋</span><span class="tb-lbl">현황</span></button>
       <a class="tab tab-gift" href="./checklist/" aria-label="연두 출산·혜택 체크리스트 열기"><span class="tb-ico" aria-hidden="true">👶</span><span class="tb-lbl">출산·혜택</span></a>
-      <button class="tab tab-parcel" data-go="parcel" role="tab" aria-selected="false" aria-controls="parcel" aria-label="올 택배 · 추적 중 0건"><span class="tb-ico" aria-hidden="true">📦</span><span class="tb-lbl">올 택배</span><span class="tb-dot" id="tabParcelDot" aria-hidden="true">0</span></button>
+      <button class="tab tab-parcel" data-go="parcel" role="tab" aria-selected="false" aria-controls="parcel" aria-label="올 택배 1건 확인 중"><span class="tb-ico" aria-hidden="true">📦</span><span class="tb-lbl">올 택배</span><span class="tb-dot" id="tabParcelDot" aria-hidden="true">1</span></button>
     </nav>
   </div>
 
@@ -117,7 +117,7 @@
     <section class="card parcel" id="parcel" aria-label="올 택배 정리" hidden>
       <div class="pc-head">
         <span class="pc-title"><i class="dash" aria-hidden="true"></i>올 택배</span>
-        <span class="pc-sub" id="pcCount">3건 · 2건 배송 완료 · 1건 취소·환불</span>
+        <span class="pc-sub" id="pcCount">4건 · 1건 발송 대기 · 2건 배송 완료 · 1건 취소·환불</span>
       </div>
       <div class="pc-list" id="parcelList"></div>
       <p class="pc-foot" id="pcFoot">지금 추적 중인 택배는 없어 · 새 택배가 생기면 30분마다 확인할게</p>
@@ -151,10 +151,10 @@
       </div>
     </section>
 
-    <section class="card ssal" id="ssal" aria-label="쌀먹 대시보드 · 맘큐 · 네이버페이 · 공공설문">
+    <section class="card ssal" id="ssal" aria-label="쌀먹 대시보드 · 운영 채널 9곳">
       <div class="pc-head">
         <span class="pc-title"><i class="dash" aria-hidden="true"></i>🪙 쌀먹 대시보드</span>
-        <span class="pc-sub" id="slSub">12/7 22:53 기준</span>
+        <span class="pc-sub" id="slSub">12/8 19:05 기준</span>
       </div>
       <div id="ssalBody"></div>
     </section>
@@ -202,6 +202,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=79"></script>
+<script src="./app.js?v=80"></script>
 </body>
 </html>
