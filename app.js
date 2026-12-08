@@ -117,8 +117,12 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-08 19:05',
+  updated: '2026-12-08 22:02',
   items: [
+    { id: 's11', team: 'office', cat: 'schedule', status: 'done', date: '2026-12-08', day: '12/8 (화) · 오늘', time: '19:35',
+      title: '🏥 임신·출산 진료비 안내 · 12/17 입체초음파 전날 알림에 원무과 확인 메모 추가',
+      body: '12/18 입체초음파를 앞두고 비급여 진료비가 임신·출산 진료비 지원으로 결제되는지 물어봐서 정리했어. 지원금은 원칙적으로 급여·비급여 본인부담금에 쓸 수 있는데, 병원이 입체초음파를 의료 목적이 아닌 기념·서비스 항목으로 잡으면 빠질 수 있어. 그래서 12/17 저녁 전날 알림에 원무과에서 확인할 메모를 넣어 뒀어 — 영수증에 초음파 진료비로 찍혔는지 같이 보면 돼.',
+      tags: ['임신·출산 진료비', '12/18 입체초음파', '12/17 전날 알림 메모'] },
     { id: 'a11', team: 'survey', cat: 'apptech', status: 'done', date: '2026-12-08', day: '12/8 (화) · 오늘', time: '19:05',
       title: '🪙 쌀먹 채널 9곳으로 확장 · 확보 적립금 8,037원',
       body: '오늘 하루에 설문 패널 4곳(라쿠텐 인사이트·R패널·패널나우·두잇서베이)과 앱테크 4곳(네이버페이·맘큐·로뎀푸드·칠성몰), 경품 응모까지 9곳이 돌아가기 시작했어. 확보한 적립금은 8,037원이야 — 네이버페이 2,880(17:02 포토리뷰 +650 포함) + 맘큐 2,500 + 로뎀푸드 1,100 + 라쿠텐 999P·R패널 500P·패널나우 28P·칠성몰 30P(1,557). 오늘만 +3,374원 쌓였고, 두잇서베이는 가입만 되고 포인트가 0P·출석은 앱 전용이라 웹 설문만 볼게.',
@@ -719,7 +723,7 @@ function renderParcels() {
    실제로 돌고 있는 채널만 본다.
    숫자는 적립·응모 기록에서 확인한 값 — 바뀌면 이 객체만 고치면 된다. */
 const SSAL = {
-  asOf: '12/8 19:05',
+  asOf: '12/8 22:02',
   todayPlus: 3374,
   weekSum: 4498,
   days: [
@@ -1238,28 +1242,28 @@ const WX_SNOW = [71, 73, 75, 77, 85, 86];
    기본값은 예약 갱신(매일 09:15·14:30·22:00)으로 최신화하고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
    (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
 const WX_BASE = {
-  issuedLabel: '12/8 14:34',
+  issuedLabel: '12/8 22:02',
   now: {
-    time: '14:34', temp: 12, feels: 11, code: 3, cond: '흐림',
-    low: 9, high: 12, humidity: 91, windDir: '북', windKmh: 8,
-    pop: 99, sunrise: '07:23', sunset: '17:11', uv: 1,
+    time: '22:02', temp: 10, feels: 10, code: 3, cond: '흐림',
+    low: 9, high: 12, humidity: 87, windDir: '북동', windKmh: 5,
+    pop: 33, sunrise: '07:23', sunset: '17:11', uv: 0,
   },
   hourly: [
-    { t: '15시', code: 51, temp: 12, pop: 72 },
-    { t: '18시', code: 51, temp: 11, pop: 51 },
-    { t: '21시', code: 51, temp: 10, pop: 30 },
-    { t: '00시', code: 3, temp: 9, pop: 26 },
-    { t: '03시', code: 51, temp: 8, pop: 31 },
+    { t: '23시', code: 51, temp: 9, pop: 30 },
+    { t: '02시', code: 51, temp: 9, pop: 33 },
+    { t: '05시', code: 51, temp: 8, pop: 59 },
+    { t: '08시', code: 51, temp: 7, pop: 60 },
+    { t: '11시', code: 51, temp: 7, pop: 62 },
   ],
   days: [
-    { tag: '내일', md: '12/9', wd: '수', code: 51, low: 6, high: 9, pop: 96 },
-    { tag: '', md: '12/10', wd: '목', code: 51, low: 6, high: 8, pop: 96 },
-    { tag: '', md: '12/11', wd: '금', code: 51, low: 4, high: 10, pop: 61 },
+    { tag: '내일', md: '12/9', wd: '수', code: 51, low: 6, high: 9, pop: 98 },
+    { tag: '', md: '12/10', wd: '목', code: 61, low: 6, high: 8, pop: 97 },
+    { tag: '', md: '12/11', wd: '금', code: 2, low: 3, high: 9, pop: 0 },
     { tag: '', md: '12/12', wd: '토', code: 2, low: 2, high: 9, pop: 0 },
   ],
   air: {
-    station: '태전동', distance: 2.13, atLabel: '12/8 14:00',
-    pm10: 9, pm25: 5, g10: '좋음', g25: '좋음', g10_24: null, g25_24: null,
+    station: '태전동', distance: 2.13, atLabel: '12/8 21:00',
+    pm10: 4, pm25: 5, g10: '좋음', g25: '좋음', g10_24: '좋음', g25_24: '좋음',
   },
 };
 
