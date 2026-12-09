@@ -751,7 +751,7 @@ function renderParcels() {
    실제로 돌고 있는 채널만 본다.
    숫자는 적립·응모 기록에서 확인한 값 — 바뀌면 이 객체만 고치면 된다. */
 const SSAL = {
-  asOf: '12/9 12:30',
+  asOf: '12/9 14:34',
   todayPlus: 183,
   weekSum: 4541,
   days: [
@@ -1270,28 +1270,28 @@ const WX_SNOW = [71, 73, 75, 77, 85, 86];
    기본값은 예약 갱신(매일 09:15·14:30·22:00)으로 최신화하고, ↻ 를 눌렀을 때만 Open-Meteo 실시간 값을 겹쳐 보여 준다.
    (자동 로드로 Open-Meteo가 AirKorea 실측 미세먼지를 덮어쓰지 않는다) */
 const WX_BASE = {
-  issuedLabel: '12/9 12:28',
+  issuedLabel: '12/9 14:34',
   now: {
-    time: '12:28', temp: 7, feels: 5, code: 3, cond: '흐림',
-    low: 6, high: 9, humidity: 87, windDir: '북동', windKmh: 8,
-    pop: 73, sunrise: '07:24', sunset: '17:11', uv: 2,
+    time: '14:34', temp: 8, feels: 6, code: 3, cond: '흐림',
+    low: 6, high: 9, humidity: 84, windDir: '북동', windKmh: 8,
+    pop: 63, sunrise: '07:24', sunset: '17:11', uv: 1,
   },
   hourly: [
-    { t: '15시', code: 51, temp: 7, pop: 48 },
-    { t: '18시', code: 51, temp: 6, pop: 47 },
-    { t: '21시', code: 51, temp: 6, pop: 32 },
-    { t: '00시', code: 51, temp: 6, pop: 30 },
-    { t: '03시', code: 51, temp: 5, pop: 51 },
+    { t: '17시', code: 51, temp: 7, pop: 45 },
+    { t: '20시', code: 51, temp: 6, pop: 35 },
+    { t: '23시', code: 51, temp: 6, pop: 30 },
+    { t: '02시', code: 51, temp: 5, pop: 43 },
+    { t: '05시', code: 51, temp: 6, pop: 67 },
   ],
   days: [
-    { tag: '내일', md: '12/10', wd: '목', code: 51, low: 5, high: 8, pop: 97 },
-    { tag: '', md: '12/11', wd: '금', code: 51, low: 3, high: 8, pop: 36 },
+    { tag: '내일', md: '12/10', wd: '목', code: 51, low: 5, high: 8, pop: 98 },
+    { tag: '', md: '12/11', wd: '금', code: 51, low: 3, high: 8, pop: 37 },
     { tag: '', md: '12/12', wd: '토', code: 1, low: 1, high: 9, pop: 0 },
     { tag: '', md: '12/13', wd: '일', code: 61, low: 2, high: 8, pop: 67, note: '혜지 결혼식 ·' },
   ],
   air: {
-    station: '태전동', distance: 2.13, atLabel: '12/9 12:00',
-    pm10: 5, pm25: 7, g10: '좋음', g25: '좋음', g10_24: '좋음', g25_24: '좋음',
+    station: '태전동', distance: 2.13, atLabel: '12/9 14:00',
+    pm10: 2, pm25: 4, g10: '좋음', g25: '좋음', g10_24: '좋음', g25_24: '좋음',
   },
 };
 
