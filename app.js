@@ -117,7 +117,7 @@ const TEAM = {
 };
 
 const DATA = {
-  updated: '2026-12-09 12:30',
+  updated: '2026-12-09 14:34',
   items: [
     { id: 'q24', team: 'survey', cat: 'survey', status: 'done', date: '2026-12-09', day: '12/9 (수) · 오늘', time: '11:22',
       title: '🎫 11시 공공설문·경품 5건 응모 완료 · 이번 달 40건',
