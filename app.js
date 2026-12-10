@@ -86,7 +86,7 @@ const PARTS = {
   gift:     { icon: '🎁', label: '임신축하박스',  sub: '킨도 신청 완료 · 위틀집 12/11',           cats: ['gift'],             char: 'rabbit', pin: [83, 25], lines: ['킨도 신청 완료!', '베베쿡 1/7 발표', '위틀집 12/11'] },
   survey:   { icon: '📋', label: '설문·앱테크',   sub: '채널 9곳 · 확보 8,851원',           cats: ['survey', 'apptech'], char: 'sheep',  pin: [15, 76], lines: ['9곳 돌아가!', '오늘 +630원', '포인트 줍줍'] },
   schedule: { icon: '📅', label: '12월 일정',     sub: '혜지 결혼식 · 렌즈 교체 · 입체초음파',   cats: ['schedule'],     char: 'pong',   pin: [82, 68], lines: ['12/13 혜지 결혼식!', '12/18 입체초음파!', '일정 챙길게'] },
-  office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 28주 5일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '11번가 택배 준비중'] },
+  office:   { icon: '🏠', label: '회의실·생활',   sub: '전체 회의 · 연두 28주 6일',          cats: null,                 char: 'pong',   pin: [50, 90], lines: ['다들 모여~', '회의 시작!', '11번가 택배 준비중'] },
 };
 const CHAR_NAME = { pong: '퐁이', bear: '곰돌이', rabbit: '토끼', sheep: '양' };
 /* 배경 그림 속 캐릭터 위치 (스포트라이트) */
