@@ -739,7 +739,7 @@ body.view-parcel .ssal{display:none}
 .sl-bar.is-today .sl-col{background:linear-gradient(180deg,#FFD98A,#E9A93A);box-shadow:0 3px 8px rgba(233,169,58,.32)}
 .sl-bar.is-today .sl-d{color:#B4790F;font-weight:800}
 
-.sl-ch{display:grid;gap:5px;margin-top:9px}
+.sl-ch{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:9px}
 .sl-crow{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:12px;background:#FFFFFF;border:1px solid #E4F0FA;box-shadow:0 2px 7px rgba(38,92,130,.05)}
 .sl-cico{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:#F2FAFF;border:1px solid #DDEFFB}
 .sl-cmain{flex:1;min-width:0}
