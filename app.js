@@ -788,7 +788,7 @@ function renderParcels() {
   if (foot) {
     if (watchN) {
       const b = [];
-      if (movingN) b.push(`진행 중 ${movingN}건은 30분마다 확인`);
+      if (movingN) b.push(`진행 중 ${movingN}건은 주기적으로 확인`);
       if (preN) b.push(`발송 전 ${preN}건은 송장이 나오면 추적 시작`);
       if (holdN) b.push(`보류 ${holdN}건은 판매자 답을 기다리는 중`);
       foot.textContent = `퐁이 ${b.join(' · ')} · 바뀌면 바로 알려줄게`;
