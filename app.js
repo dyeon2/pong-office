@@ -1614,7 +1614,12 @@ function wxTipText(vm) {
     bits.push(`${t.tag || t.md} ${ti} ${wxNum(t.low, '°')}~${wxNum(t.high, '°')}`);
   }
   const rain = vm.days.filter((d) => Number(d.pop) >= 60).sort((a, b) => Number(b.pop) - Number(a.pop))[0];
-  if (rain) bits.push(`${rain.md}${rain.note ? ' ' + rain.note : ''} 비 ${Math.round(rain.pop)}%${wetHour ? '' : ' · 우산 챙겨요'}`);
+  if (rain) {
+    const snow = WX_SNOW.includes(Number(rain.code));
+    const what = snow ? '눈' : '비';
+    const tail = wetHour ? '' : (snow ? ' · 길 미끄럼 조심' : ' · 우산 챙겨요');
+    bits.push(`${rain.md}${rain.note ? ' ' + rain.note : ''} ${what} ${Math.round(rain.pop)}%${tail}`);
+  }
   return bits.join(' · ');
 }
 
